@@ -107,6 +107,7 @@ footer a{color:var(--accent)}
     </div>
     <p style="font-size:13.5px;margin:8px 0 10px">Сопоставление независимых линз без редукции к одному числу (<code>Reality = Model + Residual</code> · <code>UNKNOWN != ABSENT</code> · <strong>Другой — реален</strong>).</p>
     <div id="crossAnalysisBody" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px"></div>
+    <div id="trilogyBody" style="margin-top:12px"></div>
   </section>
 
   <section class="card" id="beforeAfterPanel">
@@ -1050,6 +1051,21 @@ const REGISTRY = [
     }
   },
   {
+    id: "reality-coauthor",
+    group: "Коучинг и саморефлексия",
+    title: "Соавтор реальности · Если → То (Шаг 3)",
+    href: "./reality-coauthor/",
+    historyKeys: ["psy_reality_coauthor_v1"],
+    draftKeys: ["psy_reality_coauthor_draft_v1"],
+    summarize: (hist) => {
+      const latest = hist[0];
+      if (!latest) return "";
+      const i1 = latest.beforeInsp == null ? "Н/Д" : latest.beforeInsp;
+      const i2 = latest.afterInsp == null ? "Н/Д" : latest.afterInsp;
+      return `Шагов: ${latest.totalSteps || 0} · Лучей: ${latest.coveragePct || 0}% · Вдохновение: ${i1} → ${i2}`;
+    }
+  },
+  {
     id: "vibecoding-vs-classic",
     group: "Профессиональные и навыки",
     title: "Структура ↔ Вайб (SV-14): программирование и вайбкодинг",
@@ -1598,6 +1614,31 @@ function renderCrossAndDelta(report) {
         : `<p style="font-size:13px;color:var(--muted);margin:6px 0 0">${b.fallback}</p>`;
       return `<div style="padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#0b1716"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><strong style="font-size:14.5px">${b.title}</strong><span style="font-size:11.5px;color:var(--accent)">${b.done}/${b.total} · Ост: ${b.residual}</span></div>${listHtml}</div>`;
     }).join("");
+  }
+
+  const triEl = $("trilogyBody");
+  if (triEl) {
+    const byId = Object.create(null);
+    (report && report.items ? report.items : []).forEach((it) => { byId[it.meta.id] = it; });
+    const steps = [
+      { id: "subject-deconditioning", label: "Шаг 1 · Кто Я? (роль и тело)", href: "./subject-deconditioning/" },
+      { id: "belief-deconditioning", label: "Шаг 2 · Зеркало убеждений", href: "./belief-deconditioning/" },
+      { id: "reality-coauthor", label: "Шаг 3 · Соавтор реальности", href: "./reality-coauthor/" }
+    ];
+    const doneCnt = steps.filter((s) => byId[s.id] && byId[s.id].state === "data").length;
+    triEl.innerHTML = `<div style="padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#0b1716">` +
+      `<div style="display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px">` +
+      `<strong style="font-size:14.5px">✦ Трилогия разобуславливания и соавторства («Если → То» · 98 вопросов)</strong>` +
+      `<span style="font-size:12px;color:var(--accent)">Пройдено шагов трилогии: ${doneCnt}/3 · Остаток: ${3 - doneCnt}</span></div>` +
+      `<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px">` +
+      steps.map((s) => {
+        const it = byId[s.id];
+        const ok = it && it.state === "data";
+        return `<a href="${s.href}" style="display:block;padding:9px 11px;border-radius:10px;border:1px solid var(--line);text-decoration:none;color:var(--text);background:rgba(255,255,255,.02)">` +
+          `<div style="font-size:13px;font-weight:700;color:${ok ? "var(--accent)" : "var(--text)"}">${ok ? "✓ " : "○ "}${s.label}</div>` +
+          `<div style="font-size:12px;color:var(--muted);margin-top:2px">${ok ? it.summary : "Ещё не пройдено (Остаток)"}</div></a>`;
+      }).join("") +
+      `</div></div>`;
   }
 
   const baEl = $("beforeAfterBody");

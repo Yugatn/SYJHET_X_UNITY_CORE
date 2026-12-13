@@ -1870,8 +1870,8 @@ test("belief-deconditioning: 32-node branching If->Then tree, 2D trajectory SVG,
   const menu = require(path.join(ROOT, "assets/psy-menu.js"));
   const wnav = require(path.join(ROOT, "wheel/wheel-nav.js"));
   const yugSec = menu.MENU_SECTIONS.find(s => s.id === "yugatneo");
-  assert.equal(yugSec.items.length, 30, "yugatneo menu section has 30 items matching its title");
-  assert.match(yugSec.title, /\(30\)/, "yugatneo section title reflects accurate count (30)");
+  assert.equal(yugSec.items.length, 31, "yugatneo menu section has 31 items matching its title");
+  assert.match(yugSec.title, /\(31\)/, "yugatneo section title reflects accurate count (31)");
   for (const q of ["убеждения", "автопилот", "страх оценки"]) {
     assert.ok(
       menu.filterSections(q, "all").some(s => s.items.some(i => i.path === "psychology/belief-deconditioning/")),
@@ -1883,4 +1883,88 @@ test("belief-deconditioning: 32-node branching If->Then tree, 2D trajectory SVG,
   assert.ok(read("psychology/index.html").includes("./belief-deconditioning/"), "psychology/index.html links belief-deconditioning");
   assert.ok(read("psychology/profile-hub.html").includes("psy_belief_decond_v1"), "profile-hub tracks psy_belief_decond_v1");
   assert.ok(read("psychology/qa.html").includes("./belief-deconditioning/"), "qa.html lists belief-deconditioning");
+});
+
+
+test("reality-coauthor (Step 3): 32-node branching positive tree, Star SVG, Residual inspiration delta, trilogy wiring", () => {
+  const html = read("psychology/reality-coauthor/index.html");
+  assert.match(html, /Соавтор реальности/, "page title present");
+  assert.match(html, /листе бумаги|лист бумаги/, "paper writing instruction present");
+  assert.match(html, /subject-deconditioning/, "links Step 1 subject-deconditioning");
+  assert.match(html, /belief-deconditioning/, "links Step 2 belief-deconditioning");
+  assert.doesNotMatch(html, /https?:\/\/(?!www\.w3\.org\/2000\/svg|yugatn\.github\.io)/i, "no external network dependencies");
+  assert.doesNotMatch(html, /\bfetch\s*\(|XMLHttpRequest|sendBeacon/, "zero network APIs");
+
+  const scripts = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m => m[1]);
+  assert.ok(scripts.length >= 1, "inline script exists");
+  const sandbox = { window: {}, globalThis: {} };
+  sandbox.window = sandbox;
+  sandbox.globalThis = sandbox;
+  vm.runInNewContext(scripts[0], sandbox);
+
+  const api = sandbox.__REALITY_COAUTHOR__;
+  assert.ok(api, "__REALITY_COAUTHOR__ exported");
+  const { LAYERS, NODES, summarizePath, renderStarSvg, renderPathSvg, buildPaperTxt } = api;
+  assert.equal(LAYERS.length, 6, "6 layers (entry + 5 creation rays)");
+  const nodeIds = Object.keys(NODES);
+  assert.equal(nodeIds.length, 32, "32 interconnected branching nodes");
+
+  // Full graph referential integrity & reachability from c_root
+  const reachable = new Set(["c_root"]);
+  const queue = ["c_root"];
+  for (const nid of nodeIds) {
+    const n = NODES[nid];
+    assert.ok(n.q && n.paper && Array.isArray(n.choices) && n.choices.length >= 2, `${nid} has q, paper, >=2 choices`);
+    for (const ch of n.choices) {
+      assert.ok(ch.ifLabel && ch.title && ch.next, `${nid} choice has ifLabel/title/next`);
+      assert.ok(ch.next === "__SUMMARY__" || Boolean(NODES[ch.next]), `${nid} target ${ch.next} exists`);
+    }
+  }
+  while (queue.length) {
+    const cur = queue.shift();
+    for (const ch of NODES[cur].choices) {
+      if (ch.next !== "__SUMMARY__" && !reachable.has(ch.next)) {
+        reachable.add(ch.next);
+        queue.push(ch.next);
+      }
+    }
+  }
+  assert.equal(reachable.size, nodeIds.length, "all 32 nodes are reachable from c_root");
+
+  const sampleTrail = [
+    { nodeId: "c_root", layer: "entry", q: NODES.c_root.q, ifLabel: NODES.c_root.choices[0].ifLabel, choiceTitle: NODES.c_root.choices[0].title, note: "" },
+    { nodeId: "c_rel_listen", layer: "relations", q: NODES.c_rel_listen.q, ifLabel: NODES.c_rel_listen.choices[0].ifLabel, choiceTitle: NODES.c_rel_listen.choices[0].title, note: "" },
+    { nodeId: "c_work_craft", layer: "work", q: NODES.c_work_craft.q, ifLabel: NODES.c_work_craft.choices[0].ifLabel, choiceTitle: NODES.c_work_craft.choices[0].title, note: "" },
+    { nodeId: "c_w_science", layer: "world", q: NODES.c_w_science.q, ifLabel: NODES.c_w_science.choices[0].ifLabel, choiceTitle: NODES.c_w_science.choices[0].title, note: "" }
+  ];
+  const sum = summarizePath(sampleTrail, 5, 9);
+  assert.equal(sum.totalSteps, 4);
+  assert.equal(sum.visitedRays.length, 3);
+  assert.equal(sum.coveragePct, 60);
+  assert.equal(sum.inspDelta, 4);
+
+  const sumUnk = summarizePath(sampleTrail, null, 0);
+  assert.equal(sumUnk.beforeInsp, null, "Residual inspiration stays null");
+  assert.equal(sumUnk.afterInsp, 0, "0 inspiration stays 0, not null");
+  assert.equal(sumUnk.inspDelta, null, "delta is null when either side is Residual");
+
+  assert.match(renderStarSvg(sum), /id="coauthorStarSvg"/, "renders 5-ray Creation Star SVG");
+  assert.match(renderPathSvg(sampleTrail), /id="coauthorPathSvg"/, "renders branching path SVG");
+  assert.match(buildPaperTxt(sampleTrail, sum, "07:15"), /СОАВТОР РЕАЛЬНОСТИ/, "paper TXT export has Russian header");
+
+  const menu = require(path.join(ROOT, "assets/psy-menu.js"));
+  const wnav = require(path.join(ROOT, "wheel/wheel-nav.js"));
+  for (const q of ["соавтор", "созидание", "звезда вклада"]) {
+    assert.ok(
+      menu.filterSections(q, "all").some(s => s.items.some(i => i.path === "psychology/reality-coauthor/")),
+      `psy-menu finds psychology/reality-coauthor/ by "${q}"`
+    );
+  }
+  assert.ok(wnav.SECTIONS.some(s => s.items.some(i => i.path === "psychology/reality-coauthor/")), "wheel-nav includes reality-coauthor");
+  assert.ok(read("index.html").includes("./psychology/reality-coauthor/"), "index.html links reality-coauthor");
+  assert.ok(read("psychology/index.html").includes("./reality-coauthor/"), "psychology/index.html links reality-coauthor");
+  const hubHtml = read("psychology/profile-hub.html");
+  assert.ok(hubHtml.includes("psy_reality_coauthor_v1"), "profile-hub tracks psy_reality_coauthor_v1");
+  assert.ok(hubHtml.includes("trilogyBody"), "profile-hub includes Deconditioning Trilogy widget");
+  assert.ok(read("psychology/qa.html").includes("./reality-coauthor/"), "qa.html lists reality-coauthor");
 });
