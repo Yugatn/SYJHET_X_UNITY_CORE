@@ -48,6 +48,8 @@ CS = {
     "ReformDataSO": "Assets/_Project/Data/ReformDataSO.cs",
     "ReformSettingsSO": "Assets/_Project/Data/ReformSettingsSO.cs",
     "DistortionSettingsSO": "Assets/_Project/Data/DistortionSettingsSO.cs",
+    "FactionDataSO": "Assets/_Project/Data/FactionDataSO.cs",
+    "FactionSettingsSO": "Assets/_Project/Data/FactionSettingsSO.cs",
 }
 
 def script_ref(cls):
@@ -339,6 +341,31 @@ so_asset(distortion_settings, "DistortionSettingsSO", "DistortionSettings",
     "  UiJitterAmplitude: 2\n  UiJitterFrequency: 13\n  DuplicateIntervalSeconds: 2\n"
     "  DuplicateLifetimeSeconds: 1\n  PhantomSpawnIntervalSeconds: 4\n  PhantomLifetimeSeconds: 5\n")
 
+faction_settings = "Assets/_Project/Data/Settings/FactionSettings.asset"
+so_asset(faction_settings, "FactionSettingsSO", "FactionSettings",
+    "  PhilosophyAlignmentBonus: 3\n")
+
+FAC = "Assets/_Project/Data/Factions/"
+fac_loyal = FAC + "Faction_Loyalists.asset"; fac_radical = FAC + "Faction_Radicals.asset"
+fac_techno = FAC + "Faction_Technocrats.asset"; fac_old = FAC + "Faction_OldRegime.asset"
+fac_street = FAC + "Faction_Street.asset"
+
+def faction(rel, name, fid, disp, start, platform, philosophy):
+    return so_asset(rel, "FactionDataSO", name,
+        "  Id: %s\n  DisplayName: %s\n  StartingInfluence: %s\n  Platform: %s\n  Philosophy: %s\n"
+        % (fid, disp, start, platform, philosophy))
+
+faction(fac_loyal, "Faction_Loyalists", "loyalists", "Лоялисты", 50,
+    "Порядок через веру в лидера. Одна воля, один голос, одна правда на всех.", 0)
+faction(fac_radical, "Faction_Radicals", "radicals", "Радикалы", 35,
+    "Гнев как очищение. Старый мир должен сгореть, чтобы новый мог начаться.", 1)
+faction(fac_techno, "Faction_Technocrats", "technocrats", "Технократы", 45,
+    "Реальность измеряется данными. Что не посчитано, того не существует.", 5)
+faction(fac_old, "Faction_OldRegime", "oldregime", "Старорежимники", 30,
+    "Прошлое — единственная истина. Всё новое — лишь порча проверенного.", 0)
+faction(fac_street, "Faction_Street", "street", "Улица", 40,
+    "Реальность — это то, что можно взять. Остальное — разговоры.", 3)
+
 catalog = "Assets/_Project/Data/GameDataCatalog.asset"
 so_asset(catalog, "GameDataCatalogSO", "GameDataCatalog",
     "  EconomySettings: %s\n  StealthSettings: %s\n  ReformSettings: %s\n  DistortionSettings: %s\n  Resources:" % (asset_ref(eco), asset_ref(ste), asset_ref(reform_settings), asset_ref(distortion_settings)) +
@@ -349,7 +376,7 @@ so_asset(catalog, "GameDataCatalogSO", "GameDataCatalog",
     "  Decrees:" + ref_list([market_dec, waste_dec, subsidies_dec]) +
     "  Speeches:" + ref_list([speech, order_speech, ambivalent_speech]) +
     "  Recipes:" + ref_list([recipe_flour, recipe_bread, recipe_parts, recipe_plastic]) +
-    "  Ministers: []\n  Factions: []\n  StealthMissions: []\n  Reforms:" + ref_list([ref_central, ref_liberal, ref_word]))
+    "  Ministers: []\n  Factions:" + ref_list([fac_loyal, fac_radical, fac_techno, fac_old, fac_street]) + "\n  StealthMissions: []\n  Reforms:" + ref_list([ref_central, ref_liberal, ref_word]))
 
 # .meta for all C# scripts and folders under Assets
 for dirpath, dirnames, filenames in os.walk(os.path.join(ROOT, "Assets")):
@@ -366,6 +393,7 @@ bootstrap_guid = guid_for("Assets/_Project/Strategy/StrategyBootstrap.cs")
 hud_guid = guid_for("Assets/_Project/UI/ResourceHUD.cs")
 installer_guid = guid_for("Assets/_Project/Reforms/ReformModuleInstaller.cs")
 distortion_guid = guid_for("Assets/_Project/Surreal/DissonanceDistortionService.cs")
+faction_guid = guid_for("Assets/_Project/Meta/FactionModuleInstaller.cs")
 
 scene = """%YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
@@ -763,6 +791,50 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: DISTORTION_GUID, type: 3}
   m_Name:
   m_EditorClassIdentifier:
+--- !u!1 &6001
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 6002}
+  - component: {fileID: 6003}
+  m_Layer: 0
+  m_Name: FactionModule
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &6002
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6001}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &6003
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6001}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: FACTION_GUID, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -772,8 +844,9 @@ SceneRoots:
   - {fileID: 3002}
   - {fileID: 4002}
   - {fileID: 5002}
+  - {fileID: 6002}
 """
-scene = scene.replace("BOOTSTRAP_GUID", bootstrap_guid).replace("HUD_GUID", hud_guid).replace("INSTALLER_GUID", installer_guid).replace("DISTORTION_GUID", distortion_guid)
+scene = scene.replace("BOOTSTRAP_GUID", bootstrap_guid).replace("HUD_GUID", hud_guid).replace("INSTALLER_GUID", installer_guid).replace("DISTORTION_GUID", distortion_guid).replace("FACTION_GUID", faction_guid)
 scene = scene.replace("CATALOG_REF", asset_ref(catalog))
 write(scene_rel, scene)
 write(scene_rel + ".meta", meta_default(scene_rel))

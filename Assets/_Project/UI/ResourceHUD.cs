@@ -18,6 +18,7 @@ namespace AmbivalentSolipsism.UI
         [SerializeField] private Text _hqText;
         [SerializeField] private Text _panicText;
         [SerializeField] private Text _dissonanceText;
+        [SerializeField] private Text _factionsText;
         [SerializeField] private Text _statusText;
 
         private IEventBus _bus;
@@ -44,10 +45,12 @@ namespace AmbivalentSolipsism.UI
                 _bus.Subscribe<CognitiveDissonanceChangedEvent>(OnDissonance);
                 _bus.Subscribe<ReformEnactedEvent>(OnReformEnacted);
                 _bus.Subscribe<ReformExplainedEvent>(OnReformExplained);
+                _bus.Subscribe<FactionInfluenceChangedEvent>(OnFactionChanged);
                 _bus.Subscribe<DroneFocusedEvent>(OnFocus);
                 _bus.Subscribe<BuildingDestroyedEvent>(OnBuildingDestroyed);
             }
             Refresh();
+            RefreshFactions();
         }
 
         private void OnDestroy()
@@ -64,6 +67,7 @@ namespace AmbivalentSolipsism.UI
             _bus.Unsubscribe<CognitiveDissonanceChangedEvent>(OnDissonance);
             _bus.Unsubscribe<ReformEnactedEvent>(OnReformEnacted);
             _bus.Unsubscribe<ReformExplainedEvent>(OnReformExplained);
+            _bus.Unsubscribe<FactionInfluenceChangedEvent>(OnFactionChanged);
             _bus.Unsubscribe<DroneFocusedEvent>(OnFocus);
             _bus.Unsubscribe<BuildingDestroyedEvent>(OnBuildingDestroyed);
         }
@@ -89,6 +93,7 @@ namespace AmbivalentSolipsism.UI
                 amp = settings.UiJitterAmplitude * intensity;
                 freq = settings.UiJitterFrequency;
             }
+            if (_factionsText != null && _factionsText.text == "FactionsText") RefreshFactions();
             ApplyJitter(_statusText, _statusBasePos, amp, freq, 0f);
             ApplyJitter(_dissonanceText, _dissonanceBasePos, amp, freq, 1.7f);
         }
@@ -125,6 +130,22 @@ namespace AmbivalentSolipsism.UI
             _dissonanceText.text = "Диссонанс: " + Mathf.RoundToInt(e.Dissonance) + "%" + (e.Dissonance >= 70f ? "  (!)" : "") + hint;
         }
         private void OnReformEnacted(ReformEnactedEvent e) { SetStatus("Реформа принята: " + e.ReformId); }
+        private void OnFactionChanged(FactionInfluenceChangedEvent e) { RefreshFactions(); }
+
+        public void RefreshFactions()
+        {
+            if (_factionsText == null) return;
+            if (!ServiceLocator.TryGet<AmbivalentSolipsism.Data.GameDataCatalogSO>(out AmbivalentSolipsism.Data.GameDataCatalogSO catalog) || catalog == null) return;
+            if (!ServiceLocator.TryGet<IFactionService>(out IFactionService factions) || factions == null) return;
+            System.Text.StringBuilder sb = new System.Text.StringBuilder("Фракции: ");
+            for (int i = 0; i < catalog.Factions.Count; i++)
+            {
+                if (catalog.Factions[i] == null) continue;
+                if (i > 0) sb.Append(" · ");
+                sb.Append(catalog.Factions[i].DisplayName).Append(" ").Append(Mathf.RoundToInt(factions.GetInfluence(catalog.Factions[i].Id)));
+            }
+            _factionsText.text = sb.ToString();
+        }
         private void OnReformExplained(ReformExplainedEvent e) { SetStatus("Слово объяснило реформу: " + e.ReformId); }
         private void OnFocus(DroneFocusedEvent e) { SetStatus("ПВО фокусируется: " + e.DroneId); }
         private void OnBuildingDestroyed(BuildingDestroyedEvent e) { SetStatus("Здание уничтожено: " + e.BuildingId); }
@@ -164,6 +185,7 @@ namespace AmbivalentSolipsism.UI
             _statusText = CreateText(canvasGo.transform, "StatusText", new Vector2(0f, -92f), font, 16);
             _dissonanceText = CreateText(canvasGo.transform, "DissonanceText", new Vector2(0f, -116f), font, 16);
             _dissonanceText.text = "Диссонанс: 0%";
+            _factionsText = CreateText(canvasGo.transform, "FactionsText", new Vector2(0f, -140f), font, 14);
 
             GameObject panelGo = new GameObject("StrategyPanel");
             panelGo.transform.SetParent(canvasGo.transform, false);

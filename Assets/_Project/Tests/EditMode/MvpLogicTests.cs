@@ -6,6 +6,7 @@ using AmbivalentSolipsism.Stealth.Combat;
 using AmbivalentSolipsism.Stealth.Detection;
 using AmbivalentSolipsism.Reforms;
 using AmbivalentSolipsism.Surreal;
+using AmbivalentSolipsism.Meta;
 using AmbivalentSolipsism.Strategy.Economy;
 using AmbivalentSolipsism.Strategy.Decrees;
 using AmbivalentSolipsism.Strategy.Defense;
@@ -360,6 +361,54 @@ namespace AmbivalentSolipsism.Tests
             // Обратимость: снижение диссонанса возвращает норму без остатка.
             Assert.AreEqual(0, DistortionCalculator.Level(10f, settings));
             Object.DestroyImmediate(settings);
+        }
+
+
+        private AmbivalentSolipsism.Data.FactionDataSO MakeFaction(string id, float start, AmbivalentSolipsism.Data.PhilosophyLine philosophy)
+        {
+            AmbivalentSolipsism.Data.FactionDataSO faction = ScriptableObject.CreateInstance<AmbivalentSolipsism.Data.FactionDataSO>();
+            faction.Id = id; faction.StartingInfluence = start; faction.Philosophy = philosophy;
+            return faction;
+        }
+
+        [Test]
+        public void Faction_ReformShifts_AndPhilosophyAlignment()
+        {
+            AmbivalentSolipsism.Data.GameDataCatalogSO catalog = ScriptableObject.CreateInstance<AmbivalentSolipsism.Data.GameDataCatalogSO>();
+            AmbivalentSolipsism.Data.FactionSettingsSO settings = ScriptableObject.CreateInstance<AmbivalentSolipsism.Data.FactionSettingsSO>();
+            AmbivalentSolipsism.Data.FactionDataSO loyal = MakeFaction("loyalists", 50f, AmbivalentSolipsism.Data.PhilosophyLine.Order);
+            AmbivalentSolipsism.Data.FactionDataSO street = MakeFaction("street", 40f, AmbivalentSolipsism.Data.PhilosophyLine.Survival);
+            AmbivalentSolipsism.Data.ReformDataSO reform = MakeReform("reform_a", 1f);
+            reform.Philosophy = AmbivalentSolipsism.Data.PhilosophyLine.Order;
+            reform.FactionShifts.Add(new AmbivalentSolipsism.Data.ReformFactionShift { FactionId = "loyalists", Delta = 10f });
+            catalog.Factions = new System.Collections.Generic.List<AmbivalentSolipsism.Data.FactionDataSO> { loyal, street };
+            catalog.Reforms = new System.Collections.Generic.List<AmbivalentSolipsism.Data.ReformDataSO> { reform };
+            EventBus bus = new EventBus();
+            FactionService factions = new FactionService(bus, catalog, settings);
+            bus.Publish(new AmbivalentSolipsism.Core.Events.ReformEnactedEvent("reform_a"));
+            // Интересы +10 и близость философии +3 (Порядок == Порядок).
+            Assert.AreEqual(63f, factions.GetInfluence("loyalists"), 0.001f);
+            Assert.AreEqual(40f, factions.GetInfluence("street"), 0.001f);
+            Object.DestroyImmediate(loyal); Object.DestroyImmediate(street); Object.DestroyImmediate(reform);
+            Object.DestroyImmediate(catalog); Object.DestroyImmediate(settings);
+        }
+
+        [Test]
+        public void Faction_Clamp_AndSaveRoundtrip()
+        {
+            AmbivalentSolipsism.Data.GameDataCatalogSO catalog = ScriptableObject.CreateInstance<AmbivalentSolipsism.Data.GameDataCatalogSO>();
+            AmbivalentSolipsism.Data.FactionDataSO loyal = MakeFaction("loyalists", 95f, AmbivalentSolipsism.Data.PhilosophyLine.Order);
+            catalog.Factions = new System.Collections.Generic.List<AmbivalentSolipsism.Data.FactionDataSO> { loyal };
+            EventBus bus = new EventBus();
+            FactionService factions = new FactionService(bus, catalog, null);
+            factions.ApplyShift("loyalists", 20f);
+            Assert.AreEqual(100f, factions.GetInfluence("loyalists"), 0.001f);
+            System.Collections.Generic.List<AmbivalentSolipsism.Core.Save.FactionEntry> saved = factions.CaptureEntries();
+            factions.ApplyShift("loyalists", -60f);
+            Assert.AreEqual(40f, factions.GetInfluence("loyalists"), 0.001f);
+            factions.Restore(saved);
+            Assert.AreEqual(100f, factions.GetInfluence("loyalists"), 0.001f);
+            Object.DestroyImmediate(loyal); Object.DestroyImmediate(catalog);
         }
 
         [Test]

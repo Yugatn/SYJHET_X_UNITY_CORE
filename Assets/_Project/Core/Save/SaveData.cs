@@ -21,6 +21,13 @@ namespace AmbivalentSolipsism.Core.Save
     }
 
     [Serializable]
+    public sealed class FactionEntry
+    {
+        public string FactionId;
+        public float Influence;
+    }
+
+    [Serializable]
     public sealed class SaveData
     {
         public int Version = 2;
@@ -35,6 +42,7 @@ namespace AmbivalentSolipsism.Core.Save
         public List<BuildingEntry> Buildings = new List<BuildingEntry>();
         public List<string> CompletedMissions = new List<string>();
         public List<string> ActiveReforms = new List<string>();
+        public List<FactionEntry> Factions = new List<FactionEntry>();
         public float Dissonance;
     }
 }

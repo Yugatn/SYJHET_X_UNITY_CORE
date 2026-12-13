@@ -59,7 +59,13 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 0f17205fd10d3a22b18c92aa814e60ec, type: 2}
   - {fileID: 11400000, guid: 25d1d663066d0c1d03eaaa390ffa17d9, type: 2}
   Ministers: []
-  Factions: []
+  Factions:
+  - {fileID: 11400000, guid: a12b7b3ce54a3d6a4b151ec6a06db890, type: 2}
+  - {fileID: 11400000, guid: 0d340ee106e936f2182ef5b0ca8f2723, type: 2}
+  - {fileID: 11400000, guid: f514b8539769e2343e692be613159814, type: 2}
+  - {fileID: 11400000, guid: 9dad41b09650162b6a99ca20bd1d1fc5, type: 2}
+  - {fileID: 11400000, guid: 67f3afef186b932ba215a6cd940f734a, type: 2}
+
   StealthMissions: []
   Reforms:
   - {fileID: 11400000, guid: 325798620bb64678aa5c6c5027b0b866, type: 2}

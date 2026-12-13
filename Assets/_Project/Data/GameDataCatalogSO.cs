@@ -9,6 +9,7 @@ namespace AmbivalentSolipsism.Data
         public EconomySettingsSO EconomySettings;
         public ReformSettingsSO ReformSettings;
         public DistortionSettingsSO DistortionSettings;
+        public FactionSettingsSO FactionSettings;
         public StealthSettingsSO StealthSettings;
         public List<ResourceDataSO> Resources = new List<ResourceDataSO>();
         public List<BuildingDataSO> Buildings = new List<BuildingDataSO>();
@@ -27,5 +28,6 @@ namespace AmbivalentSolipsism.Data
         public SpeechDataSO FindSpeech(string id) { return Speeches.Find(s => s != null && s.Id == id); }
         public StealthMissionDataSO FindMission(string id) { return StealthMissions.Find(m => m != null && m.Id == id); }
         public ReformDataSO FindReform(string id) { return Reforms.Find(r => r != null && r.Id == id); }
+        public FactionDataSO FindFaction(string id) { return Factions.Find(f => f != null && f.Id == id); }
     }
 }

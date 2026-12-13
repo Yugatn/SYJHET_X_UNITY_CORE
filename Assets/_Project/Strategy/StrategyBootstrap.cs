@@ -271,6 +271,7 @@ namespace AmbivalentSolipsism.Strategy
                 Burnout = _speeches.Burnout,
                 ActiveDecreeId = _decrees.ActiveDecreeId,
                 ActiveReforms = _reforms != null ? new System.Collections.Generic.List<string>(_reforms.ActiveReformIds) : new System.Collections.Generic.List<string>(),
+                Factions = ServiceLocator.TryGet<IFactionService>(out IFactionService factionService) && factionService != null ? factionService.CaptureEntries() : new System.Collections.Generic.List<FactionEntry>(),
                 Dissonance = _dissonance != null ? _dissonance.Dissonance : 0f,
                 Resources = Wallet.ToSaveEntries()
             };
@@ -309,6 +310,7 @@ namespace AmbivalentSolipsism.Strategy
             EnsureReformServices();
             if (_reforms != null) _reforms.RestoreActive(data.ActiveReforms);
             if (_dissonance != null) _dissonance.Restore(data.Dissonance);
+            if (ServiceLocator.TryGet<IFactionService>(out IFactionService factions) && factions != null) factions.Restore(data.Factions);
             Won = false; Lost = false;
             RefreshBuildingViews();
             if (_catalog.Waves.Count > 0) Waves.StartWave(_catalog.Waves[0]);

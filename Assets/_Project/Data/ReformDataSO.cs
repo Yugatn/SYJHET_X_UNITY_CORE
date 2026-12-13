@@ -7,7 +7,7 @@ namespace AmbivalentSolipsism.Data
     public enum ReformBranch { Economic, Political, Ideological, Military, Anomalous }
 
     // Философская линия реформы: какую «истину» она утверждает.
-    public enum PhilosophyLine { Order, Chaos, Hope, Survival, Ambivalence }
+    public enum PhilosophyLine { Order, Chaos, Hope, Survival, Ambivalence, Rational }
 
     [Serializable]
     public sealed class ReformFactionShift

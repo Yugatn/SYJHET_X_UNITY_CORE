@@ -89,3 +89,13 @@ namespace AmbivalentSolipsism.Core.Services
         void Restore(float value);
     }
 }
+
+namespace AmbivalentSolipsism.Core.Services
+{
+    public interface IFactionService
+    {
+        float GetInfluence(string factionId);
+        System.Collections.Generic.List<AmbivalentSolipsism.Core.Save.FactionEntry> CaptureEntries();
+        void Restore(System.Collections.Generic.IEnumerable<AmbivalentSolipsism.Core.Save.FactionEntry> entries);
+    }
+}

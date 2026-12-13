@@ -199,3 +199,15 @@ namespace AmbivalentSolipsism.Core.Events
         { Dissonance = dissonance; Delta = delta; }
     }
 }
+
+namespace AmbivalentSolipsism.Core.Events
+{
+    public readonly struct FactionInfluenceChangedEvent
+    {
+        public readonly string FactionId;
+        public readonly float Influence;
+        public readonly float Delta;
+        public FactionInfluenceChangedEvent(string factionId, float influence, float delta)
+        { FactionId = factionId; Influence = influence; Delta = delta; }
+    }
+}

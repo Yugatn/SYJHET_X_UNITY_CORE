@@ -4,6 +4,7 @@ using AmbivalentSolipsism.Data;
 using AmbivalentSolipsism.Strategy;
 using AmbivalentSolipsism.Reforms;
 using AmbivalentSolipsism.Surreal;
+using AmbivalentSolipsism.Meta;
 using AmbivalentSolipsism.UI;
 using UnityEditor;
 using UnityEditor.SceneManagement;
@@ -267,6 +268,16 @@ namespace AmbivalentSolipsism.EditorTools
             ambivalent.WordGain = 12f; ambivalent.PanicDelta = -8f; ambivalent.CooldownSeconds = 45f; ambivalent.BurnoutGain = 25f;
             EditorUtility.SetDirty(ambivalent);
 
+            // --- Фракции-философии (IMP-004) ---
+            EnsureFolder(Root + "/Factions");
+            FactionSettingsSO factionSettings = CreateAsset<FactionSettingsSO>(Root + "/Settings/FactionSettings.asset");
+            EditorUtility.SetDirty(factionSettings);
+            FactionDataSO facLoyal = CreateFaction("loyalists", "Лоялисты", 50f, PhilosophyLine.Order, "Порядок через веру в лидера. Одна воля, один голос, одна правда на всех.");
+            FactionDataSO facRadical = CreateFaction("radicals", "Радикалы", 35f, PhilosophyLine.Chaos, "Гнев как очищение. Старый мир должен сгореть, чтобы новый мог начаться.");
+            FactionDataSO facTechno = CreateFaction("technocrats", "Технократы", 45f, PhilosophyLine.Rational, "Реальность измеряется данными. Что не посчитано, того не существует.");
+            FactionDataSO facOld = CreateFaction("oldregime", "Старорежимники", 30f, PhilosophyLine.Order, "Прошлое — единственная истина. Всё новое — лишь порча проверенного.");
+            FactionDataSO facStreet = CreateFaction("street", "Улица", 40f, PhilosophyLine.Survival, "Реальность — это то, что можно взять. Остальное — разговоры.");
+
             GameDataCatalogSO catalog = CreateAsset<GameDataCatalogSO>(Root + "/GameDataCatalog.asset");
             catalog.EconomySettings = economy;
             catalog.StealthSettings = stealth;
@@ -279,6 +290,8 @@ namespace AmbivalentSolipsism.EditorTools
             catalog.Speeches = new List<SpeechDataSO> { hope, order, ambivalent };
             catalog.ReformSettings = reformSettings;
             catalog.DistortionSettings = distortionSettings;
+            catalog.FactionSettings = factionSettings;
+            catalog.Factions = new List<FactionDataSO> { facLoyal, facRadical, facTechno, facOld, facStreet };
             catalog.Reforms = new List<ReformDataSO> { central, liberal, wordInstitute };
             EditorUtility.SetDirty(catalog);
 
@@ -359,6 +372,9 @@ namespace AmbivalentSolipsism.EditorTools
             CreateButton(canvasGo.transform, "Сохранить", new Vector2(180f, 90f), font, StrategyButtonAction.Save, null);
             CreateButton(canvasGo.transform, "Загрузить", new Vector2(320f, 90f), font, StrategyButtonAction.Load, null);
 
+            GameObject factionModuleGo = new GameObject("FactionModule");
+            factionModuleGo.AddComponent<FactionModuleInstaller>();
+
             GameObject distortionModuleGo = new GameObject("DistortionModule");
             distortionModuleGo.AddComponent<DissonanceDistortionService>();
 
@@ -373,6 +389,15 @@ namespace AmbivalentSolipsism.EditorTools
         private static ResourceAmount Amt(ResourceDataSO resource, float amount)
         {
             return new ResourceAmount { Resource = resource, Amount = amount };
+        }
+
+        private static FactionDataSO CreateFaction(string id, string displayName, float influence, PhilosophyLine philosophy, string platform)
+        {
+            FactionDataSO asset = CreateAsset<FactionDataSO>(Root + "/Factions/Faction_" + id + ".asset");
+            asset.Id = id; asset.DisplayName = displayName; asset.StartingInfluence = influence;
+            asset.Philosophy = philosophy; asset.Platform = platform;
+            EditorUtility.SetDirty(asset);
+            return asset;
         }
 
         private static ResourceDataSO CreateResource(string id, string displayName, float start, float cap, Color color)

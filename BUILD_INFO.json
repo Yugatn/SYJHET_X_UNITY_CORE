@@ -1,9 +1,9 @@
 {
   "project": "Ambivalent Solipsism",
-  "iteration": "IMP-003",
+  "iteration": "IMP-004",
   "iteration_type": "improvement",
-  "base_version": "AS_ITER_IMP002",
-  "name": "Visual Distortions",
+  "base_version": "AS_ITER_IMP003",
+  "name": "Faction Philosophies",
   "date": "2026-12-13",
   "unity_version": "6000.0.58f2",
   "unity_min": "6000.0.58f2",
