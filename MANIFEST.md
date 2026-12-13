@@ -1,284 +1,292 @@
-# MANIFEST — AS_ITER_IMP002 (GitHub overlay)
+# MANIFEST — AS_ITER_IMP003_visual_distortions
 
 | Путь | Назначение | Зависимости |
 |---|---|---|
-| `Assets/_Project.meta` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Art.meta` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Art/README.md` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Audio.meta` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Audio/AmbivalentSolipsism.Audio.asmdef` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Audio/AudioService.cs` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Audio/AudioService.cs.meta` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Core.meta` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Core/AmbivalentSolipsism.Core.asmdef` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Core/DissonanceMath.cs` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Core/DissonanceMath.cs.meta` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Core/Events.meta` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Core/Events/GameEvents.cs` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Core/Events/GameEvents.cs.meta` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Core/GameMode.cs` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Core/GameMode.cs.meta` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Core/Pooling.meta` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Core/Pooling/MonoPool.cs` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Core/Pooling/MonoPool.cs.meta` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Core/Save.meta` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Core/Save/ISaveService.cs` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Core/Save/ISaveService.cs.meta` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Core/Save/SaveData.cs` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Core/Save/SaveData.cs.meta` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Core/Save/SaveService.cs` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Core/Save/SaveService.cs.meta` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Core/SceneLoader.cs` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Core/SceneLoader.cs.meta` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Core/Services.meta` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Core/Services/Contracts.cs` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Core/Services/Contracts.cs.meta` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Core/Services/EventBus.cs` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Core/Services/EventBus.cs.meta` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Core/Services/IEventBus.cs` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Core/Services/IEventBus.cs.meta` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Core/Services/ServiceLocator.cs` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Core/Services/ServiceLocator.cs.meta` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Data.meta` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Data/AmbivalentSolipsism.Data.asmdef` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Data/BuildingDataSO.cs` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Data/BuildingDataSO.cs.meta` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Data/Buildings.meta` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Data/Buildings/Building_AirDefense.asset` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Data/Buildings/Building_AirDefense.asset.meta` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Data/Buildings/Building_Bakery.asset` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Data/Buildings/Building_Bakery.asset.meta` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Data/Buildings/Building_Farm.asset` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Data/Buildings/Building_Farm.asset.meta` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Data/Buildings/Building_GatheringCenter.asset` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Data/Buildings/Building_GatheringCenter.asset.meta` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Data/Buildings/Building_Generator.asset` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Data/Buildings/Building_Generator.asset.meta` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Data/Buildings/Building_HQ.asset` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Data/Buildings/Building_HQ.asset.meta` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Data/Buildings/Building_Mill.asset` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Data/Buildings/Building_Mill.asset.meta` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Data/Buildings/Building_OilWell.asset` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Data/Buildings/Building_OilWell.asset.meta` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Data/Buildings/Building_PlasticPlant.asset` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Data/Buildings/Building_PlasticPlant.asset.meta` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Data/Buildings/Building_Workshop.asset` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Data/Buildings/Building_Workshop.asset.meta` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Data/DecreeDataSO.cs` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Data/DecreeDataSO.cs.meta` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Data/Decrees.meta` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Data/Decrees/Decree_FreeMarket.asset` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Data/Decrees/Decree_FreeMarket.asset.meta` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Data/Decrees/Decree_Subsidies.asset` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Data/Decrees/Decree_Subsidies.asset.meta` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Data/Decrees/Decree_WasteSorting.asset` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Data/Decrees/Decree_WasteSorting.asset.meta` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Data/DroneDataSO.cs` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Data/DroneDataSO.cs.meta` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Data/Drones.meta` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Data/Drones/Drone_Flame.asset` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Data/Drones/Drone_Flame.asset.meta` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Data/Drones/Drone_Kamikaze.asset` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Data/Drones/Drone_Kamikaze.asset.meta` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Data/Drones/Drone_Scout.asset` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Data/Drones/Drone_Scout.asset.meta` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Data/Drones/Drone_Skrebni.asset` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Data/Drones/Drone_Skrebni.asset.meta` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Data/EconomySettingsSO.cs` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Data/EconomySettingsSO.cs.meta` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Data/FactionDataSO.cs` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Data/FactionDataSO.cs.meta` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Data/Factions.meta` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Data/GameDataCatalog.asset` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Data/GameDataCatalog.asset.meta` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Data/GameDataCatalogSO.cs` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Data/GameDataCatalogSO.cs.meta` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Data/MinisterDataSO.cs` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Data/MinisterDataSO.cs.meta` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Data/Ministers.meta` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Data/Missions.meta` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Data/RecipeDataSO.cs` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Data/RecipeDataSO.cs.meta` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Data/Recipes.meta` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Data/Recipes/Recipe_Bread.asset` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Data/Recipes/Recipe_Bread.asset.meta` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Data/Recipes/Recipe_Flour.asset` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Data/Recipes/Recipe_Flour.asset.meta` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Data/Recipes/Recipe_Parts.asset` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Data/Recipes/Recipe_Parts.asset.meta` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Data/Recipes/Recipe_Plastic.asset` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Data/Recipes/Recipe_Plastic.asset.meta` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Data/ReformDataSO.cs` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Data/ReformDataSO.cs.meta` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Data/ReformSettingsSO.cs` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Data/ReformSettingsSO.cs.meta` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Data/Reforms.meta` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Data/Reforms/Reform_Centralization.asset` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Data/Reforms/Reform_Centralization.asset.meta` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Data/Reforms/Reform_Liberalization.asset` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Data/Reforms/Reform_Liberalization.asset.meta` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Data/Reforms/Reform_WordInstitute.asset` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Data/Reforms/Reform_WordInstitute.asset.meta` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Data/ResourceDataSO.cs` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Data/ResourceDataSO.cs.meta` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Data/Resources.meta` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Data/Resources/Resource_echo.asset` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Data/Resources/Resource_echo.asset.meta` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Data/Resources/Resource_energy.asset` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Data/Resources/Resource_energy.asset.meta` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Data/Resources/Resource_flour.asset` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Data/Resources/Resource_flour.asset.meta` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Data/Resources/Resource_food.asset` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Data/Resources/Resource_food.asset.meta` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Data/Resources/Resource_grain.asset` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Data/Resources/Resource_grain.asset.meta` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Data/Resources/Resource_metal.asset` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Data/Resources/Resource_metal.asset.meta` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Data/Resources/Resource_oil.asset` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Data/Resources/Resource_oil.asset.meta` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Data/Resources/Resource_parts.asset` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Data/Resources/Resource_parts.asset.meta` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Data/Resources/Resource_plastic.asset` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Data/Resources/Resource_plastic.asset.meta` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Data/Resources/Resource_word.asset` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Data/Resources/Resource_word.asset.meta` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Data/Settings.meta` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Data/Settings/EconomySettings.asset` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Data/Settings/EconomySettings.asset.meta` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Data/Settings/ReformSettings.asset` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Data/Settings/ReformSettings.asset.meta` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Data/Settings/StealthSettings.asset` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Data/Settings/StealthSettings.asset.meta` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Data/SpeechDataSO.cs` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Data/SpeechDataSO.cs.meta` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Data/Speeches.meta` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Data/Speeches/Speech_Ambivalent.asset` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Data/Speeches/Speech_Ambivalent.asset.meta` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Data/Speeches/Speech_Hope.asset` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Data/Speeches/Speech_Hope.asset.meta` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Data/Speeches/Speech_Order.asset` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Data/Speeches/Speech_Order.asset.meta` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Data/StealthMissionDataSO.cs` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Data/StealthMissionDataSO.cs.meta` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Data/StealthSettingsSO.cs` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Data/StealthSettingsSO.cs.meta` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Data/WaveDataSO.cs` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Data/WaveDataSO.cs.meta` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Data/Waves.meta` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Data/Waves/Wave_1.asset` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Data/Waves/Wave_1.asset.meta` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Editor.meta` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Editor/AmbivalentSolipsism.Editor.asmdef` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Editor/DefaultContentFactory.cs` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Editor/DefaultContentFactory.cs.meta` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Editor/UrpSetup.cs` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Editor/UrpSetup.cs.meta` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Meta.meta` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Meta/AmbivalentSolipsism.Meta.asmdef` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Meta/CrisisLoopController.cs` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Meta/CrisisLoopController.cs.meta` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Meta/GameModeController.cs` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Meta/GameModeController.cs.meta` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Reforms.meta` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Reforms/AmbivalentSolipsism.Reforms.asmdef` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Reforms/CognitiveDissonanceService.cs` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Reforms/CognitiveDissonanceService.cs.meta` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Reforms/ReformModuleInstaller.cs` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Reforms/ReformModuleInstaller.cs.meta` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Reforms/ReformService.cs` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Reforms/ReformService.cs.meta` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Scenes.meta` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Scenes/L01_Strategy_Revolution.unity` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Scenes/L01_Strategy_Revolution.unity.meta` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Settings.meta` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Settings/README.md` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Stealth.meta` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Stealth/AmbivalentSolipsism.Stealth.asmdef` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Stealth/Combat.meta` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Stealth/Combat/FightResolver.cs` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Stealth/Combat/FightResolver.cs.meta` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Stealth/Detection.meta` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Stealth/Detection/StealthCalculators.cs` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Stealth/Detection/StealthCalculators.cs.meta` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Stealth/Patrol.meta` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Stealth/Patrol/PatrolAI.cs` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Stealth/Patrol/PatrolAI.cs.meta` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Stealth/Player.meta` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Stealth/Player/PlayerStealthController.cs` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Stealth/Player/PlayerStealthController.cs.meta` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Stealth/Prefabs.meta` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Stealth/Prefabs/README.md` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Strategy.meta` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Strategy/AmbivalentSolipsism.Strategy.asmdef` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Strategy/Construction.meta` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Strategy/Construction/ConstructionService.cs` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Strategy/Construction/ConstructionService.cs.meta` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Strategy/Construction/GridAndBuildings.cs` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Strategy/Construction/GridAndBuildings.cs.meta` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Strategy/Decrees.meta` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Strategy/Decrees/DecreeService.cs` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Strategy/Decrees/DecreeService.cs.meta` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Strategy/Decrees/TaxService.cs` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Strategy/Decrees/TaxService.cs.meta` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Strategy/Defense.meta` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Strategy/Defense/DefenseServices.cs` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Strategy/Defense/DefenseServices.cs.meta` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Strategy/Defense/NetworkAndRiot.cs` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Strategy/Defense/NetworkAndRiot.cs.meta` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Strategy/Economy.meta` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Strategy/Economy/EconomyService.cs` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Strategy/Economy/EconomyService.cs.meta` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Strategy/Economy/RecipeService.cs` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Strategy/Economy/RecipeService.cs.meta` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Strategy/Economy/ResourceWallet.cs` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Strategy/Economy/ResourceWallet.cs.meta` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Strategy/Prefabs.meta` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Strategy/Prefabs/README.md` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Strategy/Social.meta` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Strategy/Social/SocialReformService.cs` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Strategy/Social/SocialReformService.cs.meta` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Strategy/Speeches.meta` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Strategy/Speeches/SpeechAndPanic.cs` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Strategy/Speeches/SpeechAndPanic.cs.meta` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Strategy/StrategyBootstrap.cs` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Strategy/StrategyBootstrap.cs.meta` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Strategy/View.meta` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Strategy/View/ProceduralView.cs` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Strategy/View/ProceduralView.cs.meta` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Surreal.meta` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Surreal/AmbivalentSolipsism.Surreal.asmdef` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Surreal/AnomalyService.cs` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Surreal/AnomalyService.cs.meta` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Tests.meta` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Tests/EditMode.meta` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Tests/EditMode/AmbivalentSolipsism.Tests.asmdef` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Tests/EditMode/MvpLogicTests.cs` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/Tests/EditMode/MvpLogicTests.cs.meta` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/UI.meta` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/UI/AmbivalentSolipsism.UI.asmdef` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/UI/Prefabs.meta` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/UI/Prefabs/README.md` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/UI/ResourceHUD.cs` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/UI/ResourceHUD.cs.meta` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/UI/StrategyButton.cs` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/UI/StrategyButton.cs.meta` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/UI/StrategyPanel.cs` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Assets/_Project/UI/StrategyPanel.cs.meta` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `BUILD_INFO.json` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `CHANGELOG.md` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Docs/ARCHITECTURE.md` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Docs/AUDIT.md` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Docs/GDD.md` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Docs/GITHUB_STRUCTURE.md` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Docs/IMPROVEMENT_AUDIT.md` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Docs/PHILOSOPHY.md` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Docs/ROADMAP.md` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `GITHUB_UPLOAD.md` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Packages/manifest.json` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `ProjectSettings/EditorBuildSettings.asset` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `ProjectSettings/ProjectVersion.txt` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `README_IMPORT.md` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `README_UNITY_PROJECT.md` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
-| `Tools/generate_playable_content.py` | Unity-проект + доки для SYJHET_X_UNITY_CORE | — |
+| `Assets/_Project.meta` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Art.meta` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Art/README.md` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Audio.meta` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Audio/AmbivalentSolipsism.Audio.asmdef` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Audio/AudioService.cs` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Audio/AudioService.cs.meta` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Core.meta` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Core/AmbivalentSolipsism.Core.asmdef` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Core/DissonanceMath.cs` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Core/DissonanceMath.cs.meta` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Core/Events.meta` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Core/Events/GameEvents.cs` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Core/Events/GameEvents.cs.meta` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Core/GameMode.cs` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Core/GameMode.cs.meta` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Core/Pooling.meta` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Core/Pooling/MonoPool.cs` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Core/Pooling/MonoPool.cs.meta` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Core/Save.meta` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Core/Save/ISaveService.cs` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Core/Save/ISaveService.cs.meta` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Core/Save/SaveData.cs` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Core/Save/SaveData.cs.meta` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Core/Save/SaveService.cs` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Core/Save/SaveService.cs.meta` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Core/SceneLoader.cs` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Core/SceneLoader.cs.meta` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Core/Services.meta` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Core/Services/Contracts.cs` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Core/Services/Contracts.cs.meta` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Core/Services/EventBus.cs` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Core/Services/EventBus.cs.meta` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Core/Services/IEventBus.cs` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Core/Services/IEventBus.cs.meta` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Core/Services/ServiceLocator.cs` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Core/Services/ServiceLocator.cs.meta` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Data.meta` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Data/AmbivalentSolipsism.Data.asmdef` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Data/BuildingDataSO.cs` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Data/BuildingDataSO.cs.meta` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Data/Buildings.meta` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Data/Buildings/Building_AirDefense.asset` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Data/Buildings/Building_AirDefense.asset.meta` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Data/Buildings/Building_Bakery.asset` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Data/Buildings/Building_Bakery.asset.meta` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Data/Buildings/Building_Farm.asset` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Data/Buildings/Building_Farm.asset.meta` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Data/Buildings/Building_GatheringCenter.asset` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Data/Buildings/Building_GatheringCenter.asset.meta` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Data/Buildings/Building_Generator.asset` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Data/Buildings/Building_Generator.asset.meta` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Data/Buildings/Building_HQ.asset` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Data/Buildings/Building_HQ.asset.meta` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Data/Buildings/Building_Mill.asset` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Data/Buildings/Building_Mill.asset.meta` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Data/Buildings/Building_OilWell.asset` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Data/Buildings/Building_OilWell.asset.meta` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Data/Buildings/Building_PlasticPlant.asset` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Data/Buildings/Building_PlasticPlant.asset.meta` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Data/Buildings/Building_Workshop.asset` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Data/Buildings/Building_Workshop.asset.meta` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Data/DecreeDataSO.cs` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Data/DecreeDataSO.cs.meta` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Data/Decrees.meta` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Data/Decrees/Decree_FreeMarket.asset` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Data/Decrees/Decree_FreeMarket.asset.meta` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Data/Decrees/Decree_Subsidies.asset` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Data/Decrees/Decree_Subsidies.asset.meta` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Data/Decrees/Decree_WasteSorting.asset` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Data/Decrees/Decree_WasteSorting.asset.meta` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Data/DistortionSettingsSO.cs` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Data/DistortionSettingsSO.cs.meta` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Data/DroneDataSO.cs` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Data/DroneDataSO.cs.meta` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Data/Drones.meta` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Data/Drones/Drone_Flame.asset` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Data/Drones/Drone_Flame.asset.meta` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Data/Drones/Drone_Kamikaze.asset` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Data/Drones/Drone_Kamikaze.asset.meta` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Data/Drones/Drone_Scout.asset` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Data/Drones/Drone_Scout.asset.meta` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Data/Drones/Drone_Skrebni.asset` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Data/Drones/Drone_Skrebni.asset.meta` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Data/EconomySettingsSO.cs` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Data/EconomySettingsSO.cs.meta` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Data/FactionDataSO.cs` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Data/FactionDataSO.cs.meta` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Data/Factions.meta` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Data/GameDataCatalog.asset` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Data/GameDataCatalog.asset.meta` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Data/GameDataCatalogSO.cs` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Data/GameDataCatalogSO.cs.meta` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Data/MinisterDataSO.cs` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Data/MinisterDataSO.cs.meta` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Data/Ministers.meta` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Data/Missions.meta` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Data/RecipeDataSO.cs` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Data/RecipeDataSO.cs.meta` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Data/Recipes.meta` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Data/Recipes/Recipe_Bread.asset` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Data/Recipes/Recipe_Bread.asset.meta` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Data/Recipes/Recipe_Flour.asset` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Data/Recipes/Recipe_Flour.asset.meta` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Data/Recipes/Recipe_Parts.asset` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Data/Recipes/Recipe_Parts.asset.meta` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Data/Recipes/Recipe_Plastic.asset` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Data/Recipes/Recipe_Plastic.asset.meta` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Data/ReformDataSO.cs` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Data/ReformDataSO.cs.meta` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Data/ReformSettingsSO.cs` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Data/ReformSettingsSO.cs.meta` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Data/Reforms.meta` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Data/Reforms/Reform_Centralization.asset` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Data/Reforms/Reform_Centralization.asset.meta` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Data/Reforms/Reform_Liberalization.asset` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Data/Reforms/Reform_Liberalization.asset.meta` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Data/Reforms/Reform_WordInstitute.asset` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Data/Reforms/Reform_WordInstitute.asset.meta` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Data/ResourceDataSO.cs` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Data/ResourceDataSO.cs.meta` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Data/Resources.meta` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Data/Resources/Resource_echo.asset` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Data/Resources/Resource_echo.asset.meta` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Data/Resources/Resource_energy.asset` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Data/Resources/Resource_energy.asset.meta` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Data/Resources/Resource_flour.asset` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Data/Resources/Resource_flour.asset.meta` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Data/Resources/Resource_food.asset` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Data/Resources/Resource_food.asset.meta` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Data/Resources/Resource_grain.asset` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Data/Resources/Resource_grain.asset.meta` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Data/Resources/Resource_metal.asset` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Data/Resources/Resource_metal.asset.meta` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Data/Resources/Resource_oil.asset` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Data/Resources/Resource_oil.asset.meta` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Data/Resources/Resource_parts.asset` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Data/Resources/Resource_parts.asset.meta` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Data/Resources/Resource_plastic.asset` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Data/Resources/Resource_plastic.asset.meta` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Data/Resources/Resource_word.asset` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Data/Resources/Resource_word.asset.meta` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Data/Settings.meta` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Data/Settings/DistortionSettings.asset` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Data/Settings/DistortionSettings.asset.meta` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Data/Settings/EconomySettings.asset` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Data/Settings/EconomySettings.asset.meta` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Data/Settings/ReformSettings.asset` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Data/Settings/ReformSettings.asset.meta` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Data/Settings/StealthSettings.asset` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Data/Settings/StealthSettings.asset.meta` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Data/SpeechDataSO.cs` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Data/SpeechDataSO.cs.meta` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Data/Speeches.meta` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Data/Speeches/Speech_Ambivalent.asset` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Data/Speeches/Speech_Ambivalent.asset.meta` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Data/Speeches/Speech_Hope.asset` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Data/Speeches/Speech_Hope.asset.meta` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Data/Speeches/Speech_Order.asset` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Data/Speeches/Speech_Order.asset.meta` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Data/StealthMissionDataSO.cs` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Data/StealthMissionDataSO.cs.meta` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Data/StealthSettingsSO.cs` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Data/StealthSettingsSO.cs.meta` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Data/WaveDataSO.cs` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Data/WaveDataSO.cs.meta` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Data/Waves.meta` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Data/Waves/Wave_1.asset` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Data/Waves/Wave_1.asset.meta` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Editor.meta` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Editor/AmbivalentSolipsism.Editor.asmdef` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Editor/DefaultContentFactory.cs` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Editor/DefaultContentFactory.cs.meta` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Editor/UrpSetup.cs` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Editor/UrpSetup.cs.meta` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Meta.meta` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Meta/AmbivalentSolipsism.Meta.asmdef` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Meta/CrisisLoopController.cs` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Meta/CrisisLoopController.cs.meta` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Meta/GameModeController.cs` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Meta/GameModeController.cs.meta` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Reforms.meta` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Reforms/AmbivalentSolipsism.Reforms.asmdef` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Reforms/CognitiveDissonanceService.cs` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Reforms/CognitiveDissonanceService.cs.meta` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Reforms/ReformModuleInstaller.cs` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Reforms/ReformModuleInstaller.cs.meta` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Reforms/ReformService.cs` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Reforms/ReformService.cs.meta` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Scenes.meta` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Scenes/L01_Strategy_Revolution.unity` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Scenes/L01_Strategy_Revolution.unity.meta` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Settings.meta` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Settings/README.md` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Stealth.meta` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Stealth/AmbivalentSolipsism.Stealth.asmdef` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Stealth/Combat.meta` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Stealth/Combat/FightResolver.cs` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Stealth/Combat/FightResolver.cs.meta` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Stealth/Detection.meta` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Stealth/Detection/StealthCalculators.cs` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Stealth/Detection/StealthCalculators.cs.meta` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Stealth/Patrol.meta` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Stealth/Patrol/PatrolAI.cs` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Stealth/Patrol/PatrolAI.cs.meta` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Stealth/Player.meta` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Stealth/Player/PlayerStealthController.cs` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Stealth/Player/PlayerStealthController.cs.meta` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Stealth/Prefabs.meta` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Stealth/Prefabs/README.md` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Strategy.meta` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Strategy/AmbivalentSolipsism.Strategy.asmdef` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Strategy/Construction.meta` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Strategy/Construction/ConstructionService.cs` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Strategy/Construction/ConstructionService.cs.meta` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Strategy/Construction/GridAndBuildings.cs` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Strategy/Construction/GridAndBuildings.cs.meta` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Strategy/Decrees.meta` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Strategy/Decrees/DecreeService.cs` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Strategy/Decrees/DecreeService.cs.meta` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Strategy/Decrees/TaxService.cs` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Strategy/Decrees/TaxService.cs.meta` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Strategy/Defense.meta` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Strategy/Defense/DefenseServices.cs` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Strategy/Defense/DefenseServices.cs.meta` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Strategy/Defense/NetworkAndRiot.cs` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Strategy/Defense/NetworkAndRiot.cs.meta` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Strategy/Economy.meta` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Strategy/Economy/EconomyService.cs` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Strategy/Economy/EconomyService.cs.meta` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Strategy/Economy/RecipeService.cs` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Strategy/Economy/RecipeService.cs.meta` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Strategy/Economy/ResourceWallet.cs` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Strategy/Economy/ResourceWallet.cs.meta` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Strategy/Prefabs.meta` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Strategy/Prefabs/README.md` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Strategy/Social.meta` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Strategy/Social/SocialReformService.cs` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Strategy/Social/SocialReformService.cs.meta` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Strategy/Speeches.meta` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Strategy/Speeches/SpeechAndPanic.cs` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Strategy/Speeches/SpeechAndPanic.cs.meta` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Strategy/StrategyBootstrap.cs` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Strategy/StrategyBootstrap.cs.meta` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Strategy/View.meta` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Strategy/View/ProceduralView.cs` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Strategy/View/ProceduralView.cs.meta` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Surreal.meta` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Surreal/AmbivalentSolipsism.Surreal.asmdef` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Surreal/AnomalyService.cs` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Surreal/AnomalyService.cs.meta` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Surreal/DissonanceDistortionService.cs` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Surreal/DissonanceDistortionService.cs.meta` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Surreal/DistortionCalculator.cs` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Surreal/DistortionCalculator.cs.meta` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Tests.meta` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Tests/EditMode.meta` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Tests/EditMode/AmbivalentSolipsism.Tests.asmdef` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Tests/EditMode/MvpLogicTests.cs` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/Tests/EditMode/MvpLogicTests.cs.meta` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/UI.meta` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/UI/AmbivalentSolipsism.UI.asmdef` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/UI/Prefabs.meta` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/UI/Prefabs/README.md` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/UI/ResourceHUD.cs` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/UI/ResourceHUD.cs.meta` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/UI/StrategyButton.cs` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/UI/StrategyButton.cs.meta` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/UI/StrategyPanel.cs` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Assets/_Project/UI/StrategyPanel.cs.meta` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `BUILD_INFO.json` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `CHANGELOG.md` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Docs/ARCHITECTURE.md` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Docs/AUDIT.md` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Docs/GDD.md` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Docs/GITHUB_STRUCTURE.md` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Docs/IMPROVEMENT_AUDIT.md` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Docs/PHILOSOPHY.md` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Docs/ROADMAP.md` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `GITHUB_UPLOAD.md` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Packages/manifest.json` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `ProjectSettings/EditorBuildSettings.asset` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `ProjectSettings/ProjectVersion.txt` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `README_IMPORT.md` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `README_UNITY_PROJECT.md` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
+| `Tools/generate_playable_content.py` | срез IMP-002 + IMP-003 (см. CHANGELOG) | — |
 
-Примечание: .meta включены намеренно — GUID-ссылки сцены/SO. Папки 00–07 репозитория архивом не затрагиваются.
+Примечание: .meta включены намеренно — GUID-ссылки сцены/SO.

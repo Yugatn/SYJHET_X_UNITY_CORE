@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using AmbivalentSolipsism.Data;
 using AmbivalentSolipsism.Strategy;
 using AmbivalentSolipsism.Reforms;
+using AmbivalentSolipsism.Surreal;
 using AmbivalentSolipsism.UI;
 using UnityEditor;
 using UnityEditor.SceneManagement;
@@ -231,6 +232,8 @@ namespace AmbivalentSolipsism.EditorTools
 
             // --- Реформы (AS_ITER_001): противоречия, диссонанс, «Слово» ---
             ReformSettingsSO reformSettings = CreateAsset<ReformSettingsSO>(Root + "/Settings/ReformSettings.asset");
+            DistortionSettingsSO distortionSettings = CreateAsset<DistortionSettingsSO>(Root + "/Settings/DistortionSettings.asset");
+            EditorUtility.SetDirty(distortionSettings);
             EditorUtility.SetDirty(reformSettings);
 
             SpeechDataSO order = CreateAsset<SpeechDataSO>(Root + "/Speeches/Speech_Order.asset");
@@ -275,6 +278,7 @@ namespace AmbivalentSolipsism.EditorTools
             catalog.Recipes = new List<RecipeDataSO> { recipeFlour, recipeBread, recipeParts, recipePlastic };
             catalog.Speeches = new List<SpeechDataSO> { hope, order, ambivalent };
             catalog.ReformSettings = reformSettings;
+            catalog.DistortionSettings = distortionSettings;
             catalog.Reforms = new List<ReformDataSO> { central, liberal, wordInstitute };
             EditorUtility.SetDirty(catalog);
 
@@ -354,6 +358,9 @@ namespace AmbivalentSolipsism.EditorTools
             CreateButton(canvasGo.transform, "Речь: Надежда", new Vector2(320f, 40f), font, StrategyButtonAction.PerformSpeech, null);
             CreateButton(canvasGo.transform, "Сохранить", new Vector2(180f, 90f), font, StrategyButtonAction.Save, null);
             CreateButton(canvasGo.transform, "Загрузить", new Vector2(320f, 90f), font, StrategyButtonAction.Load, null);
+
+            GameObject distortionModuleGo = new GameObject("DistortionModule");
+            distortionModuleGo.AddComponent<DissonanceDistortionService>();
 
             GameObject reformModuleGo = new GameObject("ReformModule");
             reformModuleGo.AddComponent<ReformModuleInstaller>();

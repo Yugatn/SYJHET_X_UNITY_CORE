@@ -8,6 +8,7 @@ namespace AmbivalentSolipsism.Data
     {
         public EconomySettingsSO EconomySettings;
         public ReformSettingsSO ReformSettings;
+        public DistortionSettingsSO DistortionSettings;
         public StealthSettingsSO StealthSettings;
         public List<ResourceDataSO> Resources = new List<ResourceDataSO>();
         public List<BuildingDataSO> Buildings = new List<BuildingDataSO>();

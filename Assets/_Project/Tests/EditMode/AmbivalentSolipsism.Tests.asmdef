@@ -6,7 +6,8 @@
     "AmbivalentSolipsism.Data",
     "AmbivalentSolipsism.Strategy",
     "AmbivalentSolipsism.Stealth",
-    "AmbivalentSolipsism.Reforms"
+    "AmbivalentSolipsism.Reforms",
+    "AmbivalentSolipsism.Surreal"
   ],
   "includePlatforms": [
     "Editor"

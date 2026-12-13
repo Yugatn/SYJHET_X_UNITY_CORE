@@ -9,7 +9,8 @@
     "AmbivalentSolipsism.Audio",
     "Unity.RenderPipelines.Universal.Runtime",
     "Unity.RenderPipelines.Core.Runtime",
-    "AmbivalentSolipsism.Reforms"
+    "AmbivalentSolipsism.Reforms",
+    "AmbivalentSolipsism.Surreal"
   ],
   "includePlatforms": [
     "Editor"

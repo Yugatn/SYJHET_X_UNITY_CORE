@@ -21,6 +21,10 @@ namespace AmbivalentSolipsism.UI
         [SerializeField] private Text _statusText;
 
         private IEventBus _bus;
+        private float _dissonance;
+        private Vector2 _statusBasePos;
+        private Vector2 _dissonanceBasePos;
+        private bool _basePosCaptured;
         private readonly string[] _resourceIds = { ResourceIds.Metal, ResourceIds.Food, ResourceIds.Energy, ResourceIds.Word, ResourceIds.Echo, ResourceIds.Oil, ResourceIds.Grain, ResourceIds.Flour, ResourceIds.Parts, ResourceIds.Plastic };
         private readonly string[] _resourceNames = { "Металл", "Еда", "Энергия", "Слово", "Эхо", "Нефть", "Зерно", "Мука", "Детали", "Пластик" };
 
@@ -72,8 +76,48 @@ namespace AmbivalentSolipsism.UI
         private void OnDestroyed(HQDestroyedEvent e) { SetStatus("Поражение: штаб уничтожен."); }
         private void OnSaved(GameSavedEvent e) { SetStatus("Игра сохранена."); }
         private void OnRiot(RiotStartedEvent e) { SetStatus("Бунт! Отключено здание: " + e.BuildingId); }
+        private void Update()
+        {
+            // Глюк UI при диссонансе 30+ (IMP-003): лёгкий джиттер текстов.
+            // Обратимо: ниже порога позиции возвращаются в базу точно.
+            if (!_basePosCaptured) CaptureBasePos();
+            AmbivalentSolipsism.Data.DistortionSettingsSO settings = GetDistortionSettings();
+            float amp = 0f; float freq = 13f;
+            if (settings != null && _dissonance >= settings.UiGlitchThreshold)
+            {
+                float intensity = Mathf.Clamp01((_dissonance - settings.UiGlitchThreshold) / 70f) + 0.3f;
+                amp = settings.UiJitterAmplitude * intensity;
+                freq = settings.UiJitterFrequency;
+            }
+            ApplyJitter(_statusText, _statusBasePos, amp, freq, 0f);
+            ApplyJitter(_dissonanceText, _dissonanceBasePos, amp, freq, 1.7f);
+        }
+
+        private void CaptureBasePos()
+        {
+            if (_statusText != null) _statusBasePos = _statusText.rectTransform.anchoredPosition;
+            if (_dissonanceText != null) _dissonanceBasePos = _dissonanceText.rectTransform.anchoredPosition;
+            _basePosCaptured = _statusText != null || _dissonanceText != null;
+        }
+
+        private static void ApplyJitter(Text text, Vector2 basePos, float amp, float freq, float phase)
+        {
+            if (text == null) return;
+            if (amp <= 0f) { if (text.rectTransform.anchoredPosition != basePos) text.rectTransform.anchoredPosition = basePos; return; }
+            float x = Mathf.Sin(Time.time * freq + phase) * amp;
+            float y = Mathf.Cos(Time.time * freq * 0.83f + phase) * amp * 0.6f;
+            text.rectTransform.anchoredPosition = basePos + new Vector2(x, y);
+        }
+
+        private static AmbivalentSolipsism.Data.DistortionSettingsSO GetDistortionSettings()
+        {
+            return ServiceLocator.TryGet<AmbivalentSolipsism.Data.GameDataCatalogSO>(out AmbivalentSolipsism.Data.GameDataCatalogSO catalog) && catalog != null
+                ? catalog.DistortionSettings : null;
+        }
+
         private void OnDissonance(CognitiveDissonanceChangedEvent e)
         {
+            _dissonance = e.Dissonance;
             if (_dissonanceText == null) return;
             string hint = "";
             if (ServiceLocator.TryGet<IReformService>(out IReformService reforms) && reforms != null && reforms.UnexplainedContradictions > 0)

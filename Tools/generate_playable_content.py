@@ -47,6 +47,7 @@ CS = {
     "GameDataCatalogSO": "Assets/_Project/Data/GameDataCatalogSO.cs",
     "ReformDataSO": "Assets/_Project/Data/ReformDataSO.cs",
     "ReformSettingsSO": "Assets/_Project/Data/ReformSettingsSO.cs",
+    "DistortionSettingsSO": "Assets/_Project/Data/DistortionSettingsSO.cs",
 }
 
 def script_ref(cls):
@@ -332,9 +333,15 @@ so_asset(ambivalent_speech, "SpeechDataSO", "Speech_Ambivalent",
     "  PanicDelta: -8\n  CooldownSeconds: 45\n  BurnoutGain: 25\n"
     "  ExplainsReforms: []\n  IsAmbivalent: 1\n  SecondaryVector: 2\n")
 
+distortion_settings = "Assets/_Project/Data/Settings/DistortionSettings.asset"
+so_asset(distortion_settings, "DistortionSettingsSO", "DistortionSettings",
+    "  UiGlitchThreshold: 30\n  DuplicateThreshold: 50\n  PhantomThreshold: 70\n"
+    "  UiJitterAmplitude: 2\n  UiJitterFrequency: 13\n  DuplicateIntervalSeconds: 2\n"
+    "  DuplicateLifetimeSeconds: 1\n  PhantomSpawnIntervalSeconds: 4\n  PhantomLifetimeSeconds: 5\n")
+
 catalog = "Assets/_Project/Data/GameDataCatalog.asset"
 so_asset(catalog, "GameDataCatalogSO", "GameDataCatalog",
-    "  EconomySettings: %s\n  StealthSettings: %s\n  ReformSettings: %s\n  Resources:" % (asset_ref(eco), asset_ref(ste), asset_ref(reform_settings)) +
+    "  EconomySettings: %s\n  StealthSettings: %s\n  ReformSettings: %s\n  DistortionSettings: %s\n  Resources:" % (asset_ref(eco), asset_ref(ste), asset_ref(reform_settings), asset_ref(distortion_settings)) +
     ref_list([metal, food, energy, word, echo, oil, grain, flour, parts, plastic]) +
     "  Buildings:" + ref_list([hq, gather, bakery, workshop, pvo, farm, mill, generator_b, oilwell, plastic_plant]) +
     "  Drones:" + ref_list([scout, kamikaze, flame, skrebni]) +
@@ -358,6 +365,7 @@ scene_rel = "Assets/_Project/Scenes/L01_Strategy_Revolution.unity"
 bootstrap_guid = guid_for("Assets/_Project/Strategy/StrategyBootstrap.cs")
 hud_guid = guid_for("Assets/_Project/UI/ResourceHUD.cs")
 installer_guid = guid_for("Assets/_Project/Reforms/ReformModuleInstaller.cs")
+distortion_guid = guid_for("Assets/_Project/Surreal/DissonanceDistortionService.cs")
 
 scene = """%YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
@@ -711,6 +719,50 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: INSTALLER_GUID, type: 3}
   m_Name:
   m_EditorClassIdentifier:
+--- !u!1 &5001
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5002}
+  - component: {fileID: 5003}
+  m_Layer: 0
+  m_Name: DistortionModule
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &5002
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5001}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &5003
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5001}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: DISTORTION_GUID, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -719,8 +771,9 @@ SceneRoots:
   - {fileID: 2002}
   - {fileID: 3002}
   - {fileID: 4002}
+  - {fileID: 5002}
 """
-scene = scene.replace("BOOTSTRAP_GUID", bootstrap_guid).replace("HUD_GUID", hud_guid).replace("INSTALLER_GUID", installer_guid)
+scene = scene.replace("BOOTSTRAP_GUID", bootstrap_guid).replace("HUD_GUID", hud_guid).replace("INSTALLER_GUID", installer_guid).replace("DISTORTION_GUID", distortion_guid)
 scene = scene.replace("CATALOG_REF", asset_ref(catalog))
 write(scene_rel, scene)
 write(scene_rel + ".meta", meta_default(scene_rel))

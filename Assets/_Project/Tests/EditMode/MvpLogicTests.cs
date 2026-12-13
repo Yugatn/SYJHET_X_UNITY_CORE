@@ -5,6 +5,7 @@ using AmbivalentSolipsism.Data;
 using AmbivalentSolipsism.Stealth.Combat;
 using AmbivalentSolipsism.Stealth.Detection;
 using AmbivalentSolipsism.Reforms;
+using AmbivalentSolipsism.Surreal;
 using AmbivalentSolipsism.Strategy.Economy;
 using AmbivalentSolipsism.Strategy.Decrees;
 using AmbivalentSolipsism.Strategy.Defense;
@@ -343,6 +344,22 @@ namespace AmbivalentSolipsism.Tests
             Object.DestroyImmediate(a); Object.DestroyImmediate(b);
             Object.DestroyImmediate(c); Object.DestroyImmediate(d); Object.DestroyImmediate(amb);
             Object.DestroyImmediate(catalog); Object.DestroyImmediate(settings); Object.DestroyImmediate(wordRes);
+        }
+
+
+        [Test]
+        public void Distortion_Level_Thresholds_AndReversible()
+        {
+            AmbivalentSolipsism.Data.DistortionSettingsSO settings = ScriptableObject.CreateInstance<AmbivalentSolipsism.Data.DistortionSettingsSO>();
+            Assert.AreEqual(0, DistortionCalculator.Level(0f, settings));
+            Assert.AreEqual(0, DistortionCalculator.Level(29f, settings));
+            Assert.AreEqual(1, DistortionCalculator.Level(30f, settings));
+            Assert.AreEqual(2, DistortionCalculator.Level(50f, settings));
+            Assert.AreEqual(3, DistortionCalculator.Level(70f, settings));
+            Assert.AreEqual(3, DistortionCalculator.Level(100f, settings));
+            // Обратимость: снижение диссонанса возвращает норму без остатка.
+            Assert.AreEqual(0, DistortionCalculator.Level(10f, settings));
+            Object.DestroyImmediate(settings);
         }
 
         [Test]
