@@ -66,7 +66,8 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 9dad41b09650162b6a99ca20bd1d1fc5, type: 2}
   - {fileID: 11400000, guid: 67f3afef186b932ba215a6cd940f734a, type: 2}
 
-  StealthMissions: []
+  StealthMissions:
+  - {fileID: 11400000, guid: 92b0a97ffcd833ffc8064c7dadd59dd6, type: 2}
   Reforms:
   - {fileID: 11400000, guid: 325798620bb64678aa5c6c5027b0b866, type: 2}
   - {fileID: 11400000, guid: 546eb1a29f09a42fc74d8bb18d6a047b, type: 2}

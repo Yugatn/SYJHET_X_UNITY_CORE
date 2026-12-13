@@ -209,6 +209,7 @@ namespace AmbivalentSolipsism.UI
             CreateButton(canvasGo.transform, "Реф: Слова", new Vector2(-100f, 134f), font, StrategyButtonAction.EnactReform, "reform_word_institute");
             CreateButton(canvasGo.transform, "Речь: Порядок", new Vector2(15f, 134f), font, StrategyButtonAction.PerformOrderSpeech, null);
             CreateButton(canvasGo.transform, "Речь: Амбивал.", new Vector2(130f, 134f), font, StrategyButtonAction.PerformAmbivalentSpeech, null);
+            CreateButton(canvasGo.transform, "В Ульяновск", new Vector2(245f, 134f), font, StrategyButtonAction.GoStealth, null);
         }
 
         private static Text CreateText(Transform parent, string name, Vector2 anchoredPos, Font font, int fontSize)

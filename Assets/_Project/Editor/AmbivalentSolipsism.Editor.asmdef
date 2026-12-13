@@ -10,7 +10,9 @@
     "Unity.RenderPipelines.Universal.Runtime",
     "Unity.RenderPipelines.Core.Runtime",
     "AmbivalentSolipsism.Reforms",
-    "AmbivalentSolipsism.Surreal"
+    "AmbivalentSolipsism.Surreal",
+    "AmbivalentSolipsism.Meta",
+    "AmbivalentSolipsism.Stealth"
   ],
   "includePlatforms": [
     "Editor"

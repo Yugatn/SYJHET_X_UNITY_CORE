@@ -99,3 +99,18 @@ namespace AmbivalentSolipsism.Core.Services
         void Restore(System.Collections.Generic.IEnumerable<AmbivalentSolipsism.Core.Save.FactionEntry> entries);
     }
 }
+
+namespace AmbivalentSolipsism.Core.Services
+{
+    // Слой STEALTH публикует состояние уровня только через этот контракт,
+    // чтобы UI/META не ссылались на STEALTH напрямую.
+    public interface IStealthService
+    {
+        int ZoneIndex { get; }
+        int Reputation { get; }
+        float MaxDetection { get; }
+        bool MissionCompleted { get; }
+        bool LastSuccess { get; }
+        void AttemptFlee();
+    }
+}

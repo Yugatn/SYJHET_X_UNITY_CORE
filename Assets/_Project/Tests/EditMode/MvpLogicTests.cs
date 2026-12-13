@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using AmbivalentSolipsism.Core;
 using AmbivalentSolipsism.Core.Save;
 using AmbivalentSolipsism.Core.Services;
 using AmbivalentSolipsism.Data;
@@ -417,6 +418,66 @@ namespace AmbivalentSolipsism.Tests
             Assert.AreEqual(0f, AmbivalentSolipsism.Core.DissonanceMath.PanicPerTick(60f, 60f, 1f));
             Assert.AreEqual(1f, AmbivalentSolipsism.Core.DissonanceMath.PanicPerTick(61f, 60f, 1f));
             Assert.AreEqual(100f, AmbivalentSolipsism.Core.DissonanceMath.Clamp(140f));
+        }
+
+        [Test]
+        public void AmbivalentZone_InvertsCoverVisibility()
+        {
+            GameObject go = new GameObject("TestPlayer");
+            AmbivalentSolipsism.Stealth.Player.PlayerStealthController player =
+                go.AddComponent<AmbivalentSolipsism.Stealth.Player.PlayerStealthController>();
+            player.SetSettings(_stealth);
+            Assert.IsFalse(player.IsHidden);
+            player.EnterCover();
+            Assert.IsTrue(player.IsHidden);
+            player.EnterAmbivalentZone();
+            Assert.IsTrue(player.InAmbivalentZone);
+            Assert.IsFalse(player.IsHidden, "В амбивалентной зоне укрытие выдаёт игрока");
+            player.ExitCover();
+            Assert.IsTrue(player.IsHidden, "В амбивалентной зоне открытое место прячет игрока");
+            player.ExitAmbivalentZone();
+            Assert.IsFalse(player.IsHidden);
+            Object.DestroyImmediate(go);
+        }
+
+        [Test]
+        public void CrisisLoop_StealthCompletion_ThenReform_AppliesWordBonus()
+        {
+            ServiceLocator.Clear();
+            EventBus bus = new EventBus();
+            ResourceDataSO word = ScriptableObject.CreateInstance<ResourceDataSO>();
+            word.Id = "word";
+            word.StartingAmount = 0f;
+            word.StorageCap = 0f;
+            ResourceWallet wallet = new ResourceWallet(bus, new[] { word });
+            ServiceLocator.Register<IEconomyService>(wallet);
+
+            AmbivalentSolipsism.Data.StealthMissionDataSO mission =
+                ScriptableObject.CreateInstance<AmbivalentSolipsism.Data.StealthMissionDataSO>();
+            mission.Id = "ulyanovsk_memory";
+            mission.WordBonus = 10f;
+            AmbivalentSolipsism.Data.GameDataCatalogSO catalog =
+                ScriptableObject.CreateInstance<AmbivalentSolipsism.Data.GameDataCatalogSO>();
+            catalog.StealthMissions = new System.Collections.Generic.List<AmbivalentSolipsism.Data.StealthMissionDataSO> { mission };
+
+            GameModeController modes = new GameModeController(bus, null, "L01", "L02");
+            CrisisLoopController crisis = new CrisisLoopController(bus, modes, catalog);
+
+            modes.SwitchTo(GameMode.Stealth);
+            Assert.AreEqual(CrisisPhase.Infiltration, crisis.Phase, "Переход в стелс должен сам открыть проникновение");
+
+            bus.Publish(new AmbivalentSolipsism.Core.Events.StealthCompletedEvent("ulyanovsk_memory", true, 90));
+            Assert.AreEqual(CrisisPhase.Reform, crisis.Phase);
+            Assert.AreEqual(GameMode.Strategy, modes.CurrentMode);
+
+            bus.Publish(new AmbivalentSolipsism.Core.Events.ReformEnactedEvent("reform_any"));
+            Assert.AreEqual(CrisisPhase.Consolidation, crisis.Phase);
+            Assert.AreEqual(20f, wallet.Get("word"), 0.001f, "Репутация 90 должна удвоить бонус Слова");
+
+            Object.DestroyImmediate(word);
+            Object.DestroyImmediate(mission);
+            Object.DestroyImmediate(catalog);
+            ServiceLocator.Clear();
         }
 
     }

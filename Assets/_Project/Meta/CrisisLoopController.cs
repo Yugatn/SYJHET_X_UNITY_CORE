@@ -28,6 +28,7 @@ namespace AmbivalentSolipsism.Meta
             {
                 _bus.Subscribe<StealthCompletedEvent>(OnStealthCompleted);
                 _bus.Subscribe<ReformEnactedEvent>(OnReformEnacted);
+                _bus.Subscribe<GameModeChangedEvent>(OnGameModeChanged);
             }
         }
 
@@ -36,6 +37,17 @@ namespace AmbivalentSolipsism.Meta
             CurrentCrisisId = crisisId;
             Phase = CrisisPhase.Crisis;
             _bus?.Publish(new CrisisStartedEvent(crisisId));
+        }
+
+        // Кнопка «В Ульяновск» в стратегии шлёт только IGameModeService.SwitchTo.
+        // Кризис подхватывается автоматически: фаза Crisis пропускается как
+        // уже объявленная, проникновение начинается сразу.
+        private void OnGameModeChanged(GameModeChangedEvent e)
+        {
+            if (e.Mode != GameMode.Stealth || Phase != CrisisPhase.None) return;
+            CurrentCrisisId = "crisis_ulyanovsk";
+            Phase = CrisisPhase.Infiltration;
+            _bus?.Publish(new CrisisStartedEvent(CurrentCrisisId));
         }
 
         public void BeginInfiltration()

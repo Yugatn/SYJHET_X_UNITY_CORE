@@ -15,9 +15,20 @@ namespace AmbivalentSolipsism.Stealth.Player
 
         private Rigidbody2D _body;
         private int _coverCount;
+        private int _ambivalentZoneCount;
 
         public MoveMode Mode { get; set; } = MoveMode.Walk;
-        public bool IsHidden { get { return _coverCount > 0; } }
+        // Амбивалентная зона инвертирует правило укрытия: внутри неё тень
+        // выдаёт, а открытое место прячет. Югатн «верит» в обратную реальность.
+        public bool InAmbivalentZone { get { return _ambivalentZoneCount > 0; } }
+        public bool IsHidden
+        {
+            get
+            {
+                if (InAmbivalentZone) return _coverCount == 0;
+                return _coverCount > 0;
+            }
+        }
         public bool IsCrouching { get { return Mode == MoveMode.Crouch; } }
         public IEventBus Bus { get; set; }
 
@@ -65,6 +76,8 @@ namespace AmbivalentSolipsism.Stealth.Player
 
         public void EnterCover() { _coverCount++; }
         public void ExitCover() { _coverCount = Mathf.Max(0, _coverCount - 1); }
+        public void EnterAmbivalentZone() { _ambivalentZoneCount++; }
+        public void ExitAmbivalentZone() { _ambivalentZoneCount = Mathf.Max(0, _ambivalentZoneCount - 1); }
         public void SetSettings(StealthSettingsSO settings) { _settings = settings; }
     }
 
@@ -80,6 +93,26 @@ namespace AmbivalentSolipsism.Stealth.Player
         {
             PlayerStealthController player = other.GetComponent<PlayerStealthController>();
             if (player != null) player.ExitCover();
+        }
+    }
+}
+
+namespace AmbivalentSolipsism.Stealth.Player
+{
+    // Триггер амбивалентной зоны: реальность внутри работает наоборот.
+    // Визуальный маркер зоны ставит StealthBootstrap (полупрозрачный объём).
+    public sealed class AmbivalentCoverZone : MonoBehaviour
+    {
+        private void OnTriggerEnter2D(Collider2D other)
+        {
+            PlayerStealthController player = other.GetComponent<PlayerStealthController>();
+            if (player != null) player.EnterAmbivalentZone();
+        }
+
+        private void OnTriggerExit2D(Collider2D other)
+        {
+            PlayerStealthController player = other.GetComponent<PlayerStealthController>();
+            if (player != null) player.ExitAmbivalentZone();
         }
     }
 }

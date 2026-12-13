@@ -56,8 +56,14 @@ namespace AmbivalentSolipsism.Strategy
 
         private void Awake()
         {
-            _bus = new EventBus();
-            ServiceLocator.Register<IEventBus>(_bus);
+            // Шина событий переживает смену сцен (ServiceLocator статический):
+            // при возврате из стелса CrisisLoopController и сервисы должны
+            // продолжать получать события, поэтому IEventBus переиспользуется.
+            if (!ServiceLocator.TryGet<IEventBus>(out _bus) || _bus == null)
+            {
+                _bus = new EventBus();
+                ServiceLocator.Register<IEventBus>(_bus);
+            }
             _save = new SaveService(_bus);
             ServiceLocator.Register<ISaveService>(_save);
             ServiceLocator.Register<IPlacementSelectionService>(this);

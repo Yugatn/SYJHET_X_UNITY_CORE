@@ -25,6 +25,14 @@ namespace AmbivalentSolipsism.Stealth.Patrol
         public IEventBus Bus { get; set; }
         public Vector2 Facing { get; private set; } = Vector2.right;
 
+        // Сброс после драки/отвлечения: патрульный теряет след и возвращается к маршруту.
+        public void ResetDetection()
+        {
+            DetectionMeter = 0f;
+            _hasInvestigateTarget = false;
+            if (State != PatrolState.Patrol) State = PatrolState.Patrol;
+        }
+
         public void Configure(StealthSettingsSO settings, PlayerStealthController player, IEventBus bus)
         {
             _settings = settings; _player = player; Bus = bus;

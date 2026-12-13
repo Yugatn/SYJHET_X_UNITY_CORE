@@ -72,6 +72,14 @@ namespace AmbivalentSolipsism.UI
                 speeches.PerformSpeech(_defaultSpeechId);
         }
 
+        // Переход в стелс — только через IGameModeService (META слушает шину):
+        // кризис и петля подхватываются автоматически, UI слоёв не связывает.
+        public void GoStealth()
+        {
+            if (ServiceLocator.TryGet<IGameModeService>(out IGameModeService modes) && modes != null)
+                modes.SwitchTo(AmbivalentSolipsism.Core.GameMode.Stealth);
+        }
+
         public void SaveGame()
         {
             if (ServiceLocator.TryGet<ISaveGameService>(out ISaveGameService save) && save != null) save.SaveGame();

@@ -292,6 +292,13 @@ namespace AmbivalentSolipsism.EditorTools
             catalog.DistortionSettings = distortionSettings;
             catalog.FactionSettings = factionSettings;
             catalog.Factions = new List<FactionDataSO> { facLoyal, facRadical, facTechno, facOld, facStreet };
+            EnsureFolder(Root + "/Missions");
+            StealthMissionDataSO ulyanovsk = CreateAsset<StealthMissionDataSO>(Root + "/Missions/Mission_UlyanovskMemory.asset");
+            ulyanovsk.Id = "ulyanovsk_memory"; ulyanovsk.DisplayName = "Ульяновск: Тени Прошлого";
+            ulyanovsk.Target = StealthTarget.Library; ulyanovsk.WordBonus = 20f;
+            ulyanovsk.BonusDescription = "Воспоминание добыто в библиотеке. Слово усилено: город услышал себя.";
+            EditorUtility.SetDirty(ulyanovsk);
+            catalog.StealthMissions = new List<StealthMissionDataSO> { ulyanovsk };
             catalog.Reforms = new List<ReformDataSO> { central, liberal, wordInstitute };
             EditorUtility.SetDirty(catalog);
 
@@ -381,9 +388,48 @@ namespace AmbivalentSolipsism.EditorTools
             GameObject reformModuleGo = new GameObject("ReformModule");
             reformModuleGo.AddComponent<ReformModuleInstaller>();
 
+            GameObject modeModuleGo = new GameObject("ModeModule");
+            modeModuleGo.AddComponent<ModeModuleInstaller>();
+
             EnsureFolder("Assets/_Project/Scenes");
             EditorSceneManager.SaveScene(scene, "Assets/_Project/Scenes/L01_Strategy_Revolution.unity");
             Debug.Log("Амбивалентный Солипсизм: сцена Assets/_Project/Scenes/L01_Strategy_Revolution.unity создана. Откройте её и нажмите Play.");
+        }
+
+        [MenuItem("Амбивалентный Солипсизм/Слой 5/Создать сцену стелса (Ульяновск)")]
+        public static void CreateStealthScene()
+        {
+            GameDataCatalogSO catalog = AssetDatabase.LoadAssetAtPath<GameDataCatalogSO>(Root + "/GameDataCatalog.asset");
+            if (catalog == null)
+            {
+                Debug.LogError("Амбивалентный Солипсизм: сначала создайте данные (Слой 1 → Создать данные по умолчанию).");
+                return;
+            }
+
+            var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
+
+            GameObject cameraGo = new GameObject("Main Camera");
+            cameraGo.tag = "MainCamera";
+            Camera camera = cameraGo.AddComponent<Camera>();
+            camera.orthographic = true;
+            camera.orthographicSize = 5f;
+            camera.backgroundColor = new Color(0.03f, 0.03f, 0.06f);
+            cameraGo.transform.position = new Vector3(0f, 0f, -10f);
+            cameraGo.AddComponent<AudioListener>();
+
+            GameObject root = new GameObject("StealthBootstrap");
+            AmbivalentSolipsism.Stealth.StealthBootstrap bootstrap = root.AddComponent<AmbivalentSolipsism.Stealth.StealthBootstrap>();
+            SerializedObject so = new SerializedObject(bootstrap);
+            so.FindProperty("_catalog").objectReferenceValue = catalog;
+            so.FindProperty("_camera").objectReferenceValue = camera;
+            so.ApplyModifiedPropertiesWithoutUndo();
+
+            GameObject hudGo = new GameObject("StealthHUD");
+            hudGo.AddComponent<StealthHUD>();
+
+            EnsureFolder("Assets/_Project/Scenes");
+            EditorSceneManager.SaveScene(scene, "Assets/_Project/Scenes/L02_Stealth_Ulyanovsk.unity");
+            Debug.Log("Амбивалентный Солипсизм: сцена стелса L02_Stealth_Ulyanovsk создана. Уровень соберёт StealthBootstrap при запуске.");
         }
 
         private static ResourceAmount Amt(ResourceDataSO resource, float amount)

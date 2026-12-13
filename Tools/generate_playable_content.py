@@ -43,6 +43,7 @@ CS = {
     "SpeechDataSO": "Assets/_Project/Data/SpeechDataSO.cs",
     "EconomySettingsSO": "Assets/_Project/Data/EconomySettingsSO.cs",
     "StealthSettingsSO": "Assets/_Project/Data/StealthSettingsSO.cs",
+    "StealthMissionDataSO": "Assets/_Project/Data/StealthMissionDataSO.cs",
     "RecipeDataSO": "Assets/_Project/Data/RecipeDataSO.cs",
     "GameDataCatalogSO": "Assets/_Project/Data/GameDataCatalogSO.cs",
     "ReformDataSO": "Assets/_Project/Data/ReformDataSO.cs",
@@ -366,6 +367,12 @@ faction(fac_old, "Faction_OldRegime", "oldregime", "Старорежимники
 faction(fac_street, "Faction_Street", "street", "Улица", 40,
     "Реальность — это то, что можно взять. Остальное — разговоры.", 3)
 
+mission = "Assets/_Project/Data/Missions/Mission_UlyanovskMemory.asset"
+so_asset(mission, "StealthMissionDataSO", "Mission_UlyanovskMemory",
+    "  Id: ulyanovsk_memory\n  DisplayName: Ульяновск: Тени Прошлого\n  Target: 2\n"
+    "  ResearchSpeedBonusPercent: 0\n  WordBonus: 20\n  LoyaltyBonusPercent: 0\n  GrantsFreeResearch: 0\n"
+    "  BonusDescription: Воспоминание добыто в библиотеке. Слово усилено: город услышал себя.\n")
+
 catalog = "Assets/_Project/Data/GameDataCatalog.asset"
 so_asset(catalog, "GameDataCatalogSO", "GameDataCatalog",
     "  EconomySettings: %s\n  StealthSettings: %s\n  ReformSettings: %s\n  DistortionSettings: %s\n  Resources:" % (asset_ref(eco), asset_ref(ste), asset_ref(reform_settings), asset_ref(distortion_settings)) +
@@ -376,7 +383,7 @@ so_asset(catalog, "GameDataCatalogSO", "GameDataCatalog",
     "  Decrees:" + ref_list([market_dec, waste_dec, subsidies_dec]) +
     "  Speeches:" + ref_list([speech, order_speech, ambivalent_speech]) +
     "  Recipes:" + ref_list([recipe_flour, recipe_bread, recipe_parts, recipe_plastic]) +
-    "  Ministers: []\n  Factions:" + ref_list([fac_loyal, fac_radical, fac_techno, fac_old, fac_street]) + "\n  StealthMissions: []\n  Reforms:" + ref_list([ref_central, ref_liberal, ref_word]))
+    "  Ministers: []\n  Factions:" + ref_list([fac_loyal, fac_radical, fac_techno, fac_old, fac_street]) + "\n  StealthMissions:" + ref_list([mission]) + "  Reforms:" + ref_list([ref_central, ref_liberal, ref_word]))
 
 # .meta for all C# scripts and folders under Assets
 for dirpath, dirnames, filenames in os.walk(os.path.join(ROOT, "Assets")):
@@ -846,14 +853,95 @@ SceneRoots:
   - {fileID: 5002}
   - {fileID: 6002}
 """
+# --- L02: стелс «Ульяновск: Тени Прошлого» (уровень собирает StealthBootstrap) ---
+stealth_scene_rel = "Assets/_Project/Scenes/L02_Stealth_Ulyanovsk.unity"
+stealth_bootstrap_guid = guid_for("Assets/_Project/Stealth/StealthBootstrap.cs")
+stealth_hud_guid = guid_for("Assets/_Project/UI/StealthHUD.cs")
+
+stealth_scene = scene.replace("orthographic size: 7", "orthographic size: 5")
+stealth_scene = stealth_scene.replace("m_BackGroundColor: {r: 0.047, g: 0.043, b: 0.055, a: 1}",
+                                      "m_BackGroundColor: {r: 0.03, g: 0.03, b: 0.06, a: 1}")
+stealth_scene = stealth_scene.replace("m_Name: StrategyBootstrap", "m_Name: StealthBootstrap")
+stealth_scene = stealth_scene.replace("m_Script: {fileID: 11500000, guid: BOOTSTRAP_GUID, type: 3}",
+                                      "m_Script: {fileID: 11500000, guid: STEALTH_BOOTSTRAP_GUID, type: 3}")
+stealth_scene = stealth_scene.replace("  _catalog: CATALOG_REF\n  _camera: {fileID: 1003}\n  _droneSpawnPoint: {x: -9, y: 6}\n  _saveSlot: slot1",
+                                      "  _catalog: CATALOG_REF\n  _camera: {fileID: 1003}\n  _missionId: ulyanovsk_memory")
+stealth_scene = stealth_scene.replace("m_Name: ResourceHUD", "m_Name: StealthHUD")
+stealth_scene = stealth_scene.replace("m_Script: {fileID: 11500000, guid: HUD_GUID, type: 3}",
+                                      "m_Script: {fileID: 11500000, guid: STEALTH_HUD_GUID, type: 3}")
+stealth_scene = stealth_scene.replace("  _resourcesText: {fileID: 0}\n  _hqText: {fileID: 0}\n  _panicText: {fileID: 0}\n  _statusText: {fileID: 0}",
+                                      "  _zoneText: {fileID: 0}\n  _reputationText: {fileID: 0}\n  _detectionText: {fileID: 0}\n  _statusText: {fileID: 0}\n  _exitButton: {fileID: 0}\n  _exitButtonText: {fileID: 0}")
+# В стелс-сцене модули стратегии/реформ/фракций не нужны: вырезаем три последних корня.
+cut_start = stealth_scene.index("--- !u!1 &4001")
+cut_end = stealth_scene.find("--- !u!1660057539", cut_start)
+stealth_scene = stealth_scene[:cut_start] + stealth_scene[cut_end:]
+stealth_scene = stealth_scene.replace("  - {fileID: 4002}\n  - {fileID: 5002}\n  - {fileID: 6002}\n", "")
+stealth_scene = stealth_scene.replace("STEALTH_BOOTSTRAP_GUID", stealth_bootstrap_guid).replace("STEALTH_HUD_GUID", stealth_hud_guid)
+stealth_scene = stealth_scene.replace("CATALOG_REF", asset_ref(catalog))
+write(stealth_scene_rel, stealth_scene)
+write(stealth_scene_rel + ".meta", meta_default(stealth_scene_rel))
+
 scene = scene.replace("BOOTSTRAP_GUID", bootstrap_guid).replace("HUD_GUID", hud_guid).replace("INSTALLER_GUID", installer_guid).replace("DISTORTION_GUID", distortion_guid).replace("FACTION_GUID", faction_guid)
 scene = scene.replace("CATALOG_REF", asset_ref(catalog))
+mode_guid = guid_for("Assets/_Project/Meta/ModeModuleInstaller.cs")
+mode_block = """--- !u!1 &7001
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7002}
+  - component: {fileID: 7003}
+  m_Layer: 0
+  m_Name: ModeModule
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &7002
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7001}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &7003
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7001}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: MODE_GUID, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  _strategyScene: L01_Strategy_Revolution
+  _stealthScene: L02_Stealth_Ulyanovsk
+"""
+mode_block = mode_block.replace("MODE_GUID", mode_guid)
+roots_marker = "--- !u!1660057539 &9223372036854775807"
+scene = scene.replace("  - {fileID: 6002}\n", "  - {fileID: 6002}\n  - {fileID: 7002}\n")
+scene = scene.replace(roots_marker, mode_block + roots_marker)
 write(scene_rel, scene)
 write(scene_rel + ".meta", meta_default(scene_rel))
 
 # EditorBuildSettings with the entry scene
 ebs = ("--- !u!1045 &1\nEditorBuildSettings:\n  m_ObjectHideFlags: 0\n  serializedVersion: 2\n"
-       "  m_Scenes:\n  - enabled: 1\n    path: %s\n    guid: %s\n  m_configObjects: {}\n" % (scene_rel, guid_for(scene_rel)))
+       "  m_Scenes:\n  - enabled: 1\n    path: %s\n    guid: %s\n  - enabled: 1\n    path: %s\n    guid: %s\n  m_configObjects: {}\n"
+       % (scene_rel, guid_for(scene_rel), stealth_scene_rel, guid_for(stealth_scene_rel)))
 write("ProjectSettings/EditorBuildSettings.asset", ebs)
 
 print("generated assets + scene, catalog guid", guid_for(catalog))

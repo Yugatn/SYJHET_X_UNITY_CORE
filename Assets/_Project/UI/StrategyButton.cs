@@ -15,7 +15,8 @@ namespace AmbivalentSolipsism.UI
         Load,
         EnactReform,
         PerformOrderSpeech,
-        PerformAmbivalentSpeech
+        PerformAmbivalentSpeech,
+        GoStealth
     }
 
     // Runtime-привязка кнопки к StrategyPanel. Нужна потому, что listeners,
@@ -65,6 +66,9 @@ namespace AmbivalentSolipsism.UI
                 case StrategyButtonAction.EnactReform:
                     string reformId = _buildingId;
                     button.onClick.AddListener(() => panel.EnactReform(reformId));
+                    break;
+                case StrategyButtonAction.GoStealth:
+                    button.onClick.AddListener(() => panel.GoStealth());
                     break;
                 case StrategyButtonAction.PerformAmbivalentSpeech:
                     button.onClick.AddListener(() => panel.PerformAmbivalentSpeech());

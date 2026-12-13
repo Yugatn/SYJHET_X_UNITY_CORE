@@ -1,9 +1,9 @@
 {
   "project": "Ambivalent Solipsism",
-  "iteration": "IMP-004",
+  "iteration": "IMP-005",
   "iteration_type": "improvement",
-  "base_version": "AS_ITER_IMP003",
-  "name": "Faction Philosophies",
+  "base_version": "AS_ITER_IMP004",
+  "name": "Stealth Ulyanovsk",
   "date": "2026-12-13",
   "unity_version": "6000.0.58f2",
   "unity_min": "6000.0.58f2",
@@ -11,5 +11,6 @@
   "urp": "17 (2D Renderer)",
   "packages": ["com.unity.inputsystem", "com.unity.render-pipelines.universal", "com.unity.cinemachine", "com.unity.2d.tilemap", "com.unity.addressables"],
   "entry_scene": "Assets/_Project/Scenes/L01_Strategy_Revolution.unity",
+  "stealth_scene": "Assets/_Project/Scenes/L02_Stealth_Ulyanovsk.unity",
   "status": "playable_static_checked_unverified_no_unity_in_build_env"
 }
