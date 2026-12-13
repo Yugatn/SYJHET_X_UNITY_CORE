@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#081312">
-<meta name="description" content="Разветвлённый коучингово-психотерапевтический мини-ап для бережного разобуславливания субъекта восприятия от имени, социальной роли и тела. Структура вопросов «Если → То», запись ответов на бумаге, позитивное расширение и SVG-карта пути в PDF/PNG.">
+<meta name="description" content="Разветвлённый коучингово-психотерапевтический мини-ап для бережного разобуславливания субъекта восприятия от имени, социальной роли и тела. 34 вопроса «Если → То», запись ответов на бумаге, интерактивная карта присутствия в теле, концентрическая диаграмма слоёв и экспорт в PDF/PNG.">
 <title>Кто Я? · Разобуславливание субъекта восприятия (Если → То) · YUGATNEO / PSY-TOOLS</title>
 <link rel="stylesheet" href="../../assets/yugatneo-theme.css?v=1">
 <style>
@@ -12,12 +12,12 @@
 html[data-theme="light"]{--bg:#f4f8f6;--panel:#ffffff;--panel2:#eef5f2;--line:#c9dbd4;--text:#10221f;--muted:#4d6862;--accent:#0f8c6c;--warm:#b45309;--sky:#2563eb;--violet:#7c3aed;--rose:#db2777;--emerald:#059669}
 *{box-sizing:border-box}
 body{margin:0;background:radial-gradient(ellipse at 25% 0,rgba(115,229,195,.12) 0,transparent 48%),radial-gradient(ellipse at 85% 0,rgba(192,132,252,.11) 0,transparent 44%),var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,sans-serif;padding:18px 14px 80px}
-main{max-width:900px;margin:auto}
+main{max-width:940px;margin:auto}
 .top-nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
 .top-nav a{padding:7px 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--text);text-decoration:none;font-size:13.5px}
 .top-nav a:hover{border-color:var(--accent)}
 h1{font-size:clamp(25px,4.5vw,38px);line-height:1.15;margin:6px 0 10px;letter-spacing:-.02em}
-.lead{color:var(--muted);max-width:74ch;margin:0 0 14px}
+.lead{color:var(--muted);max-width:76ch;margin:0 0 14px}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:clamp(16px,3.2vw,24px);margin:14px 0}
 .controls{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
 .btn{padding:10px 15px;border-radius:11px;border:1px solid var(--line);background:var(--panel2);color:var(--text);font:inherit;font-weight:650;font-size:14px;cursor:pointer;transition:border-color .15s,background .15s}
@@ -32,14 +32,23 @@ h1{font-size:clamp(25px,4.5vw,38px);line-height:1.15;margin:6px 0 10px;letter-sp
 .paper-icon{font-size:24px;line-height:1;flex-shrink:0}
 .paper-box p{margin:0;font-size:14.2px;color:var(--text)}
 .paper-box small{display:block;color:var(--muted);margin-top:4px;font-size:13px}
+.breath-bar{margin-top:9px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.breath-status{font-family:ui-monospace,monospace;font-size:12.5px;color:var(--accent);font-weight:700}
 .ground-box{padding:12px 15px;border-left:3px solid var(--accent);background:var(--panel2);border-radius:0 12px 12px 0;color:var(--muted);font-size:13.6px;margin:12px 0}
 .q-stage{margin:14px 0 10px}
 .q-layer{display:inline-flex;align-items:center;gap:6px;padding:4px 11px;border-radius:999px;font-size:12px;font-weight:750;letter-spacing:.03em;margin-bottom:10px;border:1px solid var(--line)}
 .q-text{font-size:clamp(21px,3.6vw,30px);line-height:1.28;font-weight:720;margin:0 0 10px;letter-spacing:-.015em}
 .q-sub{color:var(--muted);font-size:14.8px;margin:0 0 14px}
+.body-map-panel{display:grid;grid-template-columns:220px 1fr;gap:14px;align-items:center;padding:14px;border-radius:14px;background:var(--panel2);border:1px solid var(--line);margin:12px 0}
+@media (max-width:620px){.body-map-panel{grid-template-columns:1fr;text-align:center}}
+.body-map-panel svg{width:200px;height:auto;margin:auto;display:block}
+.zone-btns{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}
+.zone-btn{padding:7px 11px;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--text);font:inherit;font-size:12.8px;font-weight:600;cursor:pointer}
+.zone-btn:hover,.zone-btn.sel{border-color:var(--accent);background:rgba(115,229,195,.18);color:var(--text)}
 .choices{display:grid;gap:9px;margin:14px 0}
 .choice-btn{display:flex;flex-direction:column;gap:4px;text-align:left;padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:var(--panel2);color:var(--text);font:inherit;cursor:pointer;transition:border-color .15s,background .15s,transform .12s}
 .choice-btn:hover{border-color:var(--accent);background:rgba(115,229,195,.1);transform:translateY(-1px)}
+.choice-btn.recommended{border-color:var(--warm);box-shadow:0 0 0 1px rgba(245,194,107,.45)}
 .choice-btn .if-tag{font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
 .choice-btn strong{font-size:15.5px;line-height:1.35}
 .choice-btn small{color:var(--muted);font-size:13px}
@@ -59,11 +68,13 @@ h1{font-size:clamp(25px,4.5vw,38px);line-height:1.15;margin:6px 0 10px;letter-sp
 .sc-btn.sel{background:var(--accent);border-color:var(--accent);color:#06231a}
 .sc-btn.unk{padding:0 10px;font-family:inherit;font-size:12px;border-style:dashed;color:var(--muted)}
 .sc-btn.unk.sel{color:#06231a}
-.kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:12px 0}
+.kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:10px;margin:12px 0}
 .kpi{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:11px 13px}
 .kpi small{display:block;color:var(--muted);font-size:12px}
 .kpi strong{display:block;font-size:20px;margin-top:2px;font-family:ui-monospace,monospace;color:var(--accent)}
-.svg-wrap{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:12px;margin:12px 0;overflow-x:auto}
+.charts-two{display:grid;grid-template-columns:minmax(270px,1fr) minmax(300px,1.35fr);gap:14px;align-items:start;margin:12px 0}
+@media (max-width:780px){.charts-two{grid-template-columns:1fr}}
+.svg-wrap{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:12px;overflow-x:auto}
 .svg-wrap svg{width:100%;height:auto;display:block;margin:auto}
 .path-list{display:grid;gap:9px;margin:12px 0}
 .path-item{padding:12px 14px;border-radius:12px;background:var(--panel2);border:1px solid var(--line)}
@@ -90,12 +101,12 @@ h1{font-size:clamp(25px,4.5vw,38px);line-height:1.15;margin:6px 0 10px;letter-sp
 
   <header>
     <div class="controls" style="margin-bottom:6px">
-      <span class="pill">Коучинг и рефлексия</span>
-      <span class="pill">Ветвление «Если → То»</span>
+      <span class="pill">Коучинг и психотерапия</span>
+      <span class="pill">34 вопроса «Если → То»</span>
       <span class="pill">✎ Бумажный лист</span>
     </div>
     <h1>Кто Я? · Разобуславливание субъекта восприятия</h1>
-    <p class="lead">Разветвлённый коучингово-психотерапевтический диалог для бережного отделения субъекта восприятия от имени, социальной роли, телесных ярлыков и автоматических мыслей — с выходом в ясность, опору и позитивное действие.</p>
+    <p class="lead">Разветвлённый коучингово-психотерапевтический диалог для бережного отделения субъекта восприятия от имени, социальной роли, телесных ярлыков, возраста и автоматических мыслей — с выходом в ясность, опору и позитивное созидание.</p>
   </header>
 
   <!-- INTRO SCREEN -->
@@ -106,12 +117,12 @@ h1{font-size:clamp(25px,4.5vw,38px);line-height:1.15;margin:6px 0 10px;letter-sp
       <span class="paper-icon" aria-hidden="true">✎</span>
       <div>
         <p><strong>Главное правило: все ответы записывайте от руки на листе бумаги.</strong></p>
-        <small>Возьмите чистый лист (или тетрадь) и ручку. Ставьте номер шага (<code>1.</code>, <code>2.</code>, <code>3.</code>) и пишите всё, что приходит живым откликом — без редактирования и «правильных» формулировок. Рукописное письмо замедляет социальный автопилот. На экране вы лишь выбираете направление «Если… → то…», чтобы построить дальнейшие вопросы под ваш ответ.</small>
+        <small>Возьмите чистый лист (или тетрадь) и ручку. Ставьте номер шага (<code>1.</code>, <code>2.</code>, <code>3.</code>) и пишите всё, что приходит живым откликом — без редактирования и «правильных» формулировок. Рукописное письмо замедляет социальный автопилот. На экране вы лишь выбираете вариант ответа по принципу <strong>«Если… → то…»</strong> — и вся дальнейшая цепочка вопросов выстраивается под ваш выбор.</small>
       </div>
     </div>
 
     <div class="ground-box">
-      <strong>Бережная опора (важно):</strong> разобуславливание — это <em>не</em> отрицание тела и <em>не</em> отрыв от реальности. Тело — ваш живой дом и союзник, а социальные роли — полезные инструменты. Мы лишь мягко различаем «инструмент» и «того, кто держит инструмент», чтобы вернуть ясность, свободу и теплоту. Можно остановиться в любой момент; ваши записи на бумаге принадлежат только вам.
+      <strong>Бережная опора (важно):</strong> разобуславливание — это <em>не</em> отрицание тела и <em>не</em> уход от жизни. Тело — ваш живой дом и союзник, а социальные роли — полезные инструменты. Мы лишь мягко различаем «инструмент» и «того, кто держит инструмент», чтобы вернуть ясность, свободу выбора и теплоту. Можно сделать паузу в любой момент; рукописные ответы остаются только у вас.
     </div>
 
     <div style="margin:14px 0">
@@ -125,7 +136,7 @@ h1{font-size:clamp(25px,4.5vw,38px);line-height:1.15;margin:6px 0 10px;letter-sp
     </div>
 
     <details style="margin-top:14px">
-      <summary style="cursor:pointer;color:var(--accent);font-weight:650;font-size:14px">Или выберите стартовое направление вопросов напрямую ▾</summary>
+      <summary style="cursor:pointer;color:var(--accent);font-weight:650;font-size:14px">Или выберите стартовое направление вопросов напрямую (6 веток) ▾</summary>
       <div class="dir-grid" id="introDirections"></div>
     </details>
   </section>
@@ -147,11 +158,18 @@ h1{font-size:clamp(25px,4.5vw,38px);line-height:1.15;margin:6px 0 10px;letter-sp
       <p class="q-sub" id="qSub"></p>
     </div>
 
+    <!-- Optional interactive body-presence map shown on body/subject localization nodes -->
+    <div id="bodyMapHost" hidden></div>
+
     <div class="paper-box">
       <span class="paper-icon" aria-hidden="true">✎</span>
-      <div>
+      <div style="flex:1">
         <p><strong id="paperPromptTitle">Запишите ответ на листе бумаги (Шаг №1).</strong></p>
         <small id="paperPromptHint">Не спешите. Побудьте с вопросом 20–60 секунд, запишите живые слова от руки — и только затем выберите вариант ниже, который точнее отражает ваш отклик.</small>
+        <div class="breath-bar no-print">
+          <button type="button" class="btn sm" id="breathBtn">Тихая пауза 45 сек (подышать и записать)</button>
+          <span class="breath-status" id="breathStatus"></span>
+        </div>
       </div>
     </div>
 
@@ -186,7 +204,7 @@ h1{font-size:clamp(25px,4.5vw,38px);line-height:1.15;margin:6px 0 10px;letter-sp
     </div>
 
     <div class="ground-box" style="margin-top:12px">
-      <strong>Мягкое заземление в завершение:</strong> сделайте спокойный вдох и выдох, почувствуйте опору под стопами и тепло рук. Посмотрите на свой лист бумаги: какие 1–2 записанные фразы сейчас отзываются наибольшей ясностью и спокойствием?
+      <strong>Мягкое заземление в завершение:</strong> сделайте спокойный вдох и выдох, почувствуйте опору под стопами и тепло рук. Посмотрите на свой лист бумаги: какие 1–2 записанные фразы сейчас отзываются наибольшей ясностью, благодарностью и спокойствием?
     </div>
 
     <div class="no-print" style="margin:12px 0">
@@ -196,9 +214,15 @@ h1{font-size:clamp(25px,4.5vw,38px);line-height:1.15;margin:6px 0 10px;letter-sp
 
     <div class="kpi-grid" id="summaryKpis"></div>
 
-    <div class="svg-wrap">
-      <div style="font-size:13.5px;font-weight:700;margin-bottom:8px">Схема ветвления «Если → То» (Ваш пройденный путь)</div>
-      <div id="pathSvgHost"></div>
+    <div class="charts-two">
+      <div class="svg-wrap">
+        <div style="font-size:13.5px;font-weight:700;margin-bottom:8px">Концентрическая карта слоёв</div>
+        <div id="layersSvgHost"></div>
+      </div>
+      <div class="svg-wrap">
+        <div style="font-size:13.5px;font-weight:700;margin-bottom:8px">Схема ветвления «Если → То»</div>
+        <div id="pathSvgHost"></div>
+      </div>
     </div>
 
     <div id="unexploredBox" class="no-print" style="margin:12px 0"></div>
@@ -209,7 +233,7 @@ h1{font-size:clamp(25px,4.5vw,38px);line-height:1.15;margin:6px 0 10px;letter-sp
     <div class="controls no-print" style="margin-top:16px">
       <button type="button" class="btn primary" id="exportPdfBtn">Скачать PDF-карту пути</button>
       <button type="button" class="btn" id="exportPngBtn">Скачать PNG</button>
-      <button type="button" class="btn" id="exportSvgBtn">Скачать SVG</button>
+      <button type="button" class="btn" id="exportSvgBtn">Скачать SVG (ветвление)</button>
       <button type="button" class="btn" id="exportTxtBtn">Скачать бланк для бумаги (TXT)</button>
       <button type="button" class="btn" id="exportJsonBtn">Экспорт JSON</button>
       <label class="btn" style="cursor:pointer">Импорт JSON<input id="importJsonInput" type="file" accept="application/json" hidden></label>
@@ -240,18 +264,27 @@ h1{font-size:clamp(25px,4.5vw,38px);line-height:1.15;margin:6px 0 10px;letter-sp
 
   const LAYERS = [
     { id: "entry", name: "Вход", color: "#73e5c3", startNode: "q_root", desc: "Главный вопрос: «Вы знаете, кто Вы?»" },
-    { id: "name", name: "Имя и биография", color: "#60a5fa", startNode: "q_name", desc: "Отделение живого «Я» от присвоенного имени и истории" },
+    { id: "name", name: "Имя и биография", color: "#60a5fa", startNode: "q_name", desc: "Имя, время до имени, возраст и авторство истории" },
     { id: "role", name: "Социальная роль", color: "#f472b6", startNode: "q_role_mask", desc: "Роли, статусы, ожидания — инструмент или сам субъект?" },
     { id: "body", name: "Тело и присутствие", color: "#f5c26b", startNode: "q_body_or_in", desc: "Вы — тело или Вы в теле? Где ощущается присутствие?" },
     { id: "subject", name: "Субъект восприятия", color: "#c084fc", startNode: "q_subj_where", desc: "Где находится тот, кто воспринимает мир прямо сейчас?" },
-    { id: "mind", name: "Мысли, чувства и Остаток", color: "#38bdf8", startNode: "q_mind_weather", desc: "Пауза между мыслями, эмоции как погода и честное «не знаю»" },
-    { id: "positive", name: "Позитивное расширение", color: "#34d399", startNode: "q_positive_world", desc: "Каким был бы мир, отношения и ваш шаг из ясного осознания?" }
+    { id: "mind", name: "Мысли, голос и Остаток", color: "#38bdf8", startNode: "q_mind_weather", desc: "Внутренний голос, пауза между мыслями и честное «не знаю»" },
+    { id: "positive", name: "Позитивное расширение", color: "#34d399", startNode: "q_positive_world", desc: "Каким был бы мир, отношения, дети и ваш шаг из ясности?" }
   ];
 
   const LAYER_BY_ID = Object.create(null);
   LAYERS.forEach(function (l) { LAYER_BY_ID[l.id] = l; });
 
-  // Branching "If -> Then" decision graph (27 deeply crafted nodes)
+  const BODY_ZONES = [
+    { id: "head", label: "Голова / за глазами", cx: 100, cy: 38, r: 16, suggestOpt: "part_head" },
+    { id: "throat", label: "Горло / внутр. голос", cx: 100, cy: 64, r: 10, suggestOpt: "part_head" },
+    { id: "heart", label: "Грудь / сердце", cx: 100, cy: 96, r: 17, suggestOpt: "part_heart" },
+    { id: "belly", label: "Живот / центр опоры", cx: 100, cy: 132, r: 16, suggestOpt: "part_all" },
+    { id: "whole_body", label: "Всё тело целиком", cx: 100, cy: 176, r: 18, suggestOpt: "part_all" },
+    { id: "field", label: "Шире тела / поле внимания", cx: 100, cy: 112, r: 82, suggestOpt: "part_moves" }
+  ];
+
+  // Branching "If -> Then" decision graph (36 richly connected nodes, zero dead-ends)
   const NODES = {
     q_root: {
       id: "q_root",
@@ -264,7 +297,7 @@ h1{font-size:clamp(25px,4.5vw,38px);line-height:1.15;margin:6px 0 10px;letter-sp
           id: "root_name",
           ifLabel: "Если я опираюсь на имя, историю и достижения",
           label: "Да — я это моё имя, биография, профессия и роли в обществе",
-          hint: "Перейти в ветку имени, памяти и социальных ролей",
+          hint: "Перейти в ветку имени, времени до имени и социальных ролей",
           next: "q_name"
         },
         {
@@ -291,7 +324,7 @@ h1{font-size:clamp(25px,4.5vw,38px);line-height:1.15;margin:6px 0 10px;letter-sp
       ]
     },
 
-    // --- LAYER 1: NAME & BIOGRAPHY ---
+    // --- LAYER 1: NAME, BIOGRAPHY & AGE ---
     q_name: {
       id: "q_name",
       layer: "name",
@@ -303,7 +336,7 @@ h1{font-size:clamp(25px,4.5vw,38px);line-height:1.15;margin:6px 0 10px;letter-sp
           id: "name_yes",
           ifLabel: "Если имя ощущается частью меня",
           label: "Да, имя глубоко срослось со мной и моей историей",
-          hint: "Заглянуть в время ДО того, как имя было выучено",
+          hint: "Заглянуть во время ДО того, как имя было выучено",
           next: "q_before_name"
         },
         {
@@ -338,6 +371,13 @@ h1{font-size:clamp(25px,4.5vw,38px);line-height:1.15;margin:6px 0 10px;letter-sp
           next: "q_before_presence"
         },
         {
+          id: "before_age",
+          ifLabel: "Если хочется сравнить себя в разные возрасты",
+          label: "Интересно: я помню себя ребёнком и сегодня — а есть ли возраст у самого «я»?",
+          hint: "Перейти к вопросу о возрасте того, кто помнит все годы",
+          next: "q_age_time"
+        },
+        {
           id: "before_body",
           ifLabel: "Если в памяти только телесное ощущение",
           label: "Просто живым телом, дыханием и потоком ощущений",
@@ -350,6 +390,54 @@ h1{font-size:clamp(25px,4.5vw,38px);line-height:1.15;margin:6px 0 10px;letter-sp
           label: "Я этого не помню — эта часть остаётся за пределом памяти",
           hint: "Поработать с честным «не знаю» и Остатком реальности",
           next: "q_unknown_space"
+        }
+      ]
+    },
+
+    q_age_time: {
+      id: "q_age_time",
+      layer: "name",
+      question: "Вы помните себя в 5 лет, в 15 лет и сегодня. У того, кто помнит все эти возрасты, вообще есть возраст?",
+      sub: "Паспорт считает годы тела, но внутренний свидетель, который смотрит вашими глазами сейчас, ощущается тем же самым «я», что смотрело на небо в детстве.",
+      paperHint: "Запишите на бумаге одно воспоминание из детства и отметьте: что в том, КТО смотрел тогда и смотрит сейчас, осталось прежним?",
+      options: [
+        {
+          id: "age_timeless",
+          ifLabel: "Если ощущается вневременной свидетель",
+          label: "Удивительно — паспортный возраст растёт, а само чувство «я есть» не стареет",
+          hint: "Перейти к исследованию субъекта восприятия",
+          next: "q_subj_where"
+        },
+        {
+          id: "age_author",
+          ifLabel: "Если прошлое хочется мягко переосмыслить",
+          label: "Я вижу, что моя биография — это история, а не приговор",
+          hint: "Спросить себя об авторстве новой светлой главы",
+          next: "q_memory_author"
+        }
+      ]
+    },
+
+    q_memory_author: {
+      id: "q_memory_author",
+      layer: "name",
+      question: "Если Вы — не старая биография, а живой автор внимания сегодня, какую новую светлую главу Вы выбираете начать прямо сейчас?",
+      sub: "Прошлое даёт опыт, но не обязано диктовать, кем вы имеете право быть сегодня.",
+      paperHint: "Придумайте на бумаге красивое, доброе название для своей новой главы — из 3–6 слов.",
+      options: [
+        {
+          id: "author_roles",
+          ifLabel: "Если хочется пересмотреть текущие социальные роли",
+          label: "Хочу проверить, какие роли я беру в эту главу, а какие оставлю",
+          hint: "Перейти в ветку социальных ролей",
+          next: "q_role_mask"
+        },
+        {
+          id: "author_world",
+          ifLabel: "Если хочется сразу раскрыть созидательный масштаб",
+          label: "Хочу перенести это ощущение свободы в взгляд на мир и людей",
+          hint: "Перейти в ветку позитивного расширения",
+          next: "q_positive_world"
         }
       ]
     },
@@ -367,6 +455,13 @@ h1{font-size:clamp(25px,4.5vw,38px);line-height:1.15;margin:6px 0 10px;letter-sp
           label: "Остаётся тот, кто осознаёт, дышит и чувствует жизнь прямо сейчас",
           hint: "Исследовать субъекта восприятия глубже",
           next: "q_subj_where"
+        },
+        {
+          id: "removed_age",
+          ifLabel: "Если хочется проверить непрерывность во времени",
+          label: "Остаётся то же внутреннее «я», что было со мной и в детстве",
+          hint: "Перейти к вопросу о возрасте свидетеля",
+          next: "q_age_time"
         },
         {
           id: "removed_roles",
@@ -494,11 +589,11 @@ h1{font-size:clamp(25px,4.5vw,38px);line-height:1.15;margin:6px 0 10px;letter-sp
           next: "q_role_play"
         },
         {
-          id: "safe_thoughts",
-          ifLabel: "Если замечаю, что это просто старая мысль",
-          label: "Я вижу, что тревогу создаёт привычная мысль, а не сама реальность",
-          hint: "Исследовать деидентификацию от мыслей и эмоций",
-          next: "q_mind_weather"
+          id: "safe_voice",
+          ifLabel: "Если хочется исследовать сам «внутренний голос»",
+          label: "Я ясно слышу, что это эхо чужих голосов и оценок",
+          hint: "Отделить свой живой голос от заимствованного эха",
+          next: "q_inner_voice"
         },
         {
           id: "safe_ground",
@@ -560,7 +655,7 @@ h1{font-size:clamp(25px,4.5vw,38px);line-height:1.15;margin:6px 0 10px;letter-sp
           id: "body_in",
           ifLabel: "Если я ощущаю себя В теле",
           label: "Я — в теле (тело как живой дом или проводник)",
-          hint: "Найти, в какой именно части тела ощущается присутствие",
+          hint: "Отметить на силуэте, в какой части тела ощущается присутствие",
           next: "q_body_part"
         },
         {
@@ -584,7 +679,7 @@ h1{font-size:clamp(25px,4.5vw,38px);line-height:1.15;margin:6px 0 10px;letter-sp
           id: "whose_inside",
           ifLabel: "Если проявляется тот, кто чувствует изнутри",
           label: "Действительно — есть тот, кто ощущает тело и управляет вниманием",
-          hint: "Исследовать, где именно в теле ощущается эта точка",
+          hint: "Отметить на силуэте, где именно в теле ощущается эта точка",
           next: "q_body_part"
         },
         {
@@ -600,14 +695,15 @@ h1{font-size:clamp(25px,4.5vw,38px);line-height:1.15;margin:6px 0 10px;letter-sp
     q_body_part: {
       id: "q_body_part",
       layer: "body",
+      showBodyMap: true,
       question: "Если Вы находитесь в теле — в какой именно части тела Вы ощущаете себя прямо сейчас?",
-      sub: "Закройте глаза на 5 секунд или просто переведите внимание внутрь. Откуда вы «смотрите» и «слушаете» этот мир?",
-      paperHint: "Отметьте на бумаге конкретную зону (голова, за глазами, грудь, живот, всё тело или вокруг) и опишите её ощущение.",
+      sub: "Закройте глаза на 5 секунд или просто переведите внимание внутрь. Отметьте зону на схеме ниже и запишите ощущение на бумаге.",
+      paperHint: "Отметьте на бумаге конкретную зону (голова, горло, грудь, живот, всё тело или вокруг) и опишите её ощущение (тепло, плотность, тишина, движение).",
       options: [
         {
           id: "part_head",
-          ifLabel: "Если точка присутствия в голове / за глазами",
-          label: "В голове, за глазами — там, где звучат мысли и образы",
+          ifLabel: "Если точка присутствия в голове / за глазами / в голосе",
+          label: "В голове, за глазами или в горле — там, где звучат мысли и образы",
           hint: "Исследовать пространство между двумя мыслями",
           next: "q_mind_gap"
         },
@@ -620,14 +716,14 @@ h1{font-size:clamp(25px,4.5vw,38px);line-height:1.15;margin:6px 0 10px;letter-sp
         },
         {
           id: "part_all",
-          ifLabel: "Если присутствие разлито по всему телу или шире",
-          label: "Во всём теле целиком — или даже шире, как открытое поле внимания",
+          ifLabel: "Если присутствие разлито по всему телу или в центре опоры",
+          label: "Во всём теле целиком или в спокойном центре живота",
           hint: "Перейти в ветку локализации субъекта восприятия",
           next: "q_subj_where"
         },
         {
           id: "part_moves",
-          ifLabel: "Если точка постоянно перемещается",
+          ifLabel: "Если точка перемещается или шире тела",
           label: "Она не прибита к одному месту — она движется туда, куда идёт внимание",
           hint: "Исследовать подвижное поле субъекта восприятия",
           next: "q_subj_field"
@@ -687,6 +783,7 @@ h1{font-size:clamp(25px,4.5vw,38px);line-height:1.15;margin:6px 0 10px;letter-sp
     q_subj_where: {
       id: "q_subj_where",
       layer: "subject",
+      showBodyMap: true,
       question: "Если Вы — субъект восприятия реальности, то где именно Вы находитесь прямо сейчас?",
       sub: "Вы слышите звуки комнаты, видите буквы на экране, ощущаете воздух. Попробуйте спокойно заметить: где находится сама «точка», в которой всё это переживается?",
       paperHint: "Опишите на бумаге без спешки: ощущается ли субъект «в точке», «в пространстве» или вообще вне координат?",
@@ -787,7 +884,7 @@ h1{font-size:clamp(25px,4.5vw,38px);line-height:1.15;margin:6px 0 10px;letter-sp
       ]
     },
 
-    // --- LAYER 5: THOUGHTS, EMOTIONS & RESIDUAL ---
+    // --- LAYER 5: THOUGHTS, INNER VOICE, EMOTIONS & RESIDUAL ---
     q_mind_gap: {
       id: "q_mind_gap",
       layer: "mind",
@@ -803,11 +900,42 @@ h1{font-size:clamp(25px,4.5vw,38px);line-height:1.15;margin:6px 0 10px;letter-sp
           next: "q_subj_where"
         },
         {
+          id: "gap_voice",
+          ifLabel: "Если внутри всё равно звучит комментирующий голос",
+          label: "В голове почти постоянно звучит внутренний голос-комментатор",
+          hint: "Проверить, чей это голос на самом деле",
+          next: "q_inner_voice"
+        },
+        {
           id: "gap_emotions",
           ifLabel: "Если сложнее всего не с мыслями, а с эмоциями",
           label: "С мыслями понятно, но сильные эмоции всё равно захватывают",
           hint: "Исследовать эмоции как погоду на небе",
           next: "q_mind_weather"
+        }
+      ]
+    },
+
+    q_inner_voice: {
+      id: "q_inner_voice",
+      layer: "mind",
+      question: "Чьим голосом Вы разговариваете с собой в тишине — это Ваш собственный живой голос или эхо значимых людей и правил из прошлого?",
+      sub: "Очень часто мы принимаем за «себя» строгие интонации, усвоенные много лет назад. Увидеть это — значит вернуть себе право говорить с собой по-доброму.",
+      paperHint: "Выпишите 1–2 строгие фразы внутреннего комментатора и рядом перепишите их голосом мудрого, доброжелательного союзника.",
+      options: [
+        {
+          id: "voice_ally",
+          ifLabel: "Если получилось переписать голос в более добрый",
+          label: "Сразу чувствуется, как спадает лишнее напряжение",
+          hint: "Закрепить личную якорную фразу опоры",
+          next: "q_mind_stepback"
+        },
+        {
+          id: "voice_listener",
+          ifLabel: "Если замечаю, что я — тот, КТО слышит этот голос",
+          label: "Главное открытие: я не сам голос, а тот, кто его слушает",
+          hint: "Перейти в ветку субъекта восприятия",
+          next: "q_subj_where"
         }
       ]
     },
@@ -939,7 +1067,7 @@ h1{font-size:clamp(25px,4.5vw,38px);line-height:1.15;margin:6px 0 10px;letter-sp
       ]
     },
 
-    // --- LAYER 6: POSITIVE EXPANSION & INTEGRATION ---
+    // --- LAYER 6: POSITIVE EXPANSION, WORLD, RELATIONS, EDUCATION & ACTION ---
     q_positive_world: {
       id: "q_positive_world",
       layer: "positive",
@@ -955,6 +1083,13 @@ h1{font-size:clamp(25px,4.5vw,38px);line-height:1.15;margin:6px 0 10px;letter-sp
           next: "q_positive_relations"
         },
         {
+          id: "world_conflict",
+          ifLabel: "Если мир видится с новым качеством диалога и разрешения споров",
+          label: "Мир, где споры решаются без унижения — из уважения к живому человеку",
+          hint: "Исследовать, как меняются конфликты без защиты масок",
+          next: "q_positive_conflict"
+        },
+        {
           id: "world_create",
           ifLabel: "Если мир видится более творческим и живым",
           label: "Мир смелого творчества, любопытства и честного созидания",
@@ -962,11 +1097,59 @@ h1{font-size:clamp(25px,4.5vw,38px);line-height:1.15;margin:6px 0 10px;letter-sp
           next: "q_positive_create"
         },
         {
-          id: "world_free",
-          ifLabel: "Если мир видится свободным и уважительным к тайне другого",
-          label: "Мир, где никто не сводит другого человека к ярлыку или функции",
-          hint: "Посмотреть, как это меняет ваши отношения уже на этой неделе",
+          id: "world_children",
+          ifLabel: "Если прежде всего думается о будущем поколении",
+          label: "Мир, в котором дети растут свободными от тесных ярлыков и страха",
+          hint: "Подумать, чему бы взрослые учили детей в таком мире",
+          next: "q_positive_education"
+        }
+      ]
+    },
+
+    q_positive_conflict: {
+      id: "q_positive_conflict",
+      layer: "positive",
+      question: "Как выглядели бы споры и разногласия между людьми, если бы каждый помнил: передо мной не «враг» и не «функция», а живой субъект восприятия?",
+      sub: "Когда мы защищаем убеждение как «свою личность», спор становится войной. Когда субъект шире убеждения — появляется диалог.",
+      paperHint: "Запишите один разговор из вашей жизни, который стал бы намного теплее и яснее из такого взгляда.",
+      options: [
+        {
+          id: "conf_rel",
+          ifLabel: "Если хочется перенести это в отношения на этой неделе",
+          label: "Хочу посмотреть на конкретные отношения в ближайшие дни",
+          hint: "Перейти к вопросу о близких и коллегах",
           next: "q_positive_relations"
+        },
+        {
+          id: "conf_letter",
+          ifLabel: "Если хочется оставить себе тёплое послание-напоминание",
+          label: "Хочу записать доброе послание себе на день, когда снова захлестнёт суета",
+          hint: "Перейти к посланию будущему себе",
+          next: "q_positive_gift"
+        }
+      ]
+    },
+
+    q_positive_education: {
+      id: "q_positive_education",
+      layer: "positive",
+      question: "Чему бы взрослые учили детей в мире, где люди осознают свою природу глубже ролей, оценок и страхов?",
+      sub: "Представьте школу или семью, где ценят живой интерес, уважение к телу, честность с собой и доброту к инаковости других.",
+      paperHint: "Запишите 3 принципа такого воспитания — и заметьте, какой из них вы можете подарить самому себе уже сегодня.",
+      options: [
+        {
+          id: "edu_create",
+          ifLabel: "Если просыпается живой творческий интерес",
+          label: "Хочу спросить себя, что мне самому хочется создать и подарить миру",
+          hint: "Перейти к вопросу о свободном созидании",
+          next: "q_positive_create"
+        },
+        {
+          id: "edu_gift",
+          ifLabel: "Если хочется сформулировать тёплое послание себе",
+          label: "Хочу написать доброе послание себе на будущее",
+          hint: "Перейти к посланию будущему себе",
+          next: "q_positive_gift"
         }
       ]
     },
@@ -979,8 +1162,15 @@ h1{font-size:clamp(25px,4.5vw,38px);line-height:1.15;margin:6px 0 10px;letter-sp
       paperHint: "Вспомните одного конкретного человека и напишите, что в вашем взгляде на него становится мягче и честнее.",
       options: [
         {
+          id: "rel_gift",
+          ifLabel: "Если хочется закрепить это состояние посланием себе",
+          label: "Хочу оставить себе тёплое послание на будущее перед финальным шагом",
+          hint: "Перейти к посланию себе",
+          next: "q_positive_gift"
+        },
+        {
           id: "rel_step",
-          ifLabel: "Если хочется перевести это в конкретный шаг",
+          ifLabel: "Если уже созрел конкретный шаг",
           label: "У меня уже есть тёплая идея — перейти к конкретному шагу",
           hint: "Сформулировать маленький реальный шаг на 24 часа",
           next: "q_positive_step"
@@ -1003,10 +1193,34 @@ h1{font-size:clamp(25px,4.5vw,38px);line-height:1.15;margin:6px 0 10px;letter-sp
       paperHint: "Запишите на бумаге 1–3 идеи — от совсем маленькой до смелой, не критикуя их прямо сейчас.",
       options: [
         {
+          id: "create_gift",
+          ifLabel: "Если хочется оставить себе тёплое напутствие",
+          label: "Записать себе доброе послание на день, когда вернётся суета",
+          hint: "Перейти к посланию будущему себе",
+          next: "q_positive_gift"
+        },
+        {
           id: "create_step",
-          ifLabel: "Если импульс пойман",
+          ifLabel: "Если готов(а) к конкретному шагу прямо сейчас",
           label: "Перейти к выбору одного маленького реального шага",
           hint: "Закрепить инсайт действием в обычной жизни",
+          next: "q_positive_step"
+        }
+      ]
+    },
+
+    q_positive_gift: {
+      id: "q_positive_gift",
+      layer: "positive",
+      question: "Какое доброе, короткое послание Вы бы написали самому себе на этом листе бумаги на тот день, когда снова захлестнут суета и социальные маски?",
+      sub: "Пусть эти 2–3 строчки станут письмом от вашего ясного, спокойного «сейчас» к вашему уставшему «потом».",
+      paperHint: "Напишите это послание на бумаге в самом низу страницы и поставьте сегодняшнюю дату.",
+      options: [
+        {
+          id: "gift_step",
+          ifLabel: "Если послание написано",
+          label: "Перейти к финальному вопросу о тёплом шаге на 24 часа",
+          hint: "Завершить цикл конкретным действием в обычной жизни",
           next: "q_positive_step"
         }
       ]
@@ -1041,11 +1255,13 @@ h1{font-size:clamp(25px,4.5vw,38px);line-height:1.15;margin:6px 0 10px;letter-sp
     const safeTrail = Array.isArray(trail) ? trail : [];
     const visitedLayers = [];
     const layerCounts = Object.create(null);
+    let bodyZone = null;
     safeTrail.forEach(function (step) {
       const node = NODES[step.nodeId];
       const lid = node ? node.layer : (step.layer || "entry");
       layerCounts[lid] = (layerCounts[lid] || 0) + 1;
       if (lid !== "entry" && visitedLayers.indexOf(lid) < 0) visitedLayers.push(lid);
+      if (step.bodyZone) bodyZone = step.bodyZone;
     });
     const coreLayers = LAYERS.filter(function (l) { return l.id !== "entry"; });
     const unexploredLayers = coreLayers.filter(function (l) { return visitedLayers.indexOf(l.id) < 0; });
@@ -1060,6 +1276,7 @@ h1{font-size:clamp(25px,4.5vw,38px);line-height:1.15;margin:6px 0 10px;letter-sp
       totalCoreLayers: coreLayers.length,
       residualLayersCount: unexploredLayers.length,
       layerCounts: layerCounts,
+      bodyZone: bodyZone,
       beforeClarity: bNum,
       afterClarity: aNum,
       clarityDelta: delta
@@ -1086,6 +1303,74 @@ h1{font-size:clamp(25px,4.5vw,38px);line-height:1.15;margin:6px 0 10px;letter-sp
       document.documentElement.getAttribute("data-theme") === "light";
   }
 
+  function renderBodyMapSvg(selectedZoneId) {
+    const light = isLightTheme();
+    const bg = light ? "#ffffff" : "#0b1716";
+    const figCol = light ? "#94a3b8" : "#3a6159";
+    const accent = light ? "#0f8c6c" : "#73e5c3";
+    const warm = light ? "#d97706" : "#f5c26b";
+
+    let out = '<svg id="decondBodySvg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 230" role="img" aria-label="Схема локализации присутствия в теле">';
+    out += '<rect x="0" y="0" width="200" height="230" rx="14" fill="' + bg + '"/>';
+
+    // Outer field ring
+    const fieldSel = selectedZoneId === "field";
+    out += '<circle data-zone="field" cx="100" cy="115" r="88" fill="' + (fieldSel ? accent : "none") + '" fill-opacity="' + (fieldSel ? "0.14" : "0") + '" stroke="' + (fieldSel ? accent : figCol) + '" stroke-width="' + (fieldSel ? "2" : "1.2") + '" stroke-dasharray="5 4" style="cursor:pointer"/>';
+
+    // Calm minimal human silhouette
+    out += '<circle cx="100" cy="38" r="19" fill="none" stroke="' + figCol + '" stroke-width="2"/>';
+    out += '<path d="M84,62 Q100,56 116,62 L134,92 L126,144 L118,210 L105,210 L100,158 L95,210 L82,210 L74,144 L66,92 Z" fill="' + figCol + '" fill-opacity="0.14" stroke="' + figCol + '" stroke-width="2" stroke-linejoin="round"/>';
+
+    // Clickable somatic hotspots
+    BODY_ZONES.filter(function (z) { return z.id !== "field"; }).forEach(function (z) {
+      const sel = selectedZoneId === z.id;
+      out += '<circle data-zone="' + z.id + '" cx="' + z.cx + '" cy="' + z.cy + '" r="' + (sel ? (z.r + 2) : Math.min(13, z.r)) + '" fill="' + (sel ? warm : accent) + '" fill-opacity="' + (sel ? "0.45" : "0.18") + '" stroke="' + (sel ? warm : accent) + '" stroke-width="' + (sel ? "2.4" : "1.3") + '" style="cursor:pointer"/>';
+    });
+
+    out += '</svg>';
+    return out;
+  }
+
+  // Concentric rings from outer conditioning (Name -> Role -> Mind -> Body) to inner Subject + radiating Positive Expansion
+  function renderLayersSvg(summary) {
+    const light = isLightTheme();
+    const bg = light ? "#ffffff" : "#0b1716";
+    const textCol = light ? "#10221f" : "#edf6f3";
+    const mutedCol = light ? "#526c66" : "#8fb0a8";
+
+    const W = 380, H = 380, cx = 190, cy = 192;
+    const rings = [
+      { id: "positive", r: 158, label: "Позитивное расширение (мир)" },
+      { id: "name", r: 130, label: "Имя и биография" },
+      { id: "role", r: 103, label: "Социальные роли" },
+      { id: "mind", r: 77, label: "Мысли, голос и Остаток" },
+      { id: "body", r: 52, label: "Тело и присутствие" },
+      { id: "subject", r: 27, label: "Субъект" }
+    ];
+
+    let out = '<svg id="decondLayersSvg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Концентрическая карта слоёв разобуславливания">';
+    out += '<rect x="0" y="0" width="' + W + '" height="' + H + '" rx="14" fill="' + bg + '"/>';
+    out += '<text x="' + cx + '" y="22" text-anchor="middle" font-size="11.5" font-weight="750" fill="' + mutedCol + '">СЛОИ ОТ МАСОК К СУБЪЕКТУ (' + summary.exploredCount + '/' + summary.totalCoreLayers + ')</text>';
+
+    rings.forEach(function (rg) {
+      const layer = LAYER_BY_ID[rg.id];
+      const visited = summary.visitedLayers.indexOf(rg.id) >= 0;
+      const col = layer ? layer.color : "#73e5c3";
+      out += '<circle cx="' + cx + '" cy="' + cy + '" r="' + rg.r + '" fill="' + col + '" fill-opacity="' + (visited ? "0.18" : "0.03") + '" stroke="' + col + '" stroke-width="' + (visited ? "2.2" : "1.1") + '" stroke-dasharray="' + (visited ? "none" : "4 4") + '" opacity="' + (visited ? "1" : "0.45") + '"/>';
+      const ly = rg.id === "subject" ? (cy + 4) : (cy - rg.r + 14);
+      out += '<text x="' + cx + '" y="' + ly + '" text-anchor="middle" font-size="' + (rg.id === "subject" ? "10.5" : "9.8") + '" font-weight="' + (visited ? "800" : "500") + '" fill="' + (visited ? textCol : mutedCol) + '">' + esc(rg.label) + (visited ? " ✓" : "") + '</text>';
+    });
+
+    if (summary.bodyZone) {
+      const zObj = BODY_ZONES.find(function (z) { return z.id === summary.bodyZone; });
+      if (zObj) {
+        out += '<text x="' + cx + '" y="' + (H - 12) + '" text-anchor="middle" font-size="10.5" font-weight="700" fill="' + mutedCol + '">Локализация в теле: ' + esc(zObj.label) + '</text>';
+      }
+    }
+    out += '</svg>';
+    return out;
+  }
+
   function renderPathSvg(trail) {
     const safeTrail = Array.isArray(trail) ? trail : [];
     const light = isLightTheme();
@@ -1095,14 +1380,14 @@ h1{font-size:clamp(25px,4.5vw,38px);line-height:1.15;margin:6px 0 10px;letter-sp
     const textCol = light ? "#10221f" : "#edf6f3";
     const mutedCol = light ? "#4d6862" : "#9eb8b1";
 
-    const W = 780;
+    const W = 680;
     const rowH = 88;
     const padT = 34;
-    const H = Math.max(150, padT + Math.max(1, safeTrail.length) * rowH + 24);
+    const H = Math.max(150, padT + Math.max(1, safeTrail.length) * rowH + 22);
 
     let out = '<svg id="decondPathSvg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Схема ветвления Если — То пройденного маршрута">';
     out += '<rect x="0" y="0" width="' + W + '" height="' + H + '" rx="14" fill="' + bg + '"/>';
-    out += '<text x="20" y="22" font-size="12" font-weight="700" fill="' + mutedCol + '">МАРШРУТ РАЗВЕТВЛЕНИЯ «ЕСЛИ → ТО» (' + safeTrail.length + ' шагов)</text>';
+    out += '<text x="18" y="22" font-size="11.5" font-weight="750" fill="' + mutedCol + '">МАРШРУТ РАЗВЕТВЛЕНИЯ «ЕСЛИ → ТО» (' + safeTrail.length + ' шагов)</text>';
 
     if (!safeTrail.length) {
       out += '<text x="' + (W / 2) + '" y="90" text-anchor="middle" font-size="13" fill="' + mutedCol + '">Пока нет пройденных шагов</text></svg>';
@@ -1116,19 +1401,17 @@ h1{font-size:clamp(25px,4.5vw,38px);line-height:1.15;margin:6px 0 10px;letter-sp
 
       if (idx > 0) {
         const prevY = padT + (idx - 1) * rowH + 6 + 68;
-        out += '<line x1="42" y1="' + prevY + '" x2="42" y2="' + y + '" stroke="' + lineCol + '" stroke-width="2" stroke-dasharray="4 3"/>';
-        out += '<polygon points="38,' + (y - 4) + ' 46,' + (y - 4) + ' 42,' + y + '" fill="' + col + '"/>';
+        out += '<line x1="38" y1="' + prevY + '" x2="38" y2="' + y + '" stroke="' + lineCol + '" stroke-width="2" stroke-dasharray="4 3"/>';
+        out += '<polygon points="34,' + (y - 4) + ' 42,' + (y - 4) + ' 38,' + y + '" fill="' + col + '"/>';
       }
 
-      // Step circle
-      out += '<circle cx="42" cy="' + (y + 34) + '" r="16" fill="' + col + '" fill-opacity="0.2" stroke="' + col + '" stroke-width="2"/>';
-      out += '<text x="42" y="' + (y + 38) + '" text-anchor="middle" font-size="12" font-weight="800" fill="' + col + '">' + (idx + 1) + '</text>';
+      out += '<circle cx="38" cy="' + (y + 34) + '" r="15" fill="' + col + '" fill-opacity="0.2" stroke="' + col + '" stroke-width="2"/>';
+      out += '<text x="38" y="' + (y + 38) + '" text-anchor="middle" font-size="11.5" font-weight="800" fill="' + col + '">' + (idx + 1) + '</text>';
 
-      // Card
-      out += '<rect x="70" y="' + y + '" width="' + (W - 90) + '" height="68" rx="11" fill="' + cardBg + '" stroke="' + col + '" stroke-opacity="0.55" stroke-width="1.2"/>';
-      out += '<text x="84" y="' + (y + 18) + '" font-size="10.5" font-weight="800" fill="' + col + '">' + esc(layer.name.toUpperCase()) + '</text>';
-      out += '<text x="84" y="' + (y + 37) + '" font-size="12.5" font-weight="700" fill="' + textCol + '">' + esc(trimText(st.question, 84)) + '</text>';
-      out += '<text x="84" y="' + (y + 55) + '" font-size="11.3" fill="' + mutedCol + '">→ Если выбрано: ' + esc(trimText(st.choiceLabel, 78)) + '</text>';
+      out += '<rect x="64" y="' + y + '" width="' + (W - 82) + '" height="68" rx="11" fill="' + cardBg + '" stroke="' + col + '" stroke-opacity="0.55" stroke-width="1.2"/>';
+      out += '<text x="78" y="' + (y + 18) + '" font-size="10" font-weight="800" fill="' + col + '">' + esc(layer.name.toUpperCase()) + '</text>';
+      out += '<text x="78" y="' + (y + 37) + '" font-size="12" font-weight="700" fill="' + textCol + '">' + esc(trimText(st.question, 74)) + '</text>';
+      out += '<text x="78" y="' + (y + 55) + '" font-size="11" fill="' + mutedCol + '">→ Если выбрано: ' + esc(trimText(st.choiceLabel, 68)) + '</text>';
     });
 
     out += '</svg>';
@@ -1136,13 +1419,15 @@ h1{font-size:clamp(25px,4.5vw,38px);line-height:1.15;margin:6px 0 10px;letter-sp
   }
 
   function buildPaperTxt(trail, summary, durationClock) {
+    const zObj = summary.bodyZone ? BODY_ZONES.find(function (z) { return z.id === summary.bodyZone; }) : null;
     const lines = [
       "КТО Я? · РАЗОБУСЛАВЛИВАНИЕ СУБЪЕКТА ВОСПРИЯТИЯ (ЕСЛИ → ТО)",
       "Дата: " + new Date().toLocaleString("ru-RU") + " · Время: " + (durationClock || "00:00"),
       "Инструкция: перечитайте свои рукописные ответы на листе бумаги рядом с вопросами ниже.",
       "Изучено слоёв: " + summary.exploredCount + " из " + summary.totalCoreLayers +
         " · Ясность ДО: " + (summary.beforeClarity === null ? "Остаток" : summary.beforeClarity + "/10") +
-        " · ПОСЛЕ: " + (summary.afterClarity === null ? "Остаток" : summary.afterClarity + "/10"),
+        " · ПОСЛЕ: " + (summary.afterClarity === null ? "Остаток" : summary.afterClarity + "/10") +
+        (zObj ? (" · Локализация: " + zObj.label) : ""),
       "============================================================",
       ""
     ];
@@ -1150,6 +1435,10 @@ h1{font-size:clamp(25px,4.5vw,38px);line-height:1.15;margin:6px 0 10px;letter-sp
       const layer = LAYER_BY_ID[st.layer] || LAYERS[0];
       lines.push((idx + 1) + ". [" + layer.name + "] " + st.question);
       lines.push("   Выбранный вектор (Если…): " + st.choiceLabel);
+      if (st.bodyZone) {
+        const bz = BODY_ZONES.find(function (z) { return z.id === st.bodyZone; });
+        if (bz) lines.push("   Отмеченная зона присутствия: " + bz.label);
+      }
       if (st.note && st.note.trim()) lines.push("   Пометка: " + st.note.trim());
       else lines.push("   (Рукописный ответ на листе бумаги №" + (idx + 1) + ")");
       lines.push("");
@@ -1162,8 +1451,11 @@ h1{font-size:clamp(25px,4.5vw,38px);line-height:1.15;margin:6px 0 10px;letter-sp
       HIST_KEY: HIST_KEY,
       DRAFT_KEY: DRAFT_KEY,
       LAYERS: LAYERS,
+      BODY_ZONES: BODY_ZONES,
       NODES: NODES,
       summarizePath: summarizePath,
+      renderBodyMapSvg: renderBodyMapSvg,
+      renderLayersSvg: renderLayersSvg,
       renderPathSvg: renderPathSvg,
       buildPaperTxt: buildPaperTxt
     };
@@ -1187,7 +1479,9 @@ h1{font-size:clamp(25px,4.5vw,38px);line-height:1.15;margin:6px 0 10px;letter-sp
   let trail = [];
   let beforeClarity = null;
   let afterClarity = null;
+  let activeBodyZone = null;
   let sessionSaved = false;
+  let breathInterval = null;
 
   const timer = (root.PsyTimer && root.PsyTimer.create) ? root.PsyTimer.create({
     onTick: function (ms) {
@@ -1195,6 +1489,34 @@ h1{font-size:clamp(25px,4.5vw,38px);line-height:1.15;margin:6px 0 10px;letter-sp
       if (el) el.textContent = root.PsyTimer.formatClock(ms);
     }
   }) : null;
+
+  function stopBreath() {
+    if (breathInterval) {
+      clearInterval(breathInterval);
+      breathInterval = null;
+    }
+    if ($("breathStatus")) $("breathStatus").textContent = "";
+    if ($("breathBtn")) $("breathBtn").textContent = "Тихая пауза 45 сек (подышать и записать)";
+  }
+
+  function startBreath() {
+    if (breathInterval) { stopBreath(); return; }
+    let sec = 45;
+    $("breathBtn").textContent = "Остановить паузу";
+    function tick() {
+      if (sec <= 0) {
+        stopBreath();
+        $("breathStatus").textContent = "Пауза завершена — запишите живой отклик на бумаге.";
+        return;
+      }
+      const phase = (45 - sec) % 12;
+      const cue = phase < 4 ? "Спокойный вдох…" : phase < 6 ? "Мягкая пауза…" : "Длинный выдох…";
+      $("breathStatus").textContent = cue + " (" + sec + " с)";
+      sec -= 1;
+    }
+    tick();
+    breathInterval = setInterval(tick, 1000);
+  }
 
   function saveDraft() {
     writeJson(DRAFT_KEY, {
@@ -1246,6 +1568,7 @@ h1{font-size:clamp(25px,4.5vw,38px);line-height:1.15;margin:6px 0 10px;letter-sp
   }
 
   function showSection(which) {
+    stopBreath();
     $("introSection").hidden = which !== "intro";
     $("playSection").hidden = which !== "play";
     $("summarySection").hidden = which !== "summary";
@@ -1255,6 +1578,7 @@ h1{font-size:clamp(25px,4.5vw,38px);line-height:1.15;margin:6px 0 10px;letter-sp
     currentNodeId = NODES[startNodeId] ? startNodeId : "q_root";
     trail = [];
     afterClarity = null;
+    activeBodyZone = null;
     sessionSaved = false;
     if (timer) { timer.reset(); timer.start(); }
     saveDraft();
@@ -1262,7 +1586,48 @@ h1{font-size:clamp(25px,4.5vw,38px);line-height:1.15;margin:6px 0 10px;letter-sp
     renderCurrentNode();
   }
 
+  function renderBodyMapInteractive(node) {
+    const host = $("bodyMapHost");
+    if (!node.showBodyMap) {
+      host.hidden = true;
+      host.innerHTML = "";
+      return;
+    }
+    host.hidden = false;
+    host.innerHTML =
+      '<div class="body-map-panel no-print">' +
+        '<div>' + renderBodyMapSvg(activeBodyZone) + '</div>' +
+        '<div>' +
+          '<div style="font-size:13.5px;font-weight:700">Интерактивная карта присутствия (опционально)</div>' +
+          '<div style="font-size:12.8px;color:var(--muted);margin-top:3px">Кликните на силуэт или кнопку, где прямо сейчас ощущается «точка присутствия» — отметка попадёт в карту пути.</div>' +
+          '<div class="zone-btns">' +
+            BODY_ZONES.map(function (z) {
+              return '<button type="button" class="zone-btn' + (activeBodyZone === z.id ? " sel" : "") + '" data-zbtn="' + z.id + '">' + esc(z.label) + '</button>';
+            }).join("") +
+          '</div>' +
+        '</div>' +
+      '</div>';
+
+    function selectZone(zid) {
+      activeBodyZone = zid;
+      renderBodyMapInteractive(node);
+      const zObj = BODY_ZONES.find(function (z) { return z.id === zid; });
+      document.querySelectorAll("#choicesBox .choice-btn").forEach(function (el) {
+        const oid = el.getAttribute("data-opt-id");
+        el.classList.toggle("recommended", Boolean(zObj && oid === zObj.suggestOpt));
+      });
+    }
+
+    host.querySelectorAll("[data-zone]").forEach(function (el) {
+      el.addEventListener("click", function () { selectZone(el.getAttribute("data-zone")); });
+    });
+    host.querySelectorAll("[data-zbtn]").forEach(function (el) {
+      el.addEventListener("click", function () { selectZone(el.getAttribute("data-zbtn")); });
+    });
+  }
+
   function renderCurrentNode() {
+    stopBreath();
     const node = NODES[currentNodeId] || NODES.q_root;
     const layer = LAYER_BY_ID[node.layer] || LAYERS[0];
     const stepNum = trail.length + 1;
@@ -1288,7 +1653,8 @@ h1{font-size:clamp(25px,4.5vw,38px);line-height:1.15;margin:6px 0 10px;letter-sp
     $("switchDirPanel").hidden = true;
     $("backBtn").disabled = trail.length === 0;
 
-    // Crumbs
+    renderBodyMapInteractive(node);
+
     const crumbHost = $("crumbBar");
     if (!trail.length) {
       crumbHost.innerHTML = '<span class="crumb">Старт маршрута</span>';
@@ -1300,10 +1666,9 @@ h1{font-size:clamp(25px,4.5vw,38px);line-height:1.15;margin:6px 0 10px;letter-sp
       }).join('<span aria-hidden="true">→</span>') + '<span aria-hidden="true">→</span><span class="crumb" style="color:var(--accent)">Шаг ' + stepNum + '</span>';
     }
 
-    // Options
     const box = $("choicesBox");
     box.innerHTML = node.options.map(function (opt, i) {
-      return '<button type="button" class="choice-btn" data-opt-idx="' + i + '">' +
+      return '<button type="button" class="choice-btn" data-opt-idx="' + i + '" data-opt-id="' + esc(opt.id) + '">' +
         '<span class="if-tag">' + esc(opt.ifLabel) + '</span>' +
         '<strong>' + esc(opt.label) + '</strong>' +
         '<small>' + esc(opt.hint) + '</small>' +
@@ -1321,6 +1686,7 @@ h1{font-size:clamp(25px,4.5vw,38px);line-height:1.15;margin:6px 0 10px;letter-sp
           question: node.question,
           choiceId: opt.id,
           choiceLabel: opt.label,
+          bodyZone: node.showBodyMap ? activeBodyZone : null,
           note: note
         });
         saveDraft();
@@ -1363,6 +1729,7 @@ h1{font-size:clamp(25px,4.5vw,38px);line-height:1.15;margin:6px 0 10px;letter-sp
       exploredCount: sum.exploredCount,
       totalCoreLayers: sum.totalCoreLayers,
       visitedLayers: sum.visitedLayers,
+      bodyZone: sum.bodyZone,
       beforeClarity: sum.beforeClarity,
       afterClarity: sum.afterClarity,
       clarityDelta: sum.clarityDelta,
@@ -1414,9 +1781,9 @@ h1{font-size:clamp(25px,4.5vw,38px);line-height:1.15;margin:6px 0 10px;letter-sp
       '<div class="kpi"><small>Сдвиг ясности</small><strong>' + deltaStr + '</strong></div>' +
       '<div class="kpi"><small>Время практики</small><strong>' + esc(durClock) + '</strong></div>';
 
+    $("layersSvgHost").innerHTML = renderLayersSvg(sum);
     $("pathSvgHost").innerHTML = renderPathSvg(trail);
 
-    // Unexplored layers invitation
     const unexHost = $("unexploredBox");
     if (sum.unexploredLayers.length) {
       unexHost.innerHTML = '<div class="ground-box"><strong>Остаток маршрута (ещё не пройденные ветки):</strong> ' +
@@ -1438,8 +1805,9 @@ h1{font-size:clamp(25px,4.5vw,38px);line-height:1.15;margin:6px 0 10px;letter-sp
 
     $("pathListBox").innerHTML = trail.map(function (st, idx) {
       const l = LAYER_BY_ID[st.layer] || LAYERS[0];
+      const bz = st.bodyZone ? BODY_ZONES.find(function (z) { return z.id === st.bodyZone; }) : null;
       return '<div class="path-item" style="border-left:3px solid ' + l.color + '">' +
-        '<div style="font-size:11.5px;font-weight:800;color:' + l.color + ';margin-bottom:3px">ШАГ ' + (idx + 1) + ' · ' + esc(l.name.toUpperCase()) + '</div>' +
+        '<div style="font-size:11.5px;font-weight:800;color:' + l.color + ';margin-bottom:3px">ШАГ ' + (idx + 1) + ' · ' + esc(l.name.toUpperCase()) + (bz ? (" · Зона: " + esc(bz.label)) : "") + '</div>' +
         '<div class="p-q">' + esc(st.question) + '</div>' +
         '<div class="p-a">→ ' + esc(st.choiceLabel) + '</div>' +
         (st.note ? '<div class="p-note">Пометка: ' + esc(st.note) + '</div>' : '<div class="p-note">✎ Развёрнутый ответ записан от руки на бумаге (Шаг №' + (idx + 1) + ')</div>') +
@@ -1486,7 +1854,10 @@ h1{font-size:clamp(25px,4.5vw,38px);line-height:1.15;margin:6px 0 10px;letter-sp
     return {
       title: "Кто Я? · Карта разобуславливания субъекта восприятия",
       subtitle: "Пройдено шагов: " + sum.stepCount + " · Слоёв: " + sum.exploredCount + "/" + sum.totalCoreLayers + " · Время: " + durClock,
-      charts: [{ el: "#decondPathSvg", caption: "Разветвлённая схема пройденных вопросов «Если → То»" }],
+      charts: [
+        { el: "#decondLayersSvg", caption: "Концентрическая карта пройденных слоёв разобуславливания" },
+        { el: "#decondPathSvg", caption: "Разветвлённая схема пройденных вопросов «Если → То»" }
+      ],
       metrics: [
         { label: "Шагов", value: String(sum.stepCount) },
         { label: "Слоёв изучено", value: sum.exploredCount + " / " + sum.totalCoreLayers },
@@ -1509,6 +1880,7 @@ h1{font-size:clamp(25px,4.5vw,38px);line-height:1.15;margin:6px 0 10px;letter-sp
 
   // Wire buttons
   $("startRootBtn").addEventListener("click", function () { startSession("q_root"); });
+  $("breathBtn").addEventListener("click", startBreath);
   $("resumeDraftBtn").addEventListener("click", function () {
     const d = readJson(DRAFT_KEY, null);
     if (!d) return startSession("q_root");
@@ -1543,6 +1915,7 @@ h1{font-size:clamp(25px,4.5vw,38px);line-height:1.15;margin:6px 0 10px;letter-sp
     currentNodeId = "q_root";
     beforeClarity = null;
     afterClarity = null;
+    activeBodyZone = null;
     sessionSaved = false;
     if (timer) timer.reset();
     showSection("intro");
@@ -1565,6 +1938,7 @@ h1{font-size:clamp(25px,4.5vw,38px);line-height:1.15;margin:6px 0 10px;letter-sp
     currentNodeId = "q_root";
     beforeClarity = null;
     afterClarity = null;
+    activeBodyZone = null;
     sessionSaved = false;
     if (timer) timer.reset();
     showSection("intro");
@@ -1623,7 +1997,13 @@ h1{font-size:clamp(25px,4.5vw,38px);line-height:1.15;margin:6px 0 10px;letter-sp
 
   if (typeof MutationObserver !== "undefined") {
     new MutationObserver(function () {
-      if (!$("summarySection").hidden) $("pathSvgHost").innerHTML = renderPathSvg(trail);
+      if (!$("summarySection").hidden) {
+        const sum = summarizePath(trail, beforeClarity, afterClarity);
+        $("layersSvgHost").innerHTML = renderLayersSvg(sum);
+        $("pathSvgHost").innerHTML = renderPathSvg(trail);
+      } else if (!$("playSection").hidden) {
+        renderBodyMapInteractive(NODES[currentNodeId] || NODES.q_root);
+      }
     }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
   }
 

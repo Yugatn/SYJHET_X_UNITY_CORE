@@ -1717,11 +1717,13 @@ test("subject-deconditioning mini-app: branching If->Then graph integrity, paper
     module: mod, exports: mod.exports,
     Math, Date, JSON, Object, Array, Number, String, Boolean, RegExp, Set, Map, parseInt, parseFloat, isNaN, isFinite, console
   });
-  const { LAYERS, NODES, summarizePath, renderPathSvg, buildPaperTxt } = mod.exports;
+  const { LAYERS, BODY_ZONES, NODES, summarizePath, renderBodyMapSvg, renderLayersSvg, renderPathSvg, buildPaperTxt } = mod.exports;
 
   assert.equal(LAYERS.length, 7, "has entry + 6 core exploration layers");
   const nodeIds = Object.keys(NODES);
-  assert.ok(nodeIds.length >= 25, "has rich branching tree (>= 25 nodes)");
+  assert.ok(nodeIds.length >= 33, "has expanded branching tree (>= 33 nodes)");
+  assert.equal(BODY_ZONES.length, 6, "has 6 interactive somatic localization zones");
+  assert.ok(NODES.q_age_time && NODES.q_inner_voice && NODES.q_positive_conflict && NODES.q_positive_education && NODES.q_positive_gift, "includes expanded age, inner-voice and positive-world sub-branches");
   assert.ok(NODES.q_root, "has q_root entry node");
   assert.ok(NODES.q_name && NODES.q_before_name, "has name & before-name branch");
   assert.ok(NODES.q_body_or_in && NODES.q_body_part, "has body & body-part branch");
@@ -1766,6 +1768,11 @@ test("subject-deconditioning mini-app: branching If->Then graph integrity, paper
 
   const svg = renderPathSvg(sampleTrail);
   assert.match(svg, /id="decondPathSvg"/, "renders decondPathSvg");
+  const layersSvg = renderLayersSvg(Object.assign({}, sum, { bodyZone: "heart" }));
+  assert.match(layersSvg, /id="decondLayersSvg"/, "renders concentric layers SVG");
+  assert.match(layersSvg, /Грудь/, "embeds localized somatic zone in concentric SVG");
+  const bodySvg = renderBodyMapSvg("heart");
+  assert.match(bodySvg, /id="decondBodySvg"/, "renders interactive body silhouette SVG");
   const txt = buildPaperTxt(sampleTrail, sum, "05:12");
   assert.match(txt, /РАЗОБУСЛАВЛИВАНИЕ/, "paper TXT export has Russian header");
 
