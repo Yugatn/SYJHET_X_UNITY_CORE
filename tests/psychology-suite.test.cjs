@@ -1791,3 +1791,96 @@ test("subject-deconditioning mini-app: branching If->Then graph integrity, paper
   assert.ok(read("psychology/profile-hub.html").includes("psy_subject_decond_v1"), "profile-hub tracks psy_subject_decond_v1");
   assert.ok(read("psychology/qa.html").includes("./subject-deconditioning/"), "qa.html lists subject-deconditioning");
 });
+
+
+test("belief-deconditioning: 32-node branching If->Then tree, 2D trajectory SVG, Residual grip shift, and wiring", () => {
+  const html = read("psychology/belief-deconditioning/index.html");
+  assert.match(html, /Зеркало убеждений и автопилота/, "page title present");
+  assert.match(html, /листе бумаги|лист бумаги/, "paper writing instruction present");
+  assert.match(html, /psy-export\.js/, "links psy-export.js");
+  assert.match(html, /psy-timer\.js/, "links psy-timer.js");
+  assert.match(html, /psy-menu\.js/, "links psy-menu.js");
+  assert.match(html, /subject-deconditioning/, "cross-links Step 1 subject-deconditioning");
+  assert.doesNotMatch(html, /https?:\/\/(?!www\.w3\.org\/2000\/svg|yugatn\.github\.io)/i, "no external network dependencies");
+  assert.doesNotMatch(html, /\bfetch\s*\(|XMLHttpRequest|sendBeacon/, "zero network APIs");
+
+  const scripts = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m => m[1]);
+  assert.ok(scripts.length >= 1, "inline module script exists");
+  const sandbox = { window: {}, globalThis: {} };
+  sandbox.window = sandbox;
+  sandbox.globalThis = sandbox;
+  vm.runInNewContext(scripts[0], sandbox);
+
+  const api = sandbox.__BELIEF_DECOND__;
+  assert.ok(api, "__BELIEF_DECOND__ exported");
+  const { LAYERS, NODES, summarizePath, renderTrajectorySvg, renderPathSvg, buildPaperTxt } = api;
+  assert.equal(LAYERS.length, 6, "6 thematic layers");
+  const nodeIds = Object.keys(NODES);
+  assert.equal(nodeIds.length, 32, "32 interconnected branching nodes");
+
+  // Referential integrity of every choice.next
+  const reachable = new Set(["b_root"]);
+  const queue = ["b_root"];
+  for (const nid of nodeIds) {
+    const n = NODES[nid];
+    assert.ok(n.q && n.paper && Array.isArray(n.choices) && n.choices.length >= 2, `${nid} has q, paper, >=2 choices`);
+    for (const ch of n.choices) {
+      assert.ok(ch.ifLabel && ch.title && ch.next, `${nid} choice has ifLabel/title/next`);
+      assert.ok(ch.next === "__SUMMARY__" || Boolean(NODES[ch.next]), `${nid} target ${ch.next} exists`);
+    }
+  }
+  while (queue.length) {
+    const cur = queue.shift();
+    for (const ch of NODES[cur].choices) {
+      if (ch.next !== "__SUMMARY__" && !reachable.has(ch.next)) {
+        reachable.add(ch.next);
+        queue.push(ch.next);
+      }
+    }
+  }
+  assert.equal(reachable.size, nodeIds.length, "all 32 nodes are reachable from b_root");
+
+  // Summary math & UNKNOWN != ABSENT for grip scale
+  const sampleTrail = [
+    { nodeId: "b_root", layer: "entry", q: NODES.b_root.q, ifLabel: NODES.b_root.choices[0].ifLabel, choiceTitle: NODES.b_root.choices[0].title, note: "Я должен всё успеть" },
+    { nodeId: "b_thought_dictator", layer: "thoughts", q: NODES.b_thought_dictator.q, ifLabel: NODES.b_thought_dictator.choices[0].ifLabel, choiceTitle: NODES.b_thought_dictator.choices[0].title, note: "" },
+    { nodeId: "b_impulse_pause", layer: "impulse", q: NODES.b_impulse_pause.q, ifLabel: NODES.b_impulse_pause.choices[0].ifLabel, choiceTitle: NODES.b_impulse_pause.choices[0].title, note: "" },
+    { nodeId: "b_pos_day", layer: "positive", q: NODES.b_pos_day.q, ifLabel: NODES.b_pos_day.choices[0].ifLabel, choiceTitle: NODES.b_pos_day.choices[0].title, note: "" }
+  ];
+  const sum = summarizePath(sampleTrail, 8, 3);
+  assert.equal(sum.totalSteps, 4);
+  assert.equal(sum.visitedCore.length, 3);
+  assert.equal(sum.coveragePct, 60);
+  assert.equal(sum.gripShift, 5);
+  assert.equal(sum.positiveReached, true);
+
+  const sumUnk = summarizePath(sampleTrail, null, 0);
+  assert.equal(sumUnk.beforeGrip, null, "Residual grip stays null");
+  assert.equal(sumUnk.afterGrip, 0, "0 grip stays 0, not null");
+  assert.equal(sumUnk.gripShift, null, "shift is null when either side is Residual");
+
+  const trajSvg = renderTrajectorySvg(sampleTrail, sum);
+  assert.match(trajSvg, /id="beliefTrajectorySvg"/, "renders 2D trajectory SVG");
+  const pathSvg = renderPathSvg(sampleTrail);
+  assert.match(pathSvg, /id="beliefPathSvg"/, "renders branching path SVG");
+  const txt = buildPaperTxt(sampleTrail, sum, "06:40");
+  assert.match(txt, /ЗЕРКАЛО УБЕЖДЕНИЙ/, "paper TXT export has Russian header");
+
+  // Ecosystem wiring & smart search
+  const menu = require(path.join(ROOT, "assets/psy-menu.js"));
+  const wnav = require(path.join(ROOT, "wheel/wheel-nav.js"));
+  const yugSec = menu.MENU_SECTIONS.find(s => s.id === "yugatneo");
+  assert.equal(yugSec.items.length, 30, "yugatneo menu section has 30 items matching its title");
+  assert.match(yugSec.title, /\(30\)/, "yugatneo section title reflects accurate count (30)");
+  for (const q of ["убеждения", "автопилот", "страх оценки"]) {
+    assert.ok(
+      menu.filterSections(q, "all").some(s => s.items.some(i => i.path === "psychology/belief-deconditioning/")),
+      `psy-menu finds psychology/belief-deconditioning/ by "${q}"`
+    );
+  }
+  assert.ok(wnav.SECTIONS.some(s => s.items.some(i => i.path === "psychology/belief-deconditioning/")), "wheel-nav includes belief-deconditioning");
+  assert.ok(read("index.html").includes("./psychology/belief-deconditioning/"), "index.html links belief-deconditioning");
+  assert.ok(read("psychology/index.html").includes("./belief-deconditioning/"), "psychology/index.html links belief-deconditioning");
+  assert.ok(read("psychology/profile-hub.html").includes("psy_belief_decond_v1"), "profile-hub tracks psy_belief_decond_v1");
+  assert.ok(read("psychology/qa.html").includes("./belief-deconditioning/"), "qa.html lists belief-deconditioning");
+});

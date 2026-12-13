@@ -1035,6 +1035,21 @@ const REGISTRY = [
     }
   },
   {
+    id: "belief-deconditioning",
+    group: "Коучинг и саморефлексия",
+    title: "Зеркало убеждений и автопилота · Если → То (Шаг 2)",
+    href: "./belief-deconditioning/",
+    historyKeys: ["psy_belief_decond_v1"],
+    draftKeys: ["psy_belief_decond_draft_v1"],
+    summarize: (hist) => {
+      const latest = hist[0];
+      if (!latest) return "";
+      const g1 = latest.beforeGrip == null ? "Н/Д" : latest.beforeGrip;
+      const g2 = latest.afterGrip == null ? "Н/Д" : latest.afterGrip;
+      return `Шагов: ${latest.totalSteps || 0} · Охват: ${latest.coveragePct || 0}% · Хватка: ${g1} → ${g2}`;
+    }
+  },
+  {
     id: "vibecoding-vs-classic",
     group: "Профессиональные и навыки",
     title: "Структура ↔ Вайб (SV-14): программирование и вайбкодинг",
