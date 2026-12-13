@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#091118">
 <meta name="description" content="Управленческий код PAEI по И. Адизесу: 24 современных рабочих ситуации, точная 4-буквенная формула (P/p/-, A/a/-, E/e/-, I/i/-), круговая диаграмма в процентах, диагностика комплементарной команды и экспорт PDF/PNG/CSV/JSON.">
-<title>Управленческий код PAEI (И. Адизес) · Оргпсиходиагностика · YUGATNEO / PSY-TOOLS</title>
+<title>Управленческий код PAEI (И. Адизес) · Организационная психодиагностика · YUGATNEO / PSY-TOOLS</title>
 <link rel="stylesheet" href="../../assets/yugatneo-theme.css?v=1">
 <style>
 :root{color-scheme:dark;--bg:#081018;--panel:#101d28;--panel2:#152736;--line:#274258;--text:#eef5fa;--muted:#9fb6c7;--accent:#60a5fa;--pCol:#f59e0b;--aCol:#60a5fa;--eCol:#c084fc;--iCol:#34d399;--warm:#f6be62}
@@ -113,7 +113,7 @@ h1{font-size:clamp(24px,4.4vw,37px);line-height:1.15;margin:6px 0 10px;letter-sp
       <button type="button" class="btn" id="exportSvgBtn">Скачать SVG</button>
       <button type="button" class="btn" id="exportCsvBtn">Экспорт CSV</button>
       <button type="button" class="btn" id="exportJsonBtn">Экспорт JSON</button>
-      <button type="button" class="btn" id="backToQuizBtn">← Вернуться к ответам</button>
+      <button type="button" class="btn" id="backToQuizBtn">Вернуться к ответам</button>
       <button type="button" class="btn" onclick="window.print()">Печать</button>
     </div>
   </section>
@@ -126,7 +126,7 @@ h1{font-size:clamp(24px,4.4vw,37px);line-height:1.15;margin:6px 0 10px;letter-sp
     <div class="hist-list" id="histList"></div>
   </section>
 
-  <p class="footer-note">Локальное хранение · 0 внешних сетевых запросов · Reality = Model + Residual (UNKNOWN ≠ ABSENT) · YUGATNEO / PSY-TOOLS</p>
+  <p class="footer-note">Локальное хранение · 0 внешних сетевых запросов · Методический принцип открытых границ модели (пропущенные пункты не приравниваются к нулю) · YUGATNEO / PSY-TOOLS</p>
 </main>
 
 <script>
@@ -342,7 +342,7 @@ h1{font-size:clamp(24px,4.4vw,37px);line-height:1.15;margin:6px 0 10px;letter-sp
       if (val !== null) {
         svg += '<rect x="' + bx + '" y="' + (y - 9) + '" width="' + ((val / 100) * bw).toFixed(1) + '" height="18" rx="5" fill="' + ro.color + '"/>';
       }
-      svg += '<text x="406" y="' + (y + 4) + '" text-anchor="end" fill="' + (val === null ? muted : text) + '" font-size="12" font-weight="800" font-family="ui-monospace,monospace">' + (val === null ? "Н/Д" : (val + "%")) + '</text>';
+      svg += '<text x="406" y="' + (y + 4) + '" text-anchor="end" fill="' + (val === null ? muted : text) + '" font-size="12" font-weight="800" font-family="ui-monospace,monospace">' + (val === null ? "нет данных" : (val + "%")) + '</text>';
     });
     svg += '<text x="' + (bx + bw * 0.65).toFixed(1) + '" y="210" text-anchor="middle" fill="' + muted + '" font-size="10" font-family="system-ui,sans-serif">65% (заглавная буква)</text>';
     svg += "</svg>";
@@ -473,7 +473,7 @@ h1{font-size:clamp(24px,4.4vw,37px);line-height:1.15;margin:6px 0 10px;letter-sp
         return { label: ro.name, value: res.intensities[ro.key] === null ? "Остаток" : (res.intensities[ro.key] + "% (доля " + res.shares[ro.key] + "%)") };
       }),
       notes: [res.archetype.desc, "Комплементарная команда: " + res.archetype.partner],
-      footer: "Reality = Model + Residual · UNKNOWN ≠ ABSENT · YUGATNEO / PSY-TOOLS"
+      footer: "Методический принцип открытых границ модели · пропущенные пункты не приравниваются к нулю · YUGATNEO / PSY-TOOLS"
     };
   }
 

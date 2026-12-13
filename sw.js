@@ -1,7 +1,7 @@
 /* YUGATNEO-ACADEMY / PSY-TOOLS: Offline-first Service Worker (same-origin only). */
 "use strict";
 
-const CACHE_NAME = "yugatneo-academy-v17";
+const CACHE_NAME = "yugatneo-academy-v18";
 const CORE_ASSETS = [
   "./",
   "./index.html",
@@ -14,6 +14,7 @@ const CORE_ASSETS = [
   "./assets/psy-engine.js",
   "./assets/psy-export.js",
   "./assets/psy-timer.js",
+  "./assets/psy-theory.js",
   "./psychology/",
   "./psychology/index.html",
   "./psychology/profile-hub.html",

@@ -105,7 +105,7 @@ h1{font-size:clamp(24px,4.4vw,37px);line-height:1.15;margin:6px 0 10px;letter-sp
       <button type="button" class="btn" id="exportSvgBtn">Скачать SVG</button>
       <button type="button" class="btn" id="exportCsvBtn">Экспорт CSV</button>
       <button type="button" class="btn" id="exportJsonBtn">Экспорт JSON</button>
-      <button type="button" class="btn" id="backToQuizBtn">← К ответам</button>
+      <button type="button" class="btn" id="backToQuizBtn">К ответам</button>
       <button type="button" class="btn" onclick="window.print()">Печать</button>
     </div>
   </section>
@@ -118,7 +118,7 @@ h1{font-size:clamp(24px,4.4vw,37px);line-height:1.15;margin:6px 0 10px;letter-sp
     <div class="hist-list" id="histList"></div>
   </section>
 
-  <p class="footer-note">Локальное хранение · 0 внешних сетевых запросов · Reality = Model + Residual (UNKNOWN ≠ ABSENT) · YUGATNEO / PSY-TOOLS</p>
+  <p class="footer-note">Локальное хранение · 0 внешних сетевых запросов · Методический принцип открытых границ модели (пропущенные пункты не приравниваются к нулю) · YUGATNEO / PSY-TOOLS</p>
 </main>
 
 <script>
@@ -242,7 +242,7 @@ h1{font-size:clamp(24px,4.4vw,37px);line-height:1.15;margin:6px 0 10px;letter-sp
       if (t.pct !== null) {
         svg += '<rect x="' + bx + '" y="' + (y - 10) + '" width="' + ((t.pct / 100) * bw).toFixed(1) + '" height="20" rx="6" fill="' + t.color + '"/>';
       }
-      svg += '<text x="' + (bx + bw + 10) + '" y="' + (y + 4) + '" fill="' + (t.pct === null ? muted : text) + '" font-size="12.5" font-weight="800" font-family="ui-monospace,monospace">' + (t.pct === null ? "Н/Д" : (t.pct + "%")) + '</text>';
+      svg += '<text x="' + (bx + bw + 10) + '" y="' + (y + 4) + '" fill="' + (t.pct === null ? muted : text) + '" font-size="12.5" font-weight="800" font-family="ui-monospace,monospace">' + (t.pct === null ? "нет данных" : (t.pct + "%")) + '</text>';
     });
 
     /* Right: eNPS ring gauge */
@@ -252,7 +252,7 @@ h1{font-size:clamp(24px,4.4vw,37px);line-height:1.15;margin:6px 0 10px;letter-sp
     if (res.enpsVal !== null) {
       svg += '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="none" stroke="' + res.enps.color + '" stroke-width="11" stroke-linecap="round" stroke-dasharray="' + circ.toFixed(1) + '" stroke-dashoffset="' + (circ * (1 - frac)).toFixed(1) + '" transform="rotate(-90 ' + cx + ' ' + cy + ')"/>';
     }
-    svg += '<text x="' + cx + '" y="' + (cy - 2) + '" text-anchor="middle" fill="' + text + '" font-size="22" font-weight="900" font-family="ui-monospace,monospace">' + (res.enpsVal === null ? "Н/Д" : (res.enpsVal + "/10")) + '</text>';
+    svg += '<text x="' + cx + '" y="' + (cy - 2) + '" text-anchor="middle" fill="' + text + '" font-size="22" font-weight="900" font-family="ui-monospace,monospace">' + (res.enpsVal === null ? "нет данных" : (res.enpsVal + "/10")) + '</text>';
     svg += '<text x="' + cx + '" y="' + (cy + 16) + '" text-anchor="middle" fill="' + muted + '" font-size="11" font-family="system-ui,sans-serif">eNPS лояльность</text>';
     svg += '<text x="' + cx + '" y="204" text-anchor="middle" fill="' + res.enps.color + '" font-size="12" font-weight="750" font-family="system-ui,sans-serif">' + esc(res.enps.label) + '</text>';
 
@@ -385,7 +385,7 @@ h1{font-size:clamp(24px,4.4vw,37px);line-height:1.15;margin:6px 0 10px;letter-sp
     }
     box.innerHTML = hist.slice(0, 10).map(function (h, i) {
       return '<div class="hist-row">' +
-        '<span><strong>' + new Date(h.ts).toLocaleDateString("ru-RU") + '</strong> · Q12+: ' + (h.overallPct == null ? "Остаток" : (h.overallPct + "%")) + ' · eNPS: ' + (h.enpsVal == null ? "Н/Д" : (h.enpsVal + "/10")) + '</span>' +
+        '<span><strong>' + new Date(h.ts).toLocaleDateString("ru-RU") + '</strong> · Q12+: ' + (h.overallPct == null ? "Остаток" : (h.overallPct + "%")) + ' · eNPS: ' + (h.enpsVal == null ? "нет данных" : (h.enpsVal + "/10")) + '</span>' +
         '<button type="button" class="btn sm" data-hidx="' + i + '">Открыть</button>' +
       "</div>";
     }).join("");
@@ -411,7 +411,7 @@ h1{font-size:clamp(24px,4.4vw,37px);line-height:1.15;margin:6px 0 10px;letter-sp
         return { label: t.name, value: t.pct === null ? "Остаток" : (t.pct + "%") };
       }).concat([{ label: "Лояльность eNPS", value: res.enps.label }]),
       notes: res.tiers.map(function (t) { return t.short + ": " + t.action; }),
-      footer: "Reality = Model + Residual · UNKNOWN ≠ ABSENT · YUGATNEO / PSY-TOOLS"
+      footer: "Методический принцип открытых границ модели · пропущенные пункты не приравниваются к нулю · YUGATNEO / PSY-TOOLS"
     };
   }
 

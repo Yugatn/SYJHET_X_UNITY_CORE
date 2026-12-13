@@ -2217,3 +2217,70 @@ test("gallup-q12-engagement: 16 items across 4 tiers + eNPS 0-10 + Residual + SV
   assert.ok(read("psychology/profile-hub.html").includes("psy_gallup_q12_v1"), "profile-hub tracks psy_gallup_q12_v1");
   assert.ok(read("psychology/qa.html").includes("./gallup-q12-engagement/"), "qa.html lists gallup-q12-engagement");
 });
+
+test("assets/psy-theory.js: 100% theoretical coverage across all 118 methodologies, zero network, zero = or arrows, auto-mounted", () => {
+  const theorySrc = read("assets/psy-theory.js");
+  assert.ok(!/\bfetch\s*\(|XMLHttpRequest|sendBeacon|WebSocket|https?:\/\//.test(theorySrc), "psy-theory.js has zero network calls");
+  const th = require(path.join(ROOT, "assets/psy-theory.js"));
+  const keys = Object.keys(th.THEORY_DB);
+  assert.ok(keys.length >= 118, "covers at least 118 methodologies");
+
+  const psyDirs = fs.readdirSync(path.join(ROOT, "psychology")).filter(d => fs.existsSync(path.join(ROOT, "psychology", d, "index.html")));
+  for (const d of psyDirs) {
+    assert.ok(th.resolveTheory(`/YUGATNEO-ACADEMY/psychology/${d}/`), `theory exists for psychology/${d}/`);
+  }
+  const wheelDirs = fs.readdirSync(path.join(ROOT, "wheel")).filter(d => d !== "nine-streams" && fs.existsSync(path.join(ROOT, "wheel", d, "index.html")));
+  for (const d of wheelDirs) {
+    assert.ok(th.resolveTheory(`/YUGATNEO-ACADEMY/wheel/${d}/`), `theory exists for wheel/${d}/`);
+  }
+  for (const r of ["cattell","gerchikov","dellinger","color-temperament-test","candidate-wheel","skills","activity-health","work-relations","trainer"]) {
+    assert.ok(th.resolveTheory(`/YUGATNEO-ACADEMY/${r}/`), `theory exists for ${r}/`);
+  }
+  for (const k of keys) {
+    const e = th.THEORY_DB[k];
+    const combined = [e.title, e.school, e.construct, e.interpretation, e.application, e.limits || ""].join(" ");
+    assert.ok(!/[=→↔←≠]/.test(combined), `theory entry ${k} contains no = or arrow symbols`);
+    assert.ok(e.school.length > 20 && e.construct.length > 40 && e.interpretation.length > 40, `theory entry ${k} has substantive psychological prose`);
+  }
+  assert.ok(read("assets/psy-menu.js").includes("assets/psy-theory.js"), "psy-menu.js auto-loads psy-theory.js");
+  assert.ok(read("wheel/wheel-nav.js").includes("assets/psy-theory.js"), "wheel-nav.js auto-loads psy-theory.js");
+  assert.ok(read("sw.js").includes("./assets/psy-theory.js"), "sw.js caches psy-theory.js");
+});
+
+test("addictions-habits upgrade: clarifying questions and physiological/psychological consequences for all 24 factors", () => {
+  const html = read("psychology/addictions-habits/index.html");
+  const js = extractInlineScript(html);
+  const mod = { exports: {} };
+  vm.runInNewContext(js, {
+    module: mod, exports: mod.exports,
+    Math, Date, JSON, Object, Array, Number, String, Boolean, RegExp, Set, Map, parseInt, parseFloat, isNaN, isFinite, console
+  });
+  const { ITEMS, FACTOR_DETAILS, evaluateClarifiers, computeAddictionsResult } = mod.exports;
+  assert.ok(FACTOR_DETAILS, "exports FACTOR_DETAILS");
+
+  for (const it of ITEMS) {
+    const det = FACTOR_DETAILS[it.id];
+    assert.ok(det, `consequences exist for ${it.id}`);
+    assert.ok(det.bio.length > 50 && det.psy.length > 50 && det.step.length > 30, `rich bio/psy/step for ${it.id}`);
+    assert.ok(Array.isArray(det.clarifiers) && det.clarifiers.length >= 1, `clarifying questions exist for ${it.id}`);
+    const joined = det.bio + " " + det.psy + " " + det.step;
+    assert.ok(!/[=→↔←≠]/.test(joined), `consequences for ${it.id} avoid = and arrow symbols`);
+  }
+
+  // Verify specific requested clinical/psychological themes
+  assert.match(FACTOR_DETAILS.alcohol.bio, /коры головного мозга.*репродуктивной.*ДНК/i, "alcohol covers cortex, reproductive system and DNA");
+  assert.match(FACTOR_DETAILS.nicotine.bio, /коры головного мозга.*репродуктивную.*ДНК/i, "nicotine/tobacco covers cortex, reproductive system and DNA");
+  assert.match(FACTOR_DETAILS.porn.psy, /энерг.*иррациональн.*убежден.*установк/i, "porn covers energy depletion and irrational beliefs");
+  assert.match(FACTOR_DETAILS.coffee.bio, /психостимулятор.*зависит от вида/i, "coffee covers psychostimulant nature and dependence on coffee type");
+
+  // Clarifier dynamic evaluation differentiates coffee types
+  const lowCoffee = evaluateClarifiers("coffee", { coffee: { kind: "whole_pure", timing: "one_am", effect: "calm" } });
+  const highCoffee = evaluateClarifiers("coffee", { coffee: { kind: "instant_low", timing: "evening", effect: "strong" } });
+  assert.equal(lowCoffee.level, "low");
+  assert.equal(highCoffee.level, "high");
+  assert.equal(highCoffee.answeredClarifiers, 3);
+
+  const res = computeAddictionsResult(ITEMS, { coffee: "daily", alcohol: "multi_week", porn: "multi_week" }, { porn: true }, 95000, "full24", { coffee: { kind: "instant_low" } });
+  const coffeeRes = res.items.find(x => x.id === "coffee");
+  assert.equal(coffeeRes.clarifier.level, "high", "result carries clarifier risk evaluation");
+});

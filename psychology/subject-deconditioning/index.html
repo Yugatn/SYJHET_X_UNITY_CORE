@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#081312">
-<meta name="description" content="Разветвлённый коучингово-психотерапевтический мини-ап для бережного разобуславливания субъекта восприятия от имени, социальной роли и тела. 34 вопроса «Если → То», запись ответов на бумаге, интерактивная карта присутствия в теле, концентрическая диаграмма слоёв и экспорт в PDF/PNG.">
-<title>Кто Я? · Разобуславливание субъекта восприятия (Если → То) · YUGATNEO / PSY-TOOLS</title>
+<meta name="description" content="Разветвлённый коучингово-психотерапевтический мини-ап для бережного разобуславливания субъекта восприятия от имени, социальной роли и тела. 34 вопроса «Если — То», запись ответов на бумаге, интерактивная карта присутствия в теле, концентрическая диаграмма слоёв и экспорт в PDF/PNG.">
+<title>Кто Я? · Разобуславливание субъекта восприятия (Если — То) · YUGATNEO / PSY-TOOLS</title>
 <link rel="stylesheet" href="../../assets/yugatneo-theme.css?v=1">
 <style>
 :root{color-scheme:dark;--bg:#07100f;--panel:#101e1d;--panel2:#152825;--line:#28453f;--text:#edf6f3;--muted:#a4bbb5;--accent:#73e5c3;--warm:#f5c26b;--sky:#60a5fa;--violet:#c084fc;--rose:#f472b6;--emerald:#34d399}
@@ -93,7 +93,7 @@ h1{font-size:clamp(25px,4.5vw,38px);line-height:1.15;margin:6px 0 10px;letter-sp
 <body>
 <main>
   <nav class="top-nav no-print" aria-label="Навигация">
-    <a href="../../">← Главная</a>
+    <a href="../../">Главная</a>
     <a href="../">Каталог методик</a>
     <a href="../belief-deconditioning/">Шаг 2 · Зеркало убеждений</a>
     <a href="../reality-coauthor/">Шаг 3 · Соавтор реальности</a>
@@ -105,7 +105,7 @@ h1{font-size:clamp(25px,4.5vw,38px);line-height:1.15;margin:6px 0 10px;letter-sp
   <header>
     <div class="controls" style="margin-bottom:6px">
       <span class="pill">Коучинг и психотерапия</span>
-      <span class="pill">34 вопроса «Если → То»</span>
+      <span class="pill">34 вопроса «Если — То»</span>
       <span class="pill">✎ Бумажный лист</span>
     </div>
     <h1>Кто Я? · Разобуславливание субъекта восприятия</h1>
@@ -186,7 +186,7 @@ h1{font-size:clamp(25px,4.5vw,38px);line-height:1.15;margin:6px 0 10px;letter-sp
 
     <div class="controls no-print" style="margin-top:16px;justify-content:space-between">
       <div class="controls">
-        <button type="button" class="btn sm" id="backBtn">← Назад</button>
+        <button type="button" class="btn sm" id="backBtn">Назад</button>
         <button type="button" class="btn sm" id="switchDirBtn">Сменить направление ▾</button>
         <button type="button" class="btn sm" id="finishNowBtn">Завершить и открыть карту пути</button>
       </div>
@@ -223,7 +223,7 @@ h1{font-size:clamp(25px,4.5vw,38px);line-height:1.15;margin:6px 0 10px;letter-sp
         <div id="layersSvgHost"></div>
       </div>
       <div class="svg-wrap">
-        <div style="font-size:13.5px;font-weight:700;margin-bottom:8px">Схема ветвления «Если → То»</div>
+        <div style="font-size:13.5px;font-weight:700;margin-bottom:8px">Схема ветвления «Если — То»</div>
         <div id="pathSvgHost"></div>
       </div>
     </div>
@@ -1391,7 +1391,7 @@ h1{font-size:clamp(25px,4.5vw,38px);line-height:1.15;margin:6px 0 10px;letter-sp
 
     let out = '<svg id="decondPathSvg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Схема ветвления Если — То пройденного маршрута">';
     out += '<rect x="0" y="0" width="' + W + '" height="' + H + '" rx="14" fill="' + bg + '"/>';
-    out += '<text x="18" y="22" font-size="11.5" font-weight="750" fill="' + mutedCol + '">МАРШРУТ РАЗВЕТВЛЕНИЯ «ЕСЛИ → ТО» (' + safeTrail.length + ' шагов)</text>';
+    out += '<text x="18" y="22" font-size="11.5" font-weight="750" fill="' + mutedCol + '">МАРШРУТ РАЗВЕТВЛЕНИЯ «ЕСЛИ — ТО» (' + safeTrail.length + ' шагов)</text>';
 
     if (!safeTrail.length) {
       out += '<text x="' + (W / 2) + '" y="90" text-anchor="middle" font-size="13" fill="' + mutedCol + '">Пока нет пройденных шагов</text></svg>';
@@ -1425,7 +1425,7 @@ h1{font-size:clamp(25px,4.5vw,38px);line-height:1.15;margin:6px 0 10px;letter-sp
   function buildPaperTxt(trail, summary, durationClock) {
     const zObj = summary.bodyZone ? BODY_ZONES.find(function (z) { return z.id === summary.bodyZone; }) : null;
     const lines = [
-      "КТО Я? · РАЗОБУСЛАВЛИВАНИЕ СУБЪЕКТА ВОСПРИЯТИЯ (ЕСЛИ → ТО)",
+      "КТО Я? · РАЗОБУСЛАВЛИВАНИЕ СУБЪЕКТА ВОСПРИЯТИЯ (ЕСЛИ — ТО)",
       "Дата: " + new Date().toLocaleString("ru-RU") + " · Время: " + (durationClock || "00:00"),
       "Инструкция: перечитайте свои рукописные ответы на листе бумаги рядом с вопросами ниже.",
       "Изучено слоёв: " + summary.exploredCount + " из " + summary.totalCoreLayers +
@@ -1778,9 +1778,9 @@ h1{font-size:clamp(25px,4.5vw,38px);line-height:1.15;margin:6px 0 10px;letter-sp
     $("summaryKpis").innerHTML =
       '<div class="kpi"><small>Пройдено шагов</small><strong>' + sum.stepCount + '</strong></div>' +
       '<div class="kpi"><small>Изучено слоёв</small><strong>' + sum.exploredCount + ' / ' + sum.totalCoreLayers + '</strong></div>' +
-      '<div class="kpi"><small>Ясность (До → После)</small><strong>' +
-        (sum.beforeClarity === null ? "Н/Д" : sum.beforeClarity) + ' → ' +
-        (sum.afterClarity === null ? "Н/Д" : sum.afterClarity) +
+      '<div class="kpi"><small>Ясность (До и после)</small><strong>' +
+        (sum.beforeClarity === null ? "нет данных" : sum.beforeClarity) + ' → ' +
+        (sum.afterClarity === null ? "нет данных" : sum.afterClarity) +
       '</strong></div>' +
       '<div class="kpi"><small>Сдвиг ясности</small><strong>' + deltaStr + '</strong></div>' +
       '<div class="kpi"><small>Время практики</small><strong>' + esc(durClock) + '</strong></div>';
@@ -1831,7 +1831,7 @@ h1{font-size:clamp(25px,4.5vw,38px);line-height:1.15;margin:6px 0 10px;letter-sp
       const layersStr = (h.visitedLayers || []).map(function (lid) { return LAYER_BY_ID[lid] ? LAYER_BY_ID[lid].name : lid; }).join(", ");
       return '<div class="hist-row">' +
         '<span><strong>' + esc(dt) + '</strong> · ' + (h.stepCount || 0) + ' шагов · <span style="color:var(--muted)">' + esc(layersStr || "Вход") + '</span></span>' +
-        '<span>Ясность: ' + (h.beforeClarity == null ? "Н/Д" : h.beforeClarity) + ' → ' + (h.afterClarity == null ? "Н/Д" : h.afterClarity) +
+        '<span>Ясность: ' + (h.beforeClarity == null ? "нет данных" : h.beforeClarity) + ' → ' + (h.afterClarity == null ? "нет данных" : h.afterClarity) +
           ' <button type="button" class="btn sm" data-load-h="' + i + '" style="margin-left:6px">Открыть</button></span>' +
       '</div>';
     }).join("") + '</div>';
@@ -1853,14 +1853,14 @@ h1{font-size:clamp(25px,4.5vw,38px);line-height:1.15;margin:6px 0 10px;letter-sp
     const sum = summarizePath(trail, beforeClarity, afterClarity);
     const durClock = (timer && root.PsyTimer) ? root.PsyTimer.formatClock(timer.getElapsedMs()) : "00:00";
     const notesLines = trail.map(function (st, idx) {
-      return (idx + 1) + ". " + st.question + " → " + st.choiceLabel + (st.note ? " (" + st.note + ")" : "");
+      return (idx + 1) + ". " + st.question + " — " + st.choiceLabel + (st.note ? " (" + st.note + ")" : "");
     });
     return {
       title: "Кто Я? · Карта разобуславливания субъекта восприятия",
       subtitle: "Пройдено шагов: " + sum.stepCount + " · Слоёв: " + sum.exploredCount + "/" + sum.totalCoreLayers + " · Время: " + durClock,
       charts: [
         { el: "#decondLayersSvg", caption: "Концентрическая карта пройденных слоёв разобуславливания" },
-        { el: "#decondPathSvg", caption: "Разветвлённая схема пройденных вопросов «Если → То»" }
+        { el: "#decondPathSvg", caption: "Разветвлённая схема пройденных вопросов «Если — То»" }
       ],
       metrics: [
         { label: "Шагов", value: String(sum.stepCount) },

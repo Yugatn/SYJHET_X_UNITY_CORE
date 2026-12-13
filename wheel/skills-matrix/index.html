@@ -92,7 +92,7 @@ html[data-psy-theme="light"] .sel-bar{background:rgba(244,248,246,.97)!important
 <body>
 <main>
   <nav class="top-nav" aria-label="Навигация">
-    <a href="../../">← Главная</a>
+    <a href="../../">Главная</a>
     <a href="../hub.html">Все колёса баланса</a>
     <a href="../cabinet.html">Кабинет колёс</a>
     <a href="../../psychology/">Каталог методик</a>
@@ -152,7 +152,7 @@ html[data-psy-theme="light"] .sel-bar{background:rgba(244,248,246,.97)!important
     <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px">
       <div>
         <h2 style="margin:0;font-size:20px">Оценка навыков (0–10) и Колесо баланса</h2>
-        <span style="font-size:13px;color:var(--muted)">Оценка <code>0/10</code> означает минимальный текущий уровень, а «Остаток» — навык пока не оценён (<code>UNKNOWN != ABSENT</code>).</span>
+        <span style="font-size:13px;color:var(--muted)">Оценка <code>0/10</code> означает минимальный текущий уровень, а «Остаток» — навык пока не оценён (<code>пропущенные пункты не приравниваются к нулю</code>).</span>
       </div>
       <div class="controls no-print">
         <button type="button" class="btn" id="backToMatrixBtn">← Изменить набор навыков</button>
@@ -198,7 +198,7 @@ html[data-psy-theme="light"] .sel-bar{background:rgba(244,248,246,.97)!important
     </div>
 
     <div class="notice">
-      <strong>Reality = Model + Residual</strong> · <code>UNKNOWN != ABSENT</code> · <strong>100% локально</strong>.
+      <strong>Методический принцип открытых границ модели</strong> · <code>пропущенные пункты не приравниваются к нулю</code> · <strong>100% локально</strong>.
       Колесо баланса навыков — инструмент личной калибровки и постановки целей развития. Неоценённые навыки («Остаток») не снижают средний балл искусственно. Все данные и PDF-генерация работают прямо в браузере без отправки на сервер.
     </div>
 
@@ -507,10 +507,10 @@ html[data-psy-theme="light"] .sel-bar{background:rgba(244,248,246,.97)!important
       const anchor = Math.abs(cos) < 0.22 ? "middle" : (cos > 0 ? "start" : "end");
       const shortName = it.name.length > 21 ? it.name.slice(0, 19) + "…" : it.name;
       const fontSize = n > 14 ? 9.5 : (n > 10 ? 10.5 : 11.5);
-      const scoreTag = it.score === null ? "Ост." : (it.score + "/10");
+      const scoreTag = it.score === null ? "Без оценки" : (it.score + "/10");
 
       parts.push('<text x="' + lp[0].toFixed(1) + '" y="' + (lp[1] - 2).toFixed(1) + '" text-anchor="' + anchor + '" fill="#eaf5f1" font-size="' + fontSize + '" font-weight="650" font-family="system-ui,sans-serif">' + esc(shortName) + '</text>');
-      parts.push('<text x="' + lp[0].toFixed(1) + '" y="' + (lp[1] + 11).toFixed(1) + '" text-anchor="' + anchor + '" fill="' + it.color + '" font-size="' + (fontSize - 0.5) + '" font-weight="700" font-family="ui-monospace,monospace">' + scoreTag + (showTargets && it.target !== null ? " → " + it.target : "") + '</text>');
+      parts.push('<text x="' + lp[0].toFixed(1) + '" y="' + (lp[1] + 11).toFixed(1) + '" text-anchor="' + anchor + '" fill="' + it.color + '" font-size="' + (fontSize - 0.5) + '" font-weight="700" font-family="ui-monospace,monospace">' + scoreTag + (showTargets && it.target !== null ? " — " + it.target : "") + '</text>');
     });
 
     // Target contour polygon
@@ -524,7 +524,7 @@ html[data-psy-theme="light"] .sel-bar{background:rgba(244,248,246,.97)!important
 
     // Center badge
     parts.push('<circle cx="' + cx + '" cy="' + cy + '" r="36" fill="#0a1514" stroke="#73e5c3" stroke-width="2"/>');
-    parts.push('<text x="' + cx + '" y="' + (cy - 3) + '" text-anchor="middle" fill="#ffffff" font-size="18" font-weight="800" font-family="ui-monospace,monospace">' + (res.avgScore === null ? "Ост." : res.avgScore.toFixed(1)) + '</text>');
+    parts.push('<text x="' + cx + '" y="' + (cy - 3) + '" text-anchor="middle" fill="#ffffff" font-size="18" font-weight="800" font-family="ui-monospace,monospace">' + (res.avgScore === null ? "Без оценки" : res.avgScore.toFixed(1)) + '</text>');
     parts.push('<text x="' + cx + '" y="' + (cy + 13) + '" text-anchor="middle" fill="#9eb5af" font-size="9.5" font-family="system-ui,sans-serif">ИЗ 10</text>');
     parts.push('</svg>');
     return parts.join("");
@@ -823,7 +823,7 @@ html[data-psy-theme="light"] .sel-bar{background:rgba(244,248,246,.97)!important
     const metrics = lastResult.items.map(function (it) {
       return {
         label: it.name + " (" + it.catName + ")",
-        value: it.score === null ? "Остаток" : (it.score + " / 10" + (it.target !== null ? " → цель " + it.target : "")),
+        value: it.score === null ? "Остаток" : (it.score + " / 10" + (it.target !== null ? " — цель " + it.target : "")),
         pct: it.score === null ? 0 : it.score * 10
       };
     });
@@ -832,10 +832,10 @@ html[data-psy-theme="light"] .sel-bar{background:rgba(244,248,246,.97)!important
         " · Индекс баланса: " + (lastResult.balancePct === null ? "—" : lastResult.balancePct + "%") +
         " · Оценено: " + lastResult.ratedCount + " из " + lastResult.totalSelected + " (Остаток: " + lastResult.unkCount + ") · Время: " + lastResult.durationClock,
       "Сильные опоры: " + (lastResult.strengths.map(function (s) { return s.name + " (" + s.score + "/10)"; }).join(", ") || "—"),
-      "Зоны роста: " + (lastResult.growthZones.map(function (s) { return s.name + " (" + s.score + "/10" + (s.target !== null ? " → " + s.target : "") + ")"; }).join(", ") || "—")
+      "Зоны роста: " + (lastResult.growthZones.map(function (s) { return s.name + " (" + s.score + "/10" + (s.target !== null ? " — " + s.target : "") + ")"; }).join(", ") || "—")
     ];
     if (planText.trim()) notes.push("План на 30 дней: " + planText.trim());
-    notes.push("Reality = Model + Residual · UNKNOWN != ABSENT · 100% локально в браузере");
+    notes.push("Принцип открытых границ модели: пропущенные пункты не приравниваются к нулю · 100% локально в браузере");
 
     const cfg = {
       title: wheelTitle.trim() || "Колесо баланса навыков (0–10)",

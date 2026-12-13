@@ -64,7 +64,7 @@ footer a{color:var(--accent)}
 <main>
   <header class="kicker">PSY-TOOLS / LOCAL PROFILE HUB</header>
   <nav class="topnav" aria-label="Навигация">
-    <a href="../">← Главная PSY-TOOLS</a>
+    <a href="../">Главная PSY-TOOLS</a>
     <a href="./batteries.html">🧭 Батареи методик</a>
     <a href="./">Каталог методик</a>
     <a href="./profile-hub.html" aria-current="page">Кабинет самонаблюдения</a>
@@ -105,7 +105,7 @@ footer a{color:var(--accent)}
       <h2 style="margin:0">Кросс-анализ профиля (многомерный срез)</h2>
       <a href="./batteries.html" style="padding:6px 11px;border-radius:9px;border:1px solid var(--line);color:var(--accent);text-decoration:none;font-size:13px;font-weight:700">🧭 Готовые батареи →</a>
     </div>
-    <p style="font-size:13.5px;margin:8px 0 10px">Сопоставление независимых линз без редукции к одному числу (<code>Reality = Model + Residual</code> · <code>UNKNOWN != ABSENT</code> · <strong>Другой — реален</strong>).</p>
+    <p style="font-size:13.5px;margin:8px 0 10px">Сопоставление независимых линз без редукции к одному числу (<code>Методический принцип открытых границ модели</code> · <code>пропущенные пункты не приравниваются к нулю</code> · <strong>Другой — реален</strong>).</p>
     <div id="crossAnalysisBody" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px"></div>
     <div id="trilogyBody" style="margin-top:12px"></div>
   </section>
@@ -320,7 +320,7 @@ const REGISTRY = [
   {
     id: "gerchikov-modern",
     group: "Новые актуальные",
-    title: "Трудовая мотивация по Герчикову (совр., %)",
+    title: "Трудовая мотивация по Герчикову (современная редакция)",
     href: "./gerchikov-modern/",
     historyKeys: ["psy_gerchikov_modern_hist_v1"],
     draftKeys: ["psy_gerchikov_modern_draft_v1"],
@@ -333,7 +333,7 @@ const REGISTRY = [
   {
     id: "belov-modern",
     group: "Новые актуальные",
-    title: "Формула темперамента А. Белова (совр., %)",
+    title: "Формула темперамента А. Белова (современная редакция)",
     href: "./belov-modern/",
     historyKeys: ["psy_belov_modern_hist_v1"],
     draftKeys: ["psy_belov_modern_draft_v1"],
@@ -411,7 +411,7 @@ const REGISTRY = [
   {
     id: "perfectionism-profile",
     group: "Новые актуальные",
-    title: "Профиль перфекционизма (адаптивный vs дезадаптивный)",
+    title: "Профиль перфекционизма (адаптивный и дезадаптивный)",
     href: "./perfectionism-profile/",
     historyKeys: ["psy_perfectionism_hist_v1"],
     draftKeys: ["psy_perfectionism_draft_v1"],
@@ -541,7 +541,7 @@ const REGISTRY = [
   {
     id: "self-compassion",
     group: "Новые актуальные",
-    title: "Самосострадание vs внутренний критик (К. Нефф)",
+    title: "Самосострадание и внутренний критик (К. Нефф)",
     href: "./self-compassion/",
     historyKeys: ["psy_self_compassion_hist_v1"],
     draftKeys: ["psy_self_compassion_draft_v1"],
@@ -554,7 +554,7 @@ const REGISTRY = [
   {
     id: "time-perspective",
     group: "Новые актуальные",
-    title: "Временная перспектива (Ф. Зимбардо, совр.)",
+    title: "Временная перспектива (методика Ф. Зимбардо)",
     href: "./time-perspective/",
     historyKeys: ["psy_time_persp_hist_v1"],
     draftKeys: ["psy_time_persp_draft_v1"],
@@ -619,7 +619,7 @@ const REGISTRY = [
   {
     id: "social-energy",
     group: "Новые актуальные",
-    title: "Социальная батарейка и баланс интро-/экстраверсии",
+    title: "Социальная батарейка и баланс интроверсии и экстраверсии",
     href: "./social-energy/",
     historyKeys: ["psy_social_energy_hist_v1"],
     draftKeys: ["psy_social_energy_draft_v1"],
@@ -697,7 +697,7 @@ const REGISTRY = [
   {
     id: "team-roles",
     group: "Новые актуальные",
-    title: "Командные роли (в традиции Белбина, совр.)",
+    title: "Командные роли (в традиции М. Белбина)",
     href: "./team-roles/",
     historyKeys: ["psy_team_roles_hist_v1"],
     draftKeys: ["psy_team_roles_draft_v1"],
@@ -1023,46 +1023,46 @@ const REGISTRY = [
   {
     id: "subject-deconditioning",
     group: "Коучинг и саморефлексия",
-    title: "Кто Я? · Разобуславливание субъекта восприятия (Если → То)",
+    title: "Кто Я? · Разобуславливание субъекта восприятия (Если — То)",
     href: "./subject-deconditioning/",
     historyKeys: ["psy_subject_decond_v1"],
     draftKeys: ["psy_subject_decond_draft_v1"],
     summarize: (hist) => {
       const latest = hist[0];
       if (!latest) return "";
-      const c1 = latest.beforeClarity == null ? "Н/Д" : latest.beforeClarity;
-      const c2 = latest.afterClarity == null ? "Н/Д" : latest.afterClarity;
-      return `Шагов: ${latest.stepCount || 0} · Слоёв: ${latest.exploredCount || 0}/${latest.totalCoreLayers || 6} · Ясность: ${c1} → ${c2}`;
+      const c1 = latest.beforeClarity == null ? "нет данных" : latest.beforeClarity;
+      const c2 = latest.afterClarity == null ? "нет данных" : latest.afterClarity;
+      return `Шагов: ${latest.stepCount || 0} · Слоёв: ${latest.exploredCount || 0}/${latest.totalCoreLayers || 6} · Ясность: до ${c1}, после ${c2}`;
     }
   },
   {
     id: "belief-deconditioning",
     group: "Коучинг и саморефлексия",
-    title: "Зеркало убеждений и автопилота · Если → То (Шаг 2)",
+    title: "Зеркало убеждений и автопилота · Если — То (Шаг 2)",
     href: "./belief-deconditioning/",
     historyKeys: ["psy_belief_decond_v1"],
     draftKeys: ["psy_belief_decond_draft_v1"],
     summarize: (hist) => {
       const latest = hist[0];
       if (!latest) return "";
-      const g1 = latest.beforeGrip == null ? "Н/Д" : latest.beforeGrip;
-      const g2 = latest.afterGrip == null ? "Н/Д" : latest.afterGrip;
-      return `Шагов: ${latest.totalSteps || 0} · Охват: ${latest.coveragePct || 0}% · Хватка: ${g1} → ${g2}`;
+      const g1 = latest.beforeGrip == null ? "нет данных" : latest.beforeGrip;
+      const g2 = latest.afterGrip == null ? "нет данных" : latest.afterGrip;
+      return `Шагов: ${latest.totalSteps || 0} · Охват: ${latest.coveragePct || 0}% · Выраженность хватки: до ${g1}, после ${g2}`;
     }
   },
   {
     id: "reality-coauthor",
     group: "Коучинг и саморефлексия",
-    title: "Соавтор реальности · Если → То (Шаг 3)",
+    title: "Соавтор реальности · Если — То (Шаг 3)",
     href: "./reality-coauthor/",
     historyKeys: ["psy_reality_coauthor_v1"],
     draftKeys: ["psy_reality_coauthor_draft_v1"],
     summarize: (hist) => {
       const latest = hist[0];
       if (!latest) return "";
-      const i1 = latest.beforeInsp == null ? "Н/Д" : latest.beforeInsp;
-      const i2 = latest.afterInsp == null ? "Н/Д" : latest.afterInsp;
-      return `Шагов: ${latest.totalSteps || 0} · Лучей: ${latest.coveragePct || 0}% · Вдохновение: ${i1} → ${i2}`;
+      const i1 = latest.beforeInsp == null ? "нет данных" : latest.beforeInsp;
+      const i2 = latest.afterInsp == null ? "нет данных" : latest.afterInsp;
+      return `Шагов: ${latest.totalSteps || 0} · Лучей: ${latest.coveragePct || 0}% · Вдохновение: до ${i1}, после ${i2}`;
     }
   },
   {
@@ -1075,8 +1075,8 @@ const REGISTRY = [
     summarize: (hist) => {
       const latest = hist[0];
       if (!latest) return "";
-      const tension = latest.tensionIndex == null ? "Остаток" : `${latest.tensionIndex} п.`;
-      return `Сейчас: ${latest.dominantNow || "—"} → Желаемое: ${latest.dominantPref || "—"} · Сдвиг: ${tension} · Измерений: ${latest.ratedCount || 0}/6`;
+      const tension = latest.tensionIndex == null ? "Остаток" : `${latest.tensionIndex} баллов`;
+      return `Текущая культура: ${latest.dominantNow || "не определена"}, желаемая: ${latest.dominantPref || "не определена"} · Величина сдвига: ${tension} · Измерений: ${latest.ratedCount || 0}/6`;
     }
   },
   {
@@ -1124,15 +1124,15 @@ const REGISTRY = [
   {
     id: "vibecoding-vs-classic",
     group: "Профессиональные и навыки",
-    title: "Структура ↔ Вайб (SV-14): программирование и вайбкодинг",
+    title: "Структура и Вайб (SV-14): программирование и вайбкодинг",
     href: "./vibecoding-vs-classic/",
     historyKeys: ["psy_vibecoding_classic_v1"],
     draftKeys: ["psy_vibecoding_classic_draft_v1"],
     summarize: (hist) => {
       const latest = hist[0];
       if (!latest) return "";
-      const c = latest.classicAvg == null ? "Н/Д" : Number(latest.classicAvg).toFixed(1);
-      const v = latest.vibeAvg == null ? "Н/Д" : Number(latest.vibeAvg).toFixed(1);
+      const c = latest.classicAvg == null ? "нет данных" : Number(latest.classicAvg).toFixed(1);
+      const v = latest.vibeAvg == null ? "нет данных" : Number(latest.vibeAvg).toFixed(1);
       return `Классика: ${c}/10 · Вайб: ${v}/10 · Баланс: ${latest.balancePct == null ? "—" : latest.balancePct + "%"} · ${latest.profileTitle || ""}`;
     }
   },
@@ -1147,7 +1147,7 @@ const REGISTRY = [
       const latest = hist[0];
       if (!latest) return "";
       const idx = latest.overallPct === null || latest.overallPct === undefined ? "Остаток" : latest.overallPct + "%";
-      return `Индекс частоты: ${idx} · Высоких: ${latest.highFreqCount || 0} · Тяга: ${latest.cravingCount || 0} · >3 лет: ${latest.remissionCount || 0}`;
+      return `Индекс частоты: ${idx} · Высоких: ${latest.highFreqCount || 0} · Тяга: ${latest.cravingCount || 0} · Более трёх лет без привычки: ${latest.remissionCount || 0}`;
     }
   },
   {
@@ -1684,8 +1684,8 @@ function renderCrossAndDelta(report) {
     const doneCnt = steps.filter((s) => byId[s.id] && byId[s.id].state === "data").length;
     triEl.innerHTML = `<div style="padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#0b1716">` +
       `<div style="display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px">` +
-      `<strong style="font-size:14.5px">✦ Трилогия разобуславливания и соавторства («Если → То» · 98 вопросов)</strong>` +
-      `<span style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span style="font-size:12px;color:var(--accent)">Пройдено: ${doneCnt}/3 · Остаток: ${3 - doneCnt}</span><a href="./deconditioning-hub/" style="font-size:12px;color:var(--accent);font-weight:700;text-decoration:none;border:1px solid var(--line);padding:3px 9px;border-radius:8px">Единая PDF-тетрадь →</a></span></div>` +
+      `<strong style="font-size:14.5px">✦ Трилогия разобуславливания и соавторства («Если — То» · 98 вопросов)</strong>` +
+      `<span style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span style="font-size:12px;color:var(--accent)">Пройдено: ${doneCnt}/3 · Остаток: ${3 - doneCnt}</span><a href="./deconditioning-hub/" style="font-size:12px;color:var(--accent);font-weight:700;text-decoration:none;border:1px solid var(--line);padding:3px 9px;border-radius:8px">Единая PDF-тетрадь</a></span></div>` +
       `<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px">` +
       steps.map((s) => {
         const it = byId[s.id];

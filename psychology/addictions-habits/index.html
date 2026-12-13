@@ -4,24 +4,28 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#081312">
-<meta name="description" content="Тест на выявление зависимостей и регулярных привычек: 24 фактора (алкоголь, никотин, кофе, чай, соцсети, сахар, мясо, игры, секс и др.), 9-уровневая шкала частоты, ремиссия >3 лет, Остаток, 100% круговая диаграмма и экспорт PNG/PDF.">
+<meta name="description" content="Тест на выявление зависимостей и регулярных привычек: 24 фактора, девятиуровневая шкала частоты, уточняющие вопросы, подробная расшифровка последствий, круговая диаграмма и экспорт в PNG и PDF.">
 <title>Карта зависимостей и регулярных привычек (24 фактора) · YUGATNEO / PSY-TOOLS</title>
 <link rel="stylesheet" href="../../assets/yugatneo-theme.css?v=1">
 <style>
 :root{color-scheme:dark;--bg:#07100f;--panel:#101e1d;--panel2:#152825;--line:#28453f;--text:#edf6f3;--muted:#a4bbb5;--accent:#73e5c3;--warn:#f59e0b;--danger:#f87171;--info:#60a5fa;--purple:#c084fc}
+html[data-theme="light"],html[data-psy-theme="light"]{--bg:#f2f8f5;--panel:#ffffff;--panel2:#e9f4ee;--line:#bfd6ca;--text:#0f241d;--muted:#456459;--accent:#0e7a57;--warn:#b45309;--danger:#dc2626;--info:#2563eb;--purple:#7c3aed}
 *{box-sizing:border-box}
-body{margin:0;background:radial-gradient(ellipse at 75% 0,#14302b 0,transparent 48%),var(--bg);color:var(--text);font:16px/1.55 system-ui,-apple-system,sans-serif;padding:18px 14px 76px}
-main{max-width:960px;margin:auto}
+body{margin:0;background:radial-gradient(ellipse at 75% 0,#14302b 0,transparent 48%),var(--bg);color:var(--text);font:16px/1.58 system-ui,-apple-system,sans-serif;padding:18px 14px 76px}
+html[data-theme="light"] body,html[data-psy-theme="light"] body{background:radial-gradient(ellipse at 75% 0,#d9efe4 0,transparent 52%),var(--bg)}
+main{max-width:980px;margin:auto}
 .top-nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
 .top-nav a{padding:7px 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--text);text-decoration:none;font-size:13.5px}
 .top-nav a:hover{border-color:var(--accent)}
-h1{font-size:clamp(24px,4.5vw,36px);line-height:1.15;margin:6px 0 8px}
-.lead{color:var(--muted);max-width:78ch;margin:0 0 16px}
+h1{font-size:clamp(24px,4.5vw,36px);line-height:1.18;margin:6px 0 8px}
+.lead{color:var(--muted);max-width:82ch;margin:0 0 16px}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;margin:14px 0}
+.sub-card{background:#0b1716;border:1px solid var(--line);border-radius:14px;padding:16px;margin:14px 0}
 .controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .btn{padding:10px 15px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:var(--text);font:inherit;font-weight:650;font-size:14px;cursor:pointer}
 .btn:hover{border-color:var(--accent)}
 .btn.primary{background:var(--accent);color:#06231a;border-color:var(--accent)}
+html[data-theme="light"] .btn.primary,html[data-psy-theme="light"] .btn.primary{color:#ffffff}
 .btn.sm{padding:6px 10px;font-size:12.5px}
 .hud{display:flex;gap:12px;flex-wrap:wrap;justify-content:space-between;padding:11px 14px;border-radius:12px;background:#0a1615;border:1px solid var(--line);margin-bottom:12px;font-family:ui-monospace,monospace;font-size:13.5px}
 .hud strong{color:var(--accent)}
@@ -37,77 +41,142 @@ h1{font-size:clamp(24px,4.5vw,36px);line-height:1.15;margin:6px 0 8px}
 .opt.opt-rem{border-style:dashed;border-color:#3a6b5f}
 .opt.opt-skip{border-style:dashed;color:var(--muted)}
 .opt-num{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:7px;background:#152825;border:1px solid var(--line);font-family:ui-monospace,monospace;font-size:12px;color:var(--accent);flex-shrink:0}
-.kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:12px 0}
+.kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:10px;margin:12px 0}
 .kpi{background:#0b1716;border:1px solid var(--line);border-radius:12px;padding:12px}
-.kpi small{display:block;color:var(--muted);font-size:12px}
+.kpi small{display:block;color:var(--muted);font-size:12.5px}
 .kpi strong{display:block;font-size:21px;color:var(--accent);margin-top:3px;font-family:ui-monospace,monospace}
-.notice{padding:12px 15px;border-left:3px solid var(--accent);background:#0b1716;border-radius:0 10px 10px 0;color:var(--muted);font-size:13.5px;margin:12px 0}
+.notice{padding:13px 16px;border-left:3px solid var(--accent);background:#0b1716;border-radius:0 10px 10px 0;color:var(--muted);font-size:14px;margin:12px 0}
 .chart-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;align-items:start}
 .svg-wrap{background:#0a1514;border:1px solid var(--line);border-radius:12px;padding:12px}
 .cluster-list{display:grid;gap:8px}
 .cl-row{padding:10px 12px;border-radius:11px;background:#0b1716;border:1px solid var(--line)}
-.cl-head{display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:14px}
+.cl-head{display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:14px;flex-wrap:wrap}
 .cl-bar{height:7px;background:#081211;border-radius:999px;overflow:hidden;margin-top:6px}
 .cl-bar > span{display:block;height:100%;border-radius:999px}
-.craving-list{display:grid;gap:8px;margin-top:10px}
-.cr-item{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 12px;border-radius:11px;background:#0b1716;border:1px solid var(--line)}
-.cr-badge{font-size:12px;padding:2px 8px;border-radius:999px;border:1px solid var(--line);font-family:ui-monospace,monospace}
+.craving-list{display:grid;gap:12px;margin-top:10px}
+.cr-item{padding:13px 14px;border-radius:12px;background:#0d1c1b;border:1px solid var(--line);display:grid;gap:10px}
+.cr-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.cr-badge{font-size:12px;padding:3px 9px;border-radius:999px;border:1px solid var(--line);font-family:ui-monospace,monospace}
 .pill-toggle{display:inline-flex;border:1px solid var(--line);border-radius:9px;overflow:hidden}
 .pill-toggle button{border:0;background:transparent;color:var(--muted);padding:6px 10px;font:inherit;font-size:12.5px;cursor:pointer}
 .pill-toggle button.active-ok{background:#184236;color:#fff;font-weight:650}
 .pill-toggle button.active-crave{background:#5c2323;color:#fecaca;font-weight:650}
+.clar-box{border-top:1px dashed var(--line);padding-top:10px;display:grid;gap:9px}
+.clar-q{display:grid;gap:6px}
+.clar-q-label{font-size:13.5px;font-weight:600;color:var(--text)}
+.clar-opts{display:flex;flex-wrap:wrap;gap:6px}
+.clar-btn{padding:6px 10px;border-radius:9px;border:1px solid var(--line);background:#0a1615;color:var(--muted);font:inherit;font-size:12.5px;cursor:pointer;text-align:left}
+.clar-btn:hover{border-color:var(--accent);color:var(--text)}
+.clar-btn.sel-low{background:#14382c;border-color:var(--accent);color:#e9faf4;font-weight:600}
+.clar-btn.sel-mid{background:#3d2f12;border-color:var(--warn);color:#fef3c7;font-weight:600}
+.clar-btn.sel-high{background:#4d1e20;border-color:var(--danger);color:#fee2e2;font-weight:600}
+.cons-list{display:grid;gap:12px;margin-top:10px}
+.cons-card{padding:14px 16px;border-radius:12px;background:#0d1c1b;border:1px solid var(--line);border-left:4px solid var(--accent)}
+.cons-card.risk-high{border-left-color:var(--danger)}
+.cons-card.risk-mid{border-left-color:var(--warn)}
+.cons-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.cons-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
+.cons-col{padding:10px 12px;border-radius:10px;background:#091413;border:1px solid var(--line);font-size:13.5px;line-height:1.5}
+.cons-col strong{display:block;font-size:12.8px;color:var(--accent);margin-bottom:4px}
+.cons-context{margin-top:9px;padding:9px 12px;border-radius:9px;background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.32);font-size:13.2px;color:var(--text)}
+.theory-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px;margin-top:10px}
+.theory-box{padding:12px 14px;border-radius:12px;background:#0b1716;border:1px solid var(--line);font-size:13.6px}
+.theory-box h3{margin:0 0 5px;font-size:13.5px;color:var(--accent)}
+.theory-box p{margin:0;color:var(--muted)}
+details.ref-details{margin-top:12px;border:1px solid var(--line);border-radius:12px;background:#0b1716;overflow:hidden}
+details.ref-details > summary{padding:12px 15px;cursor:pointer;font-weight:700;font-size:14.5px;color:var(--text)}
+.ref-body{padding:0 15px 15px;display:grid;gap:10px}
 .tag-list{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
 .tag-chip{font-size:12.5px;padding:4px 9px;border-radius:999px;border:1px solid var(--line);background:#0c1918;color:var(--text)}
 .hist-list{display:grid;gap:6px;margin-top:8px;font-size:13.5px}
 .hist-row{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:8px 10px;border-radius:9px;background:#0b1716;border:1px solid var(--line)}
-html[data-psy-theme="light"] .hud,
-html[data-psy-theme="light"] .kpi,
-html[data-psy-theme="light"] .svg-wrap,
-html[data-psy-theme="light"] .cl-row,
-html[data-psy-theme="light"] .cr-item,
-html[data-psy-theme="light"] .hist-row,
-html[data-psy-theme="light"] .opt,
-html[data-psy-theme="light"] .q-cluster,
-html[data-psy-theme="light"] .tag-chip{background:#f3f9f6!important;color:#0f241d!important;border-color:#bfd6ca!important}
-html[data-psy-theme="light"] .opt:hover{background:#e1f2ea!important;border-color:#0e7a57!important}
-html[data-psy-theme="light"] .opt.sel{background:#0e7a57!important;color:#ffffff!important;border-color:#0e7a57!important}
-html[data-psy-theme="light"] .opt-num{background:#ffffff!important;color:#0e7a57!important}
-html[data-psy-theme="light"] .progress-bar,
-html[data-psy-theme="light"] .cl-bar{background:#dcece4!important}
+html[data-theme="light"] .sub-card,html[data-psy-theme="light"] .sub-card,
+html[data-theme="light"] .hud,html[data-psy-theme="light"] .hud,
+html[data-theme="light"] .kpi,html[data-psy-theme="light"] .kpi,
+html[data-theme="light"] .svg-wrap,html[data-psy-theme="light"] .svg-wrap,
+html[data-theme="light"] .cl-row,html[data-psy-theme="light"] .cl-row,
+html[data-theme="light"] .cr-item,html[data-psy-theme="light"] .cr-item,
+html[data-theme="light"] .cons-card,html[data-psy-theme="light"] .cons-card,
+html[data-theme="light"] .cons-col,html[data-psy-theme="light"] .cons-col,
+html[data-theme="light"] .theory-box,html[data-psy-theme="light"] .theory-box,
+html[data-theme="light"] details.ref-details,html[data-psy-theme="light"] details.ref-details,
+html[data-theme="light"] .notice,html[data-psy-theme="light"] .notice,
+html[data-theme="light"] .hist-row,html[data-psy-theme="light"] .hist-row,
+html[data-theme="light"] .opt,html[data-psy-theme="light"] .opt,
+html[data-theme="light"] .clar-btn,html[data-psy-theme="light"] .clar-btn,
+html[data-theme="light"] .q-cluster,html[data-psy-theme="light"] .q-cluster,
+html[data-theme="light"] .tag-chip,html[data-psy-theme="light"] .tag-chip{background:#f4faf7!important;color:#0f241d!important;border-color:#bfd6ca!important}
+html[data-theme="light"] .opt:hover,html[data-psy-theme="light"] .opt:hover{background:#e1f2ea!important;border-color:#0e7a57!important}
+html[data-theme="light"] .opt.sel,html[data-psy-theme="light"] .opt.sel{background:#0e7a57!important;color:#ffffff!important;border-color:#0e7a57!important}
+html[data-theme="light"] .clar-btn.sel-low,html[data-psy-theme="light"] .clar-btn.sel-low{background:#0e7a57!important;color:#ffffff!important;border-color:#0e7a57!important}
+html[data-theme="light"] .clar-btn.sel-mid,html[data-psy-theme="light"] .clar-btn.sel-mid{background:#d97706!important;color:#ffffff!important;border-color:#b45309!important}
+html[data-theme="light"] .clar-btn.sel-high,html[data-psy-theme="light"] .clar-btn.sel-high{background:#dc2626!important;color:#ffffff!important;border-color:#b91c1c!important}
+html[data-theme="light"] .opt-num,html[data-psy-theme="light"] .opt-num{background:#ffffff!important;color:#0e7a57!important}
+html[data-theme="light"] .progress-bar,html[data-psy-theme="light"] .progress-bar,
+html[data-theme="light"] .cl-bar,html[data-psy-theme="light"] .cl-bar{background:#dcece4!important}
 @media print{.top-nav,.controls,.hud,.no-print,.progress-bar{display:none!important}}
 </style>
 </head>
 <body>
 <main>
   <nav class="top-nav" aria-label="Навигация">
-    <a href="../../">← Главная</a>
+    <a href="../../">Главная</a>
     <a href="../">Каталог методик</a>
     <a href="../batteries.html">Батареи методик</a>
     <a href="../profile-hub.html">Кабинет профиля</a>
   </nav>
 
   <h1>Карта зависимостей и регулярных привычек (24 фактора)</h1>
-  <p class="lead">Честное локальное самонаблюдение частоты контакта и субъективной тяги по 4 сферам: вещества и стимуляторы (алкоголь, никотин, кофе, чай), пищевые привычки (сахар, мясо, фастфуд), цифровые привычки (соцсети, игры, шопинг) и поведенческие импульсы (секс, порно, азарт, трудоголизм).</p>
+  <p class="lead">Локальная диагностика частоты контакта, уточняющих контекстных условий, субъективной тяги и нейропсихологических последствий по четырём кластерам: вещества и стимуляторы, пищевые привычки, цифровые привычки и поведенческие импульсы.</p>
 
   <section class="card" id="introBox">
-    <h2 style="margin-top:0;font-size:19px">Инструкция и режимы</h2>
-    <p>Для каждого фактора выберите наиболее точную частоту из <strong>9 вариантов</strong> — от «Несколько раз в день» до «Не делаю более трёх лет», «Никогда не было такого опыта» или «Хочу пропустить этот вопрос». Можно нажимать клавиши <code>1</code>–<code>9</code> на клавиатуре.</p>
+    <h2 style="margin-top:0;font-size:19px">Инструкция и режимы прохождения</h2>
+    <p>Для каждого фактора выберите наиболее точную частоту из <strong>девяти вариантов</strong> — от «Несколько раз в день» до «Не делаю более трёх лет», «Никогда не было такого опыта» или «Хочу пропустить этот вопрос». Для быстрого ввода можно использовать клавиши <code>1</code>–<code>9</code> на клавиатуре. После завершения основного блока методика предложит <strong>уточняющие вопросы</strong> по всем активным факторам и сформирует персональную <strong>расшифровку физиологических и психологических последствий</strong>.</p>
     <div class="controls" style="margin:14px 0 10px">
-      <button type="button" class="btn primary" id="startFullBtn">Полный профиль · 24 фактора (~4 мин)</button>
-      <button type="button" class="btn" id="startQuickBtn">Быстрый срез · 12 ключевых (~2 мин)</button>
+      <button type="button" class="btn primary" id="startFullBtn">Полный профиль: 24 фактора (около 4 минут)</button>
+      <button type="button" class="btn" id="startQuickBtn">Быстрый срез: 12 ключевых факторов (около 2 минут)</button>
       <button type="button" class="btn" id="resumeDraftBtn" hidden>Продолжить черновик</button>
     </div>
+
     <div class="notice">
-      <strong>Reality = Model + Residual</strong> · <code>UNKNOWN != ABSENT</code> · <strong>Не диагноз</strong>.
-      Вариант «Хочу пропустить» сохраняется как <em>Остаток</em> и не приравнивается к нулю; «Никогда не было опыта» и «Более трёх лет без привычки» учитываются раздельно. Высокая частота сама по себе (например, чай или спорт/секс) не означает зависимость — после теста вы сможете отметить, где именно ощущаете потерю контроля или тягу. Все данные хранятся 100% локально в вашем браузере.
+      <strong>Методологические границы:</strong> инструмент предназначен для структурированного самонаблюдения и первичного психологического скрининга, а не для постановки клинического диагноза. Пропущенные вопросы фиксируются отдельно как отсутствующие данные и не приравниваются к нулю; устойчивая ремиссия более трёх лет и отсутствие опыта также учитываются раздельно. Высокая частота сама по себе не тождественна зависимости — после оценки частоты Вы сможете ответить на уточняющие вопросы и отметить субъективную потерю контроля. Все ответы сохраняются локально в браузере.
     </div>
+
+    <details class="ref-details" id="psyTheoryCard">
+      <summary>Теоретическая и методологическая основа для психолога</summary>
+      <div class="ref-body">
+        <div class="theory-grid">
+          <div class="theory-box">
+            <h3>Биопсихосоциальная модель аддикций</h3>
+            <p>Опирается на биопсихосоциальную парадигму Джорджа Энгеля и современные нейробиологические модели системы вознаграждения. Аддиктивный паттерн формируется на пересечении биохимической уязвимости, эмоциональной саморегуляции, когнитивных убеждений и средовых триггеров.</p>
+          </div>
+          <div class="theory-box">
+            <h3>Нейробиология и цикл закрепления</h3>
+            <p>Регулярная сильная стимуляция вызывает десенситизацию дофаминовых рецепторов и рост толерантности, ослабляя произвольный контроль префронтальной коры. Поведение закрепляется циклом: внутреннее напряжение, быстрая разрядка, эмоциональный откат и повторный импульс.</p>
+          </div>
+          <div class="theory-box">
+            <h3>Дифференциация привычки и зависимости</h3>
+            <p>Клинически значимыми ориентирами являются субъективная тяга, сужение репертуара совладания со стрессом, трудность произвольной паузы и продолжение поведения вопреки очевидным последствиям для нервной системы, тела, сна и отношений.</p>
+          </div>
+          <div class="theory-box">
+            <h3>Применение в консультативной практике</h3>
+            <p>Методика подходит для первичного картирования привычек, мотивационного интервьюирования, психообразования о реальных физиологических и психологических последствиях и отслеживания динамики изменений.</p>
+          </div>
+        </div>
+      </div>
+    </details>
+
+    <details class="ref-details" id="introRefCatalog">
+      <summary>Справочник последствий по всем 24 факторам (доступен до начала теста)</summary>
+      <div class="ref-body" id="introRefBody"></div>
+    </details>
   </section>
 
   <section class="card" id="playBox" hidden>
     <div class="hud">
-      <div>Вопрос: <strong id="hudIdx">1 / 24</strong></div>
+      <div>Вопрос: <strong id="hudIdx">1 из 24</strong></div>
       <div>Сфера: <strong id="hudCluster">Вещества</strong></div>
-      <div>Остаток: <strong id="hudSkip">0</strong></div>
+      <div>Без оценки: <strong id="hudSkip">0</strong></div>
       <div>Время: <strong id="hudTime">00:00</strong></div>
     </div>
     <div class="progress-bar" aria-hidden="true"><div class="progress-fill" id="progressFill"></div></div>
@@ -119,15 +188,15 @@ html[data-psy-theme="light"] .cl-bar{background:#dcece4!important}
     <div class="opts" id="optsBox" role="radiogroup" aria-label="Варианты частоты"></div>
 
     <div class="controls no-print">
-      <button type="button" class="btn" id="prevBtn">← Назад</button>
-      <button type="button" class="btn" id="nextBtn">Далее →</button>
+      <button type="button" class="btn" id="prevBtn">Назад</button>
+      <button type="button" class="btn" id="nextBtn">Далее</button>
       <button type="button" class="btn primary" id="finishBtn" hidden>Показать результат</button>
     </div>
   </section>
 
   <section class="card" id="resultBox" hidden>
     <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
-      <h2 style="margin:0;font-size:21px">Результат: карта привычек и потенциальных зависимостей</h2>
+      <h2 style="margin:0;font-size:21px">Результат: карта привычек, уточняющий профиль и последствия</h2>
       <span id="resModeBadge" class="tag-chip">24 фактора</span>
     </div>
 
@@ -135,24 +204,34 @@ html[data-psy-theme="light"] .cl-bar{background:#dcece4!important}
 
     <div class="chart-row" style="margin-top:14px">
       <div class="svg-wrap">
-        <div style="font-size:13px;color:var(--muted);margin-bottom:8px;text-align:center">Доля регулярной нагрузки по 4 кластерам (сумма = 100%)</div>
+        <div style="font-size:13px;color:var(--muted);margin-bottom:8px;text-align:center">Доля регулярной нагрузки по четырём кластерам (в процентах, сумма сто процентов)</div>
         <div id="pieWrap"></div>
       </div>
       <div class="cluster-list" id="clusterList"></div>
     </div>
 
     <div class="svg-wrap" style="margin-top:14px">
-      <div style="font-size:13px;color:var(--muted);margin-bottom:8px">Интенсивность частоты по каждому оценённому фактору (0–100%)</div>
+      <div style="font-size:13px;color:var(--muted);margin-bottom:8px">Интенсивность частоты по каждому оценённому фактору (от 0 до 100 процентов)</div>
       <div id="barWrap"></div>
     </div>
 
-    <div class="card" style="background:#0b1716;margin:14px 0 10px" id="cravingCard">
-      <h3 style="margin:0 0 6px;font-size:17px">Слой 2 · Осознанный выбор vs Субъективная тяга</h3>
-      <p style="margin:0 0 10px;font-size:13.5px;color:var(--muted)">Частота контакта ≠ зависимость. Отметьте для регулярных привычек (от «несколько раз в месяц» и чаще), где вы свободно управляете выбором, а где чувствуете тягу или трудность остановиться:</p>
+    <div class="sub-card" id="cravingCard">
+      <h3 style="margin:0 0 6px;font-size:17px">Слой 2. Уточняющие вопросы и субъективный контроль</h3>
+      <p style="margin:0 0 10px;font-size:13.8px;color:var(--muted)">Высокая частота контакта не тождественна зависимости, а степень вреда часто зависит от формы, качества, дозировки и функции привычки. Для регулярных факторов отметьте уровень контроля и ответьте на уточняющие вопросы — расшифровка последствий ниже обновится автоматически.</p>
       <div class="craving-list" id="cravingList"></div>
     </div>
 
-    <div class="card" style="background:#0b1716;margin:12px 0" id="statusGroupsCard"></div>
+    <div class="sub-card" id="consequencesCard">
+      <h3 style="margin:0 0 6px;font-size:17px">Слой 3. Персональная расшифровка последствий по активным факторам</h3>
+      <p style="margin:0 0 10px;font-size:13.8px;color:var(--muted)">Ниже приведены физиологические, нейробиологические и психологические последствия для тех факторов, которые присутствуют в Вашей жизни сейчас, с учётом Ваших уточняющих ответов.</p>
+      <div class="cons-list" id="consequencesList"></div>
+      <details class="ref-details" style="margin-top:14px">
+        <summary>Показать полный справочник последствий по всем 24 факторам</summary>
+        <div class="ref-body" id="resultRefBody"></div>
+      </details>
+    </div>
+
+    <div class="sub-card" id="statusGroupsCard"></div>
 
     <div class="notice" id="interpretBox"></div>
 
@@ -172,7 +251,6 @@ html[data-psy-theme="light"] .cl-bar{background:#dcece4!important}
     <div style="margin-top:16px" id="histBox"></div>
   </section>
 </main>
-
 <script src="../../assets/psy-export.js?v=1"></script>
 <script>
 "use strict";
@@ -204,34 +282,351 @@ html[data-psy-theme="light"] .cl-bar{background:#dcece4!important}
 
   const ITEMS = [
     { id: "alcohol", cluster: "substances", core: true, short: "Алкоголь", q: "Как часто Вы пьёте алкоголь?", hint: "Пиво, вино, крепкие напитки, коктейли, сидр", label3y: "Не пью более трёх лет" },
-    { id: "nicotine", cluster: "substances", core: true, short: "Никотин", q: "Как часто Вы употребляете никотин?", hint: "Сигареты, вейпы, IQOS, снюс, кальян с никотином", label3y: "Не употребляю более трёх лет" },
-    { id: "coffee", cluster: "substances", core: true, short: "Кофе", q: "Как часто Вы пьёте кофе?", hint: "Эспрессо, американо, капучино, растворимый, холодный кофе", label3y: "Не пью более трёх лет" },
-    { id: "tea", cluster: "substances", core: true, short: "Чай (с кофеином)", q: "Как часто Вы пьёте чай с кофеином?", hint: "Чёрный, зелёный, пуэр, улун, матча", label3y: "Не пью более трёх лет" },
-    { id: "energy_drinks", cluster: "substances", core: false, short: "Энергетики", q: "Как часто Вы пьёте энергетические напитки?", hint: "Энергетики, предтреники, кофеиновые шоты", label3y: "Не пью более трёх лет" },
+    { id: "nicotine", cluster: "substances", core: true, short: "Никотин и табак", q: "Как часто Вы употребляете никотин или табак?", hint: "Сигареты, самокрутки, вейпы, системы нагревания, снюс, кальян с никотином", label3y: "Не употребляю более трёх лет" },
+    { id: "coffee", cluster: "substances", core: true, short: "Кофе", q: "Как часто Вы пьёте кофе?", hint: "Эспрессо, фильтр, американо, капучино, растворимый, холодный кофе", label3y: "Не пью более трёх лет" },
+    { id: "tea", cluster: "substances", core: true, short: "Чай с кофеином", q: "Как часто Вы пьёте чай с кофеином?", hint: "Чёрный, зелёный, пуэр, улун, матча", label3y: "Не пью более трёх лет" },
+    { id: "energy_drinks", cluster: "substances", core: false, short: "Энергетические напитки", q: "Как часто Вы пьёте энергетические напитки?", hint: "Энергетики, предтренировочные комплексы, кофеиновые шоты", label3y: "Не пью более трёх лет" },
     { id: "self_meds", cluster: "substances", core: false, short: "Самолечение (седативы)", q: "Как часто Вы принимаете успокоительные, снотворные или обезболивающие без назначения врача?", hint: "Снятие тревоги, напряжения или проблем со сном препаратами по привычке", label3y: "Не принимаю более трёх лет" },
-
     { id: "sugar", cluster: "food", core: true, short: "Сахар и сладости", q: "Как часто Вы едите сахар и сладости?", hint: "Конфеты, шоколад, выпечка, десерты, сладкие соусы и йогурты", label3y: "Не ем более трёх лет" },
-    { id: "meat", cluster: "food", core: true, short: "Мясо и мясное", q: "Как часто Вы едите мясо и мясные продукты?", hint: "Красное мясо, птица, колбасы, бекон, мясные полуфабрикаты", label3y: "Не ем более трёх лет" },
+    { id: "meat", cluster: "food", core: true, short: "Мясо и мясные продукты", q: "Как часто Вы едите мясо и мясные продукты?", hint: "Красное мясо, птица, колбасы, бекон, мясные полуфабрикаты", label3y: "Не ем более трёх лет" },
     { id: "fastfood", cluster: "food", core: false, short: "Фастфуд и снеки", q: "Как часто Вы едите фастфуд, чипсы или ультрапереработанную еду?", hint: "Бургеры, пицца, картофель фри, сухарики, солёные снеки", label3y: "Не ем более трёх лет" },
     { id: "sugary_drinks", cluster: "food", core: false, short: "Сладкие напитки", q: "Как часто Вы пьёте сладкую газировку, пакетированные соки или напитки с сиропами?", hint: "Кола, лимонады, холодный чай с сахаром, сладкий раф", label3y: "Не пью более трёх лет" },
     { id: "emotional_eating", cluster: "food", core: false, short: "Эмоциональное переедание", q: "Как часто Вы «заедаете» стресс, скуку, усталость или переедаете вечером?", hint: "Еда не из физического голода, а для быстрого эмоционального облегчения", label3y: "Не сталкиваюсь более трёх лет" },
-
-    { id: "social_media", cluster: "digital", core: true, short: "Социальные сети", q: "Как часто Вы листаете социальные сети и короткие видео?", hint: "Telegram-каналы, Instagram, VK, TikTok, Reels, YouTube Shorts", label3y: "Не пользуюсь более трёх лет" },
-    { id: "video_games", cluster: "digital", core: true, short: "Видеоигры", q: "Как часто Вы играете в компьютерные, консольные или мобильные игры?", hint: "Онлайн-игры, шутеры, стратегии, мобильные «таймкиллеры»", label3y: "Не играю более трёх лет" },
+    { id: "social_media", cluster: "digital", core: true, short: "Социальные сети", q: "Как часто Вы листаете социальные сети и короткие видео?", hint: "Каналы в мессенджерах, ленты коротких роликов и социальных сетей", label3y: "Не пользуюсь более трёх лет" },
+    { id: "video_games", cluster: "digital", core: true, short: "Видеоигры", q: "Как часто Вы играете в компьютерные, консольные или мобильные игры?", hint: "Онлайн-игры, шутеры, стратегии, мобильные игры", label3y: "Не играю более трёх лет" },
     { id: "doomscrolling", cluster: "digital", core: false, short: "Думскроллинг новостей", q: "Как часто Вы тревожно мониторите новости и ленты происшествий?", hint: "Повторяющееся обновление новостных каналов в поиске контроля", label3y: "Не делаю этого более трёх лет" },
-    { id: "binge_video", cluster: "digital", core: false, short: "Сериалы / фоновое видео", q: "Как часто Вы смотрите сериалы, YouTube или видео фоном (включая «запойный» просмотр)?", hint: "Несколько серий подряд, видео при еде или перед сном вместо отдыха", label3y: "Не смотрю более трёх лет" },
+    { id: "binge_video", cluster: "digital", core: false, short: "Сериалы и фоновое видео", q: "Как часто Вы смотрите сериалы или видео фоном, включая многочасовой просмотр?", hint: "Несколько серий подряд, видео при еде или перед сном вместо отдыха", label3y: "Не смотрю более трёх лет" },
     { id: "phone_check", cluster: "digital", core: false, short: "Автоматическая проверка смартфона", q: "Как часто Вы бесцельно берёте телефон и проверяете экран без конкретной цели?", hint: "Рефлекторная разблокировка смартфона в паузах и очередях", label3y: "Не делаю этого более трёх лет" },
-    { id: "online_shopping", cluster: "digital", core: true, short: "Онлайн-шопинг", q: "Как часто Вы делаете импульсивные покупки или листаете маркетплейсы ради эмоций?", hint: "Wildberries, Ozon, AliExpress, распродажи для поднятия настроения", label3y: "Не делаю этого более трёх лет" },
-
-    { id: "sex", cluster: "behavioral", core: true, short: "Секс / разрядка", q: "Как часто у Вас бывает секс или сексуальная разрядка?", hint: "Включая ситуации, когда это используется как быстрый способ снять стресс или скуку", label3y: "Не было более трёх лет" },
+    { id: "online_shopping", cluster: "digital", core: true, short: "Онлайн-шопинг", q: "Как часто Вы делаете импульсивные покупки или листаете маркетплейсы ради эмоций?", hint: "Импульсивные заказы и распродажи для временного поднятия настроения", label3y: "Не делаю этого более трёх лет" },
+    { id: "sex", cluster: "behavioral", core: true, short: "Секс и сексуальная разрядка", q: "Как часто у Вас бывает секс или сексуальная разрядка?", hint: "Включая ситуации, когда это используется как быстрый способ снять стресс или скуку", label3y: "Не было более трёх лет" },
     { id: "porn", cluster: "behavioral", core: true, short: "Порнография", q: "Как часто Вы смотрите порнографию или эротический контент?", hint: "Видео, каналы, сайты или эротические ленты", label3y: "Не смотрю более трёх лет" },
-    { id: "gambling", cluster: "behavioral", core: false, short: "Азарт / ставки / трейдинг", q: "Как часто Вы участвуете в азартных играх, ставках, лутбоксах или трейдинге на эмоциях?", hint: "Казино, букмекеры, лотереи, импульсивные крипто-сделки", label3y: "Не участвую более трёх лет" },
-    { id: "workaholism", cluster: "behavioral", core: true, short: "Трудоголизм", q: "Как часто Вы перерабатываете и не можете остановиться без чувства вины?", hint: "Работа в выходные, проверка рабочих чатов ночью, «бегство» в задачи", label3y: "Не сталкиваюсь более трёх лет" },
-    { id: "adrenaline", cluster: "behavioral", core: false, short: "Поиск адреналина", q: "Как часто Вы ищете острые ощущения, риск или эмоциональные «качели»?", hint: "Рискованное вождение, конфликты ради всплеска эмоций, экстрим", label3y: "Не делаю этого более трёх лет" },
-    { id: "codependency", cluster: "behavioral", core: false, short: "Эмоциональная созависимость", q: "Как часто Вы навязчиво ждёте одобрения, сообщений или контролируете значимого человека?", hint: "Тревожная фиксация на настроении и отклике партнёра/близких", label3y: "Не сталкиваюсь более трёх лет" },
-    { id: "perfection_check", cluster: "behavioral", core: false, short: "Навязчивый контроль", q: "Как часто Вы застреваете в бесконечных проверках, самокритике или «доведении до идеала»?", hint: "Повторяющиеся ритуалы перепроверки для временного снижения тревоги", label3y: "Не сталкиваюсь более трёх лет" }
+    { id: "gambling", cluster: "behavioral", core: false, short: "Азарт, ставки, трейдинг", q: "Как часто Вы участвуете в азартных играх, ставках, лутбоксах или трейдинге на эмоциях?", hint: "Казино, букмекеры, лотереи, импульсивные сделки на эмоциях", label3y: "Не участвую более трёх лет" },
+    { id: "workaholism", cluster: "behavioral", core: true, short: "Трудоголизм", q: "Как часто Вы перерабатываете и не можете остановиться без чувства вины?", hint: "Работа в выходные, проверка рабочих чатов ночью, уход в задачи от переживаний", label3y: "Не сталкиваюсь более трёх лет" },
+    { id: "adrenaline", cluster: "behavioral", core: false, short: "Поиск адреналина", q: "Как часто Вы ищете острые ощущения, риск или эмоциональные качели?", hint: "Рискованное вождение, конфликты ради всплеска эмоций, неоправданный риск", label3y: "Не делаю этого более трёх лет" },
+    { id: "codependency", cluster: "behavioral", core: false, short: "Эмоциональная созависимость", q: "Как часто Вы навязчиво ждёте одобрения, сообщений или контролируете значимого человека?", hint: "Тревожная фиксация на настроении и отклике партнёра или близких", label3y: "Не сталкиваюсь более трёх лет" },
+    { id: "perfection_check", cluster: "behavioral", core: false, short: "Навязчивый контроль", q: "Как часто Вы застреваете в бесконечных проверках, самокритике или доведении до идеала?", hint: "Повторяющиеся ритуалы перепроверки для временного снижения тревоги", label3y: "Не сталкиваюсь более трёх лет" }
   ];
 
+  const FACTOR_DETAILS = {
+    alcohol: {
+      bio: "Этанол и продукт его распада ацетальдегид оказывают прямое нейротоксическое действие, повреждая нейроны коры головного мозга и гиппокампа (ухудшается рабочая память, внимание и волевой контроль). Систематический приём нарушает работу репродуктивной системы, вызывает окислительное повреждение клеточной ДНК, перегружает печень и сосуды, а также разрушает восстановительные фазы сна.",
+      psy: "Подменяет естественные навыки эмоциональной регуляции химическим притуплением тревоги и усталости. Со временем повышается базовый уровень тревожности и раздражительности в трезвом состоянии, сужается круг интересов, формируется психологическая и физическая зависимость.",
+      step: "Зафиксируйте конкретные эмоциональные ситуации, запускающие желание выпить, и попробуйте паузу на 30 дней с заменой ритуала. При эпизодах потери контроля над дозой или симптомах отмены рекомендована консультация врача-нарколога или психотерапевта.",
+      clarifiers: [
+        { id: "type", q: "Какие напитки и объём преобладают?", opts: [
+          { v: "light_small", t: "Эпизодически малые порции слабоалкогольных напитков", risk: "low", note: "Даже малые дозы этанола не являются биологически нейтральными и требуют осознанного контроля частоты." },
+          { v: "regular_mid", t: "Регулярно пиво, вино или коктейли несколько порций за вечер", risk: "mid", note: "Регулярный «бытовой» алкоголь незаметно формирует толерантность, ухудшает глубокий сон и накапливает нагрузку на кору мозга и печень." },
+          { v: "strong_heavy", t: "Крепкий алкоголь, смешивание напитков или большие дозы", risk: "high", note: "Высокая концентрация этанола резко усиливает нейротоксический удар по коре головного мозга, репродуктивным клеткам и ДНК." }
+        ]},
+        { id: "func", q: "Какова главная психологическая функция употребления?", opts: [
+          { v: "social", t: "Социальный ритуал в компании", risk: "low", note: "Стоит проверить, насколько легко Вы чувствуете себя в компании полностью трезвым." },
+          { v: "stress", t: "Снятие напряжения, усталости или тревоги после работы", risk: "mid", note: "Использование этанола для снятия стресса является ключевым фактором перехода привычки в устойчивую психологическую зависимость." },
+          { v: "escape", t: "Способ уснуть, приглушить одиночество или тяжёлые чувства", risk: "high", note: "Химическое «обезболивание» эмоций блокирует их переработку и быстро повышает риск тяжёлой аддикции." }
+        ]},
+        { id: "ctrl", q: "Насколько легко Вы останавливаетесь после запланированной дозы?", opts: [
+          { v: "easy", t: "Останавливаюсь легко без дискомфорта", risk: "low", note: "Сохранённый стоп-контроль — важная опора, которую нужно беречь." },
+          { v: "sometimes", t: "Иногда выпиваю больше, чем планировал", risk: "mid", note: "Периодическое превышение плана — ранний признак снижения тормозного контроля префронтальной коры." },
+          { v: "hard", t: "Регулярно трудно остановиться, пока напиток не закончится", risk: "high", note: "Утрата количественного контроля является значимым клиническим сигналом для обращения к специалисту." }
+        ]}
+      ]
+    },
+    nicotine: {
+      bio: "Никотин вызывает спазм сосудов и хронически ухудшает микроциркуляцию коры головного мозга. Табачный дым и продукты горения содержат канцерогены и тяжёлые металлы, которые повреждают репродуктивную систему, вызывают мутагенные повреждения ДНК, истощают лёгочную ткань и повышают риск сердечно-сосудистых нарушений.",
+      psy: "Быстро перестраивает ацетилхолиновые и дофаминовые рецепторы: создаёт иллюзию «успокоения», хотя фактически лишь временно снимает нарастающую тревогу и раздражительность от предыдущей дозы. Формирует сильный рефлекс «пауза в работе или стресс требуют немедленной стимуляции».",
+      step: "Отследите утренние и стрессовые триггеры, увеличьте паузу перед первой дозой после пробуждения и обсудите с врачом научно обоснованную поддержку отказа от никотина.",
+      clarifiers: [
+        { id: "form", q: "В какой форме чаще всего поступает никотин?", opts: [
+          { v: "smoke", t: "Сигареты, самокрутки, сигары или табачный кальян (горение)", risk: "high", note: "Продукты горения табака несут максимальную токсическую и мутагенную нагрузку на сосуды мозга, лёгкие, репродуктивную систему и ДНК." },
+          { v: "vape", t: "Вейпы, электронные сигареты, системы нагревания табака", risk: "mid", note: "Аэрозоль поддерживает высокую частоту затяжек, незаметно увеличивая суточную дозу никотина и сосудистый спазм." },
+          { v: "oral", t: "Снюс, никотиновые паучи, жевательный табак", risk: "mid", note: "Сверхвысокие пики никотина быстро усиливают рецепторную зависимость и повреждают слизистую и сердечно-сосудистую систему." }
+        ]},
+        { id: "morning", q: "Как скоро после пробуждения возникает потребность в никотине?", opts: [
+          { v: "late", t: "Спустя более часа или не каждый день", risk: "low", note: "Физиологическая привязка пока умеренная — это лучшее окно для полного отказа." },
+          { v: "hour", t: "В течение первого часа после пробуждения", risk: "mid", note: "Указывает на сформированную регулярную нейрохимическую зависимость." },
+          { v: "fast", t: "В первые 15–30 минут после пробуждения", risk: "high", note: "Классический маркер (индекс Фагерстрёма) выраженной физической никотиновой зависимости." }
+        ]}
+      ]
+    },
+    coffee: {
+      bio: "Кофе — это психостимулятор (блокатор аденозиновых рецепторов мозга). Его влияние напрямую зависит от вида и качества кофе, добавок, дозировки и времени приёма: избыток кофеина, растворимый или пережаренный кофе, сладкие кофейные напитки с сиропами, а также приём натощак или во второй половине дня повышают уровень кортизола, перегружают сердце, раздражают слизистую желудка и разрушают глубокие фазы сна.",
+      psy: "Кофеин не создаёт новой энергии, а временно отключает сигнал усталости. При регулярной компенсации недосыпа формируется замкнутый круг: истощение, стимуляция, рост фоновой тревожности, ухудшение ночного сна и необходимость новой дозы утром.",
+      step: "Обратите внимание на качество зерна, исключите кофе после 14 часов и натощак, уменьшите долю сахара и сиропов. Проведите 7-дневный эксперимент со снижением дозы, чтобы увидеть реальный уровень накопленной усталости.",
+      clarifiers: [
+        { id: "kind", q: "Какой именно кофе Вы пьёте чаще всего?", opts: [
+          { v: "whole_pure", t: "Натуральный качественный зерновой кофе (фильтр, эспрессо, американо) без сахара", risk: "low", note: "Качественный натуральный кофе без сахара в умеренной дозе в первой половине дня переносится мягче, но всё равно остаётся психостимулятором." },
+          { v: "milk_syrup", t: "Капучино, латте, раф с сахаром, сиропами или взбитыми сливками", risk: "mid", note: "Сочетание кофеина с быстрыми углеводами даёт резкие скачки глюкозы и инсулина с последующим спадом энергии и тягой к повторной порции." },
+          { v: "instant_low", t: "Растворимый кофе, пакетики «три в одном», дешёвое пережаренное сырьё", risk: "high", note: "Растворимый кофе и сладкие смеси чаще содержат агрессивные кислоты, избыток сахара и добавок, сильнее раздражают желудок и усиливают скачки тревоги." }
+        ]},
+        { id: "timing", q: "Сколько порций и в какое время суток Вы пьёте?", opts: [
+          { v: "one_am", t: "1–2 порции в первой половине дня после еды", risk: "low", note: "Наиболее щадящий режим при условии отсутствия тревожности и проблем со сном." },
+          { v: "mid_day", t: "3–4 порции в течение дня или первая чашка строго натощак", risk: "mid", note: "Высокая суточная нагрузка кофеином усиливает выброс кортизола, раздражает желудок и формирует зависимость от стимуляции." },
+          { v: "evening", t: "Употребляю во второй половине дня, вечером или более 4 порций", risk: "high", note: "Период полувыведения кофеина составляет около 5–7 часов: вечерний кофе гарантированно снижает глубину восстановительного сна." }
+        ]},
+        { id: "effect", q: "Замечаете ли влияние на пульс, тревожность или засыпание?", opts: [
+          { v: "calm", t: "Нет, самочувствие и сон стабильны", risk: "low", note: "Сохраняйте наблюдение: толерантность может скрывать постепенное ухудшение глубины сна." },
+          { v: "mild", t: "Иногда лёгкая суетливость, напряжение или поверхностный сон", risk: "mid", note: "Сигнал о том, что текущая доза или время приёма превышают индивидуальный порог нервной системы." },
+          { v: "strong", t: "Сердцебиение, тревога, истощение или невозможность проснуться без чашки", risk: "high", note: "Явный маркер кофеиновой перегрузки и скрытого дефицита сна — стоит плавно снизить дозу." }
+        ]}
+      ]
+    },
+    tea: {
+      bio: "Крепкий чай содержит кофеин (теин), танины и теофиллин. В умеренном количестве действует мягче кофе за счёт L-теанина, однако чрезмерно крепкие настои, большие дозы пуэра или матчи и вечернее употребление ухудшают усвоение железа, перегружают сон и повышают нервную возбудимость.",
+      psy: "Часто закрепляется как неосознанный фон для любой паузы, скрадывая чувство жажды чистой воды и поддерживая лёгкую постоянную стимуляцию нервной системы.",
+      step: "Во второй половине дня переходите на травяные настои без кофеина и отслеживайте долю чистой воды в рационе.",
+      clarifiers: [
+        { id: "strength", q: "Какой сорт и крепость чая преобладают?", opts: [
+          { v: "mild", t: "Слабый или умеренно заваренный листовой чай без сахара", risk: "low", note: "Умеренная заварка без сахара в дневное время обычно несёт минимальный риск." },
+          { v: "strong", t: "Очень крепкий чёрный чай, пуэр, матча в больших дозах", risk: "mid", note: "Высокая концентрация кофеина и танинов способна заметно стимулировать нервную систему и нарушать сон." },
+          { v: "sweet_late", t: "Сладкий чай с выпечкой поздно вечером", risk: "high", note: "Сочетание кофеина и сахара перед сном ухудшает качество ночного восстановления и метаболизм." }
+        ]}
+      ]
+    },
+    energy_drinks: {
+      bio: "Сочетают ударные дозы кофеина, таурина, сахара и кислот: вызывают резкий выброс адреналина, скачки артериального давления, тахикардию, обезвоживание, повреждение зубной эмали и истощение надпочечникового ресурса.",
+      psy: "Формируют резкие качели «искусственный подъём, затем когнитивный обвал и раздражительность», приучая психику решать усталость экстренной стимуляцией вместо отдыха.",
+      step: "Полностью исключите сочетание энергетиков с алкоголем и недосыпом; замените утренний энергетик на воду, белковый завтрак и полноценный сон.",
+      clarifiers: [
+        { id: "mix", q: "В каких ситуациях Вы пьёте энергетики?", opts: [
+          { v: "rare", t: "Редко при дальней дороге или разовом аврале", risk: "mid", note: "Даже разовые большие дозы создают ощутимую нагрузку на сердце и сосуды." },
+          { v: "sleep", t: "Чтобы компенсировать хронический недосып или переработки", risk: "high", note: "Компенсация дефицита сна энергетиками быстро ведёт к нервному истощению и срывам." },
+          { v: "combo", t: "В сочетании с кофе, никотином или алкоголем", risk: "high", note: "Комбинация психостимуляторов или смешивание с этанолом особенно опасны для сердечно-сосудистой системы." }
+        ]}
+      ]
+    },
+    self_meds: {
+      bio: "Бесконтрольный приём седативных, снотворных или обезболивающих средств нагружает печень и почки, нарушает естественную архитектуру сна, формирует лекарственную толерантность и рикошетную головную боль или бессонницу.",
+      psy: "Подрывает доверие к собственным навыкам саморегуляции и маскирует причины тревоги, депрессии или соматической боли, откладывая корректное лечение.",
+      step: "Не отменяйте регулярные препараты резко самостоятельно — обсудите схему постепенного пересмотра и немедикаментозной поддержки с лечащим врачом.",
+      clarifiers: [
+        { id: "purpose", q: "Для чего чаще всего используются препараты без назначения?", opts: [
+          { v: "pain", t: "Эпизодическое снятие головной или мышечной боли", risk: "low", note: "Если потребность возникает чаще нескольких раз в месяц, важно искать причину боли у врача." },
+          { v: "sleep_anx", t: "Чтобы успокоиться вечером или уснуть", risk: "high", note: "Привычка засыпать или снижать тревогу препаратами без контроля врача быстро формирует зависимость." },
+          { v: "dose_up", t: "Замечаю, что прежняя доза действует слабее", risk: "high", note: "Рост толерантности — прямой повод обратиться к врачу для безопасной коррекции." }
+        ]}
+      ]
+    },
+    sugar: {
+      bio: "Избыток свободных сахаров вызывает резкие колебания глюкозы и инсулина, усиливает системное воспаление, способствует инсулинорезистентности, кариесу, нарушениям микробиоты кишечника и энергетическим провалам через час после еды.",
+      psy: "Сладости мгновенно активируют опиоидные и дофаминовые пути мозга, превращаясь в привычный быстрый антидепрессант. Формирует компульсивную тягу при усталости и эмоциональном напряжении.",
+      step: "Начните с плотного завтрака с белком и клетчаткой, уберите сладости из поля зрения на рабочем столе и проверяйте, не маскируется ли тяга к сладкому под усталость или жажду.",
+      clarifiers: [
+        { id: "trigger", q: "Когда чаще всего возникает тяга к сладкому?", opts: [
+          { v: "dessert", t: "Умеренный десерт после основного приёма пищи", risk: "low", note: "Умеренное количество после полноценной еды сглаживает скачок глюкозы." },
+          { v: "stress_tired", t: "На фоне усталости, стресса, скуки или вместо полноценного обеда", risk: "mid", note: "Сладкое начинает выполнять роль быстрого эмоционального регулятора, усиливая зависимый цикл." },
+          { v: "binge", t: "Трудно остановиться на одной порции, ем до тяжести", risk: "high", note: "Признак выраженной дофаминово-инсулиновой раскачки и возможного компульсивного паттерна." }
+        ]}
+      ]
+    },
+    meat: {
+      bio: "Последствия зависят от вида и способа приготовления: избыток переработанного мяса (колбасы, бекон, сосиски, копчёности) и частое жареное красное мясо связаны с повышенной нагрузкой на сердечно-сосудистую систему, желудочно-кишечный тракт и маркеры хронического воспаления, тогда как умеренное цельное нежирное мясо в балансе с овощами переносится иначе.",
+      psy: "Устойчивая пищевая привычка может поддерживаться семейными сценариями («без мяса не наешься») и тяжёлым вечерним перееданием, вызывающим сонливость и снижение ясности ума.",
+      step: "Разделите в рационе цельное нежирное мясо и глубоко переработанные мясные изделия, добавьте к каждому приёму пищи достаточный объём овощей и клетчатки.",
+      clarifiers: [
+        { id: "quality", q: "Какие мясные продукты преобладают в рационе?", opts: [
+          { v: "lean_bal", t: "Умеренные порции цельного нежирного мяса или птицы с овощами", risk: "low", note: "Сбалансированный формат с существенно меньшими метаболическими рисками." },
+          { v: "red_fried", t: "Частое красное мясо, жареные и жирные блюда, мало овощей", risk: "mid", note: "Высокая доля насыщенных жиров и дефицит клетчатки повышают сосудистую и пищеварительную нагрузку." },
+          { v: "processed", t: "Колбасы, сосиски, бекон, полуфабрикаты, фастфуд-мясо", risk: "high", note: "Ультрапереработанные мясные изделия несут наибольшие подтверждённые риски для сосудов и желудочно-кишечного тракта." }
+        ]}
+      ]
+    },
+    fastfood: {
+      bio: "Ультрапереработанная пища объединяет трансжиры, избыток соли, усилители вкуса и рафинированные углеводы, перегружая печень, сосуды и микробиоту и нарушая естественные сигналы насыщения (лептиновая чувствительность).",
+      psy: "Искусственно усиленная вкусовая стимуляция снижает удовольствие от простой натуральной пищи и закрепляет импульсивный сценарий «нет сил готовить — нужна немедленная награда».",
+      step: "Подготовьте 2–3 быстрых варианта простой домашней еды на вечера с высокой усталостью, чтобы снизить автоматизм доставки фастфуда.",
+      clarifiers: [
+        { id: "reason", q: "Что чаще всего запускает заказ фастфуда или снеков?", opts: [
+          { v: "rare_time", t: "Редкие поездки или отсутствие другой еды под рукой", risk: "low", note: "Разовые эпизоды легко компенсируются общим качеством рациона." },
+          { v: "fatigue", t: "Усталость после работы и нежелание готовить", risk: "mid", note: "Решается системной заготовкой простых продуктов на сложные дни." },
+          { v: "emotion", t: "Стресс, тревога, награда себе или регулярное фоновое жевание", risk: "high", note: "Связь ультрапереработанной еды с эмоциями закрепляет компульсивное переедание." }
+        ]}
+      ]
+    },
+    sugary_drinks: {
+      bio: "Жидкий сахар мгновенно всасывается без участия клетчатки, вызывая резкие инсулиновые пики, нагрузку на поджелудочную железу и печень, обезвоживание и повреждение эмали кислотами.",
+      psy: "Не даёт полноценного чувства сытости, но поддерживает постоянную потребность в сладком вкусе и быстрых всплесках стимуляции в течение дня.",
+      step: "Замените сладкие напитки на чистую или минеральную воду с лимоном и ягодами на 14 дней — вкусовые рецепторы адаптируются уже через неделю.",
+      clarifiers: [
+        { id: "water", q: "Заменяют ли сладкие напитки обычную воду?", opts: [
+          { v: "no", t: "Пью достаточно чистой воды, сладкие напитки редко", risk: "low", note: "Невысокая нагрузка при сохранении питьевого режима." },
+          { v: "part", t: "Часто выбираю их во время еды или перекусов", risk: "mid", note: "Добавляет значительный скрытый объём свободных сахаров ежедневно." },
+          { v: "instead", t: "Утоляю ими жажду почти вместо обычной воды", risk: "high", note: "Высокий риск метаболической перегрузки и устойчивой сахарной привязанности." }
+        ]}
+      ]
+    },
+    emotional_eating: {
+      bio: "Постоянные вечерние переедания перегружают пищеварительную систему, ухудшают качество сна, нарушают гормональную регуляцию голода и насыщения (грелин и лептин).",
+      psy: "Еда используется как единственный доступный способ заглушить тревогу, обиду, пустоту или истощение. После эпизода часто приходит чувство вины и самокритика, которые вновь повышают стресс и запускают следующий срыв.",
+      step: "Перед внеплановым перекусом делайте 3-минутную паузу и спрашивайте себя: «Это физический голод или усталость, злость, тревога?» При регулярных приступах переедания эффективна работа с психологом.",
+      clarifiers: [
+        { id: "after", q: "Что Вы чаще чувствуете после такого эпизода?", opts: [
+          { v: "neutral", t: "Спокойствие, эпизоды бывают нечасто", risk: "low", note: "Полезно расширить список непищевых способов отдыха." },
+          { v: "heavy", t: "Физическую тяжесть и лёгкое недовольство собой", risk: "mid", note: "Сигнал о том, что еда закрывает эмоциональную, а не физиологическую потребность." },
+          { v: "guilt", t: "Сильную вину, потерю контроля и желание наказать себя диетой", risk: "high", note: "Классический цикл «ограничение — срыв — вина», с которым бережно работает специалист по пищевому поведению." }
+        ]}
+      ]
+    },
+    social_media: {
+      bio: "Позднее пролистывание лент и коротких видео угнетает выработку мелатонина, перегружает зрительный анализатор и удерживает симпатическую нервную систему в состоянии фонового возбуждения.",
+      psy: "Короткие ролики с непредсказуемым подкреплением дробят произвольное внимание, ослабляют способность к глубокому чтению и длительным задачам, усиливают социальное сравнение, зависть и ощущение утекающего времени.",
+      step: "Уберите телефон из спальни за 45 минут до сна, отключите некритичные уведомления и переведите ленты в осознанные временные окна днём.",
+      clarifiers: [
+        { id: "when", q: "В какое время социальные сети забирают больше всего внимания?", opts: [
+          { v: "breaks", t: "Короткие осознанные паузы днём по таймеру", risk: "low", note: "Управляемое использование при сохранении глубокой концентрации." },
+          { v: "bed_morning", t: "Сразу после пробуждения и поздно вечером в постели", risk: "mid", note: "Утренний и вечерний скроллинг сильнее всего бьют по качеству сна и уровню дневной тревоги." },
+          { v: "all_day", t: "Фоном весь день, не могу выдержать даже 5 минут тишины", risk: "high", note: "Выраженная фрагментация внимания и компульсивное избегание пауз и собственных мыслей." }
+        ]}
+      ]
+    },
+    video_games: {
+      bio: "Многочасовые игровые сессии в ночное время нарушают циркадные ритмы, вызывают гиподинамию, мышечные зажимы шеи и спины, перенапряжение глаз и хронический недосып.",
+      psy: "Игры дают быструю предсказуемую обратную связь и чувство компетентности. При избытке реальная жизнь с её более медленными результатами начинает казаться «скучной и невыносимой», усиливая эскапизм и социальную изоляцию.",
+      step: "Задайте жёсткое время завершения сессии до сна и осознанно переносите потребность в достижениях и общении в реальные проекты и живые контакты.",
+      clarifiers: [
+        { id: "impact", q: "Влияют ли игры на сон, работу или живые отношения?", opts: [
+          { v: "hobby", t: "Остаются ограниченным хобби без ущерба для сна и дел", risk: "low", note: "Здоровый досуговый формат при сохранении границ времени." },
+          { v: "sleep_shift", t: "Периодически засиживаюсь до ночи и откладываю важные дела", risk: "mid", note: "Признак того, что игра начинает перетягивать регуляцию отдыха и времени." },
+          { v: "escape", t: "Использую игры как главный способ уйти от реальных трудностей", risk: "high", note: "Высокий риск формирования устойчивого игрового эскапизма." }
+        ]}
+      ]
+    },
+    doomscrolling: {
+      bio: "Хроническое чтение тревожных новостей поддерживает постоянный выброс кортизола и адреналина, вызывая мышечное напряжение, головные боли, учащённый пульс и нарушения сна.",
+      psy: "Создаёт иллюзию контроля («если я всё прочитаю, я буду готов»), но на деле усиливает выученную беспомощность, катастрофизацию и эмоциональное выгорание.",
+      step: "Ограничьте чтение новостей двумя короткими текстовыми сводками в день в фиксированное время и отпишитесь от панических каналов.",
+      clarifiers: [
+        { id: "state", q: "Как меняется Ваше состояние после чтения новостных лент?", opts: [
+          { v: "informed", t: "Читаю дозированно и спокойно закрываю ленту", risk: "low", note: "Здоровая информационная гигиена." },
+          { v: "tense", t: "Накапливается напряжение и рассеянность", risk: "mid", note: "Полезно сократить частоту обновлений и убрать новостные уведомления." },
+          { v: "panic", t: "Растёт тревога и бессилие, но всё равно продолжаю обновлять", risk: "high", note: "Компульсивный цикл тревожной проверки, требующий жёстких цифровых границ." }
+        ]}
+      ]
+    },
+    binge_video: {
+      bio: "Многочасовой просмотр сериалов лёжа, особенно перед сном, снижает физическую активность, задерживает выработку мелатонина и провоцирует неосознанные перекусы.",
+      psy: "Фоновое видео часто используется для заглушения внутренней тишины, тревожных мыслей или одиночества, лишая мозг режима «пассивной разгрузки», необходимого для переработки дневного опыта.",
+      step: "Введите правило «одна серия осознанно» и оставляйте минимум 20 минут тишины без экрана во время еды и перед сном.",
+      clarifiers: [
+        { id: "silence", q: "Для чего чаще включается видео или сериал?", opts: [
+          { v: "choice", t: "Осознанный вечерний отдых с понятной точкой остановки", risk: "low", note: "Конструктивный отдых, если не сдвигает сон." },
+          { v: "bg", t: "Работает фоном при еде и домашних делах, чтобы не было тишины", risk: "mid", note: "Постоянный звуковой фон перегружает нервную систему и мешает внутреннему контакту." },
+          { v: "night", t: "Смотрю серии подряд глубокой ночью, не могу остановиться", risk: "high", note: "Компульсивное избегание отдыха и накопление хронического недосыпа." }
+        ]}
+      ]
+    },
+    phone_check: {
+      bio: "Микропереключения каждые несколько минут поддерживают хроническое напряжение зрительной и нервной систем, не давая мозгу перейти в восстановительный режим.",
+      psy: "Каждый рефлекторный взгляд в экран разрушает рабочую память (на возвращение глубокого фокуса требуется 15–20 минут), усиливает суетливость и нетерпимость к малейшей скуке.",
+      step: "На время работы и отдыха кладите смартфон экраном вниз в другой комнате и отключите всплывающие баннеры на экране блокировки.",
+      clarifiers: [
+        { id: "auto", q: "Что происходит, если смартфон оказывается вне доступа на 1–2 часа?", opts: [
+          { v: "free", t: "Ощущаю облегчение и спокойствие", risk: "low", note: "Хороший запас автономности — используйте такие «тихие часы» регулярно." },
+          { v: "itch", t: "Рука сама тянется проверить экран по привычке", risk: "mid", note: "Закреплённый двигательный автоматизм, который хорошо снимается изменением среды." },
+          { v: "anxious", t: "Возникает ощутимое беспокойство и страх что-то упустить", risk: "high", note: "Признак эмоциональной привязки к постоянному внешнему сигналу." }
+        ]}
+      ]
+    },
+    online_shopping: {
+      bio: "Ночной поиск товаров на маркетплейсах нарушает режим сна и поддерживает дофаминовое возбуждение в ожидании посылки.",
+      psy: "Кратковременный всплеск предвкушения при заказе быстро сменяется пустотой после получения вещи, формируя финансовую тревогу, захламление пространства и подмену эмоциональной заботы о себе покупками.",
+      step: "Введите правило «списка ожидания на 72 часа» для любых несрочных покупок и отвяжите быструю оплату в один клик.",
+      clarifiers: [
+        { id: "motive", q: "Что чаще подталкивает к покупке?", opts: [
+          { v: "need", t: "Запланированные нужные вещи по списку", risk: "low", note: "Рациональное потребительское поведение." },
+          { v: "mood", t: "Желание порадовать себя после трудного дня или скука", risk: "mid", note: "Эмоциональный шопинг быстро становится привычным способом регуляции настроения." },
+          { v: "regret", t: "Импульсивные траты сверх бюджета с последующим сожалением", risk: "high", note: "Признак компульсивного цикла покупок, требующего финансовых и психологических границ." }
+        ]}
+      ]
+    },
+    sex: {
+      bio: "Здоровая сексуальная близость поддерживает гормональный баланс и снижение стресса, однако компульсивная частая разрядка ради заглушения тревоги или в рискованных контактах истощает нервную систему и повышает соматические и эмоциональные риски.",
+      psy: "Принципиально различать живую близость и механическую разрядку от скуки или тревоги. Компульсивное использование сексуальности для бегства от эмоций усиливает чувство одиночества и эмоциональной пустоты.",
+      step: "Обращайте внимание на качество контакта с собой и партнёром: приносит ли близость тепло и восстановление или используется как срочный способ сбросить внутреннее напряжение.",
+      clarifiers: [
+        { id: "quality", q: "Какую роль сексуальная активность играет чаще всего?", opts: [
+          { v: "intimacy", t: "Осознанная близость, удовольствие и взаимное тепло", risk: "low", note: "Здоровая форма интимности, не указывающая на аддиктивный паттерн." },
+          { v: "stress_relief", t: "Часто используется как быстрый способ сбросить стресс или скуку", risk: "mid", note: "Стоит развивать дополнительные способы эмоциональной разгрузки." },
+          { v: "compulsive", t: "Ощущаю компульсивную тягу, потерю контроля или пустоту после", risk: "high", note: "Повод бережно разобрать эмоциональные триггеры со специалистом." }
+        ]}
+      ]
+    },
+    porn: {
+      bio: "Создаёт неестественно высокую супранормальную стимуляцию дофаминовой системы вознаграждения. При регулярном просмотре снижается чувствительность рецепторов к обычным жизненным стимулам, нарушается естественный цикл возбуждения, истощается нервный и энергетический ресурс, а ночные просмотры разрушают сон.",
+      psy: "Растрачивает психическую и волевую энергию, формирует иррациональные убеждения и искажённые установки в отношении собственного тела, сексуальности, партнёра и близости. Постепенно усиливает объективацию, снижает удовлетворённость реальным эмоциональным контактом и закрепляет цикл «напряжение, быстрая разрядка, стыд, упадок сил».",
+      step: "Отделите стыд от задачи восстановления: изучите триггеры (чаще всего это одиночество, усталость, стресс и скука вечером), уберите доступ в спальне и восстановите живые источники энергии, движения и честного общения. При устойчивой компульсивности эффективно обращение к психотерапевту.",
+      clarifiers: [
+        { id: "trigger", q: "Какое состояние чаще всего предшествует просмотру?", opts: [
+          { v: "rare_curious", t: "Эпизодически, без выраженного эмоционального импульса", risk: "low", note: "Важно отслеживать, не сдвигаются ли ожидания от реальной близости." },
+          { v: "bored_tired", t: "Вечерняя усталость, скука или автоматическая привычка перед сном", risk: "mid", note: "Автоматический вечерний просмотр незаметно истощает энергию и перестраивает систему вознаграждения." },
+          { v: "stress_lonely", t: "Стресс, тревога, одиночество или сильное внутреннее напряжение", risk: "high", note: "Использование порнографии как эмоционального анестетика быстро закрепляет компульсивную зависимость." }
+        ]},
+        { id: "beliefs", q: "Замечаете ли влияние на энергию, мотивацию или установки о близости?", opts: [
+          { v: "none", t: "Не замечаю влияния на энергию и отношения", risk: "low", note: "Проверьте в 14-дневной паузе, меняется ли ясность головы и уровень инициативы." },
+          { v: "energy_drop", t: "Чувствую спад энергии, лень, рассеянность или откладывание дел", risk: "mid", note: "Характерный признак дофаминового истощения после супранормальной стимуляции." },
+          { v: "distort", t: "Снижается интерес к реальной близости, появляются искажённые ожидания или стыд", risk: "high", note: "Явный маркер формирования иррациональных установок и компульсивного цикла, требующего осознанного выхода." }
+        ]}
+      ]
+    },
+    gambling: {
+      bio: "Держит нервную систему в состоянии крайнего адреналинового и дофаминового напряжения, провоцируя бессонницу, скачки давления, головные боли и хронический стресс.",
+      psy: "Непредсказуемое подкрепление формирует самую устойчивую форму поведенческой зависимости, когнитивную иллюзию «вот-вот отыграюсь», скрытность, разрушение доверия с близкими и тяжёлые финансовые последствия.",
+      step: "Установите жёсткие финансовые и технические блокировки доступа к площадкам и при наличии попыток «отыграться» обратитесь к специалисту по поведенческим зависимостям.",
+      clarifiers: [
+        { id: "chase", q: "Возникает ли импульс «отыграться» после проигрыша?", opts: [
+          { v: "never", t: "Нет, участие строго символическое и редкое", risk: "low", note: "Сохраняйте строгий лимит и не используйте азарт для регуляции эмоций." },
+          { v: "sometimes", t: "Иногда повышаю ставку или трачу больше запланированного", risk: "mid", note: "Ранний признак когнитивного искажения «ошибка игрока»." },
+          { v: "often", t: "Пытаюсь вернуть проигранное или скрываю траты от близких", risk: "high", note: "Серьёзный клинический маркер игровой зависимости — необходима профессиональная помощь." }
+        ]}
+      ]
+    },
+    workaholism: {
+      bio: "Хронические переработки без восстановления ведут к стойкому повышению кортизола, нарушениям сна, сердечно-сосудистой перегрузке, снижению иммунитета и психосоматическому истощению.",
+      psy: "Часто маскируется под социальный успех, но в основе лежит тревога, привязка самоценности исключительно к достижениям и бегство от сложных чувств или близости. Закономерно приводит к эмоциональному выгоранию.",
+      step: "Запланируйте в календаре неприкосновенные окна отдыха без рабочих чатов и исследуйте убеждение «я ценен только тогда, когда полезен».",
+      clarifiers: [
+        { id: "rest", q: "Что Вы чувствуете во время свободного выходного без задач?", opts: [
+          { v: "ok", t: "Могу переключиться и полноценно отдохнуть", risk: "low", note: "Сохранённый навык переключения защищает от выгорания." },
+          { v: "guilt", t: "Испытываю фоновую тревогу и чувство вины за «безделье»", risk: "mid", note: "Типичный признак трудоголических установок." },
+          { v: "burn", t: "Не могу остановиться даже при сильной усталости и потере здоровья", risk: "high", note: "Высокий риск глубокого выгорания и соматического срыва." }
+        ]}
+      ]
+    },
+    adrenaline: {
+      bio: "Частые экстремальные выбросы адреналина перегружают сердечно-сосудистую систему, повышают риск травматизма и истощают вегетативный баланс.",
+      psy: "Формирует толерантность к сильной стимуляции: спокойная жизнь, стабильные отношения и планомерная работа начинают восприниматься как невыносимая скука, подталкивая к эмоциональным качелям и неоправданному риску.",
+      step: "Переведите потребность в яркости и вызове в безопасные структурированные формы (спорт с техникой безопасности, творчество, путешествия) без разрушения здоровья и отношений.",
+      clarifiers: [
+        { id: "safety", q: "Создаёт ли поиск острых ощущений угрозу безопасности или отношениям?", opts: [
+          { v: "safe", t: "Реализуется в безопасном спорте и контролируемых хобби", risk: "low", note: "Конструктивная сублимация высокой потребности в новизне." },
+          { v: "drama", t: "Часто втягиваюсь в эмоциональные качели и острые конфликты", risk: "mid", note: "Привычка путать тревожное возбуждение с «живыми чувствами»." },
+          { v: "danger", t: "Присутствует реальный риск для здоровья, финансов или окружающих", risk: "high", note: "Требуется бережная работа с импульсивностью и эмоциональной регуляцией." }
+        ]}
+      ]
+    },
+    codependency: {
+      bio: "Постоянное тревожное ожидание отклика удерживает организм в режиме хронической угрозы: нарушается сон, аппетит, накапливается мышечный панцирь и вегетативное истощение.",
+      psy: "Приводит к размыванию собственных границ, утрате контакта со своими желаниями, страху отвержения и болезненной зависимости самооценки от настроения другого человека.",
+      step: "Ежедневно возвращайте фокус на собственные потребности («чего сейчас хочу именно я?») и укрепляйте автономные опоры вне отношений.",
+      clarifiers: [
+        { id: "self", q: "Насколько сильно Ваше состояние зависит от настроения значимого человека?", opts: [
+          { v: "balanced", t: "Переживаю за близких, но сохраняю собственную устойчивость", risk: "low", note: "Здоровая эмпатия при сохранённых границах." },
+          { v: "swing", t: "Моё настроение резко падает при задержке ответа или сухости", risk: "mid", note: "Тревожная фиксация, ослабляющая внутреннюю опору." },
+          { v: "merge", t: "Отказываюсь от собственных планов и границ из страха потерять контакт", risk: "high", note: "Выраженный созависимый паттерн — эффективна поддержка психотерапевта." }
+        ]}
+      ]
+    },
+    perfection_check: {
+      bio: "Непрерывное внутреннее напряжение и навязчивые перепроверки истощают префронтальную кору, вызывают хронические головные боли напряжения, бессонницу и упадок сил.",
+      psy: "Временное облегчение после очередной проверки лишь подкрепляет тревожное убеждение «без тотального контроля случится катастрофа», парализуя спонтанность и усиливая прокрастинацию.",
+      step: "Потренируйте дозированное завершение задач на уровне «достаточно хорошо» и постепенное сокращение числа повторных проверок.",
+      clarifiers: [
+        { id: "loop", q: "Что происходит, если осознанно оставить задачу без дополнительной перепроверки?", opts: [
+          { v: "calm", t: "Могу отпустить и переключиться", risk: "low", note: "Адаптивный уровень аккуратности и ответственности." },
+          { v: "uneasy", t: "Долго прокручиваю в голове, нет ли ошибки", risk: "mid", note: "Признак тревожного перфекционизма и руминации." },
+          { v: "compel", t: "Тревога нарастает настолько, что приходится возвращаться и проверять снова", risk: "high", note: "Компульсивный цикл контроля — полезно обсудить с когнитивно-поведенческим психологом." }
+        ]}
+      ]
+    }
+  };
   function roundShares100(values) {
     const clean = values.map(function (v) { return Math.max(0, Number(v) || 0); });
     const sum = clean.reduce(function (a, b) { return a + b; }, 0);
@@ -264,10 +659,34 @@ html[data-psy-theme="light"] .cl-bar{background:#dcece4!important}
       .replace(/"/g, "&quot;");
   }
 
-  function computeAddictionsResult(activeItems, answersMap, cravingsMap, durationMs, mode) {
+  function evaluateClarifiers(itemId, clarifierAnswers) {
+    const det = FACTOR_DETAILS[itemId];
+    const saved = (clarifierAnswers && clarifierAnswers[itemId]) || {};
+    const selectedNotes = [];
+    let highCount = 0;
+    let midCount = 0;
+    let answeredClarifiers = 0;
+    if (det && Array.isArray(det.clarifiers)) {
+      det.clarifiers.forEach(function (cq) {
+        const val = saved[cq.id];
+        if (!val) return;
+        const opt = cq.opts.find(function (o) { return o.v === val; });
+        if (!opt) return;
+        answeredClarifiers++;
+        if (opt.risk === "high") highCount++;
+        else if (opt.risk === "mid") midCount++;
+        selectedNotes.push({ q: cq.q, answer: opt.t, risk: opt.risk, note: opt.note });
+      });
+    }
+    const level = highCount > 0 ? "high" : (midCount > 0 ? "mid" : "low");
+    return { answeredClarifiers: answeredClarifiers, highCount: highCount, midCount: midCount, level: level, notes: selectedNotes };
+  }
+
+  function computeAddictionsResult(activeItems, answersMap, cravingsMap, durationMs, mode, clarifiersMap) {
     const list = activeItems && activeItems.length ? activeItems : ITEMS;
     const ans = answersMap || {};
     const crv = cravingsMap || {};
+    const clr = clarifiersMap || {};
 
     const perItem = [];
     const clusterSums = Object.create(null);
@@ -289,19 +708,15 @@ html[data-psy-theme="light"] .cl-bar{background:#dcece4!important}
       const choiceId = ans[item.id] || "skip";
       const ch = CHOICE_BY_ID[choiceId] || CHOICE_BY_ID.skip;
       const isCraving = Boolean(crv[item.id]) && ch.score !== null && ch.score >= 40;
+      const clarEval = evaluateClarifiers(item.id, clr);
       if (isCraving) cravingCount++;
 
       if (ch.zone === "unknown") {
         skipCount++;
         perItem.push({
-          id: item.id,
-          short: item.short,
-          cluster: item.cluster,
-          choiceId: ch.id,
-          choiceLabel: ch.label,
-          score: null,
-          zone: ch.zone,
-          craving: false
+          id: item.id, short: item.short, cluster: item.cluster,
+          choiceId: ch.id, choiceLabel: ch.label, score: null, zone: ch.zone,
+          craving: false, clarifier: clarEval
         });
         return;
       }
@@ -316,19 +731,13 @@ html[data-psy-theme="light"] .cl-bar{background:#dcece4!important}
       if (ch.score >= 65) highFreqCount++;
 
       perItem.push({
-        id: item.id,
-        short: item.short,
-        cluster: item.cluster,
-        choiceId: ch.id,
-        choiceLabel: ch.id === "over_3_years" ? item.label3y : ch.label,
-        score: ch.score,
-        zone: ch.zone,
-        craving: isCraving
+        id: item.id, short: item.short, cluster: item.cluster,
+        choiceId: ch.id, choiceLabel: ch.id === "over_3_years" ? item.label3y : ch.label,
+        score: ch.score, zone: ch.zone, craving: isCraving, clarifier: clarEval
       });
     });
 
     const overallPct = answeredCount > 0 ? Math.round(totalScore / answeredCount) : null;
-
     const clusterRawMeans = CLUSTERS.map(function (cl) {
       return clusterCounts[cl.id] > 0 ? clusterSums[cl.id] / clusterCounts[cl.id] : 0;
     });
@@ -338,13 +747,8 @@ html[data-psy-theme="light"] .cl-bar{background:#dcece4!important}
       const count = clusterCounts[cl.id];
       const intensity = count > 0 ? Math.round(clusterSums[cl.id] / count) : null;
       return {
-        id: cl.id,
-        name: cl.name,
-        short: cl.short,
-        color: cl.color,
-        answered: count,
-        intensity: intensity,
-        share: clusterShares[idx]
+        id: cl.id, name: cl.name, short: cl.short, color: cl.color,
+        answered: count, intensity: intensity, share: clusterShares[idx]
       };
     });
 
@@ -356,22 +760,21 @@ html[data-psy-theme="light"] .cl-bar{background:#dcece4!important}
       });
 
     const topHabits = sortedRated.filter(function (x) { return x.score >= 40; });
+    const activeHabits = sortedRated.filter(function (x) { return x.score > 0; });
     const remissionItems = perItem.filter(function (x) { return x.zone === "remission"; });
     const neverItems = perItem.filter(function (x) { return x.zone === "absent"; });
     const skippedItems = perItem.filter(function (x) { return x.zone === "unknown"; });
 
-    const leadCluster = clusters
-      .slice()
-      .sort(function (a, b) { return b.share - a.share; })[0];
+    const leadCluster = clusters.slice().sort(function (a, b) { return b.share - a.share; })[0];
 
-    let profile = "Остаток — недостаточно ответов для расчёта профиля";
+    let profile = "Недостаточно ответов для расчёта профиля";
     if (overallPct !== null) {
       if (overallPct >= 55 || cravingCount >= 4) {
-        profile = "Высокая плотность регулярных привычек — полезен фокусный аудит 1–2 главных триггеров";
+        profile = "Высокая плотность регулярных привычек — рекомендуется фокусный разбор одного-двух ведущих триггеров и последствий";
       } else if (overallPct >= 30 || highFreqCount >= 3) {
-        profile = "Умеренная регулярная нагрузка — часть привычек держится на автопилоте";
+        profile = "Умеренная регулярная нагрузка — часть привычек поддерживается автоматически";
       } else {
-        profile = "Низкая плотность потенциальных зависимостей — высокий уровень автономии";
+        profile = "Низкая плотность потенциальных зависимостей — высокий уровень личной автономии";
       }
     }
 
@@ -394,10 +797,17 @@ html[data-psy-theme="light"] .cl-bar{background:#dcece4!important}
       items: perItem,
       sortedRated: sortedRated,
       topHabits: topHabits,
+      activeHabits: activeHabits,
       remissionItems: remissionItems,
       neverItems: neverItems,
       skippedItems: skippedItems
     };
+  }
+
+  function isLightTheme() {
+    if (typeof document === "undefined") return false;
+    const de = document.documentElement;
+    return de.getAttribute("data-psy-theme") === "light" || de.getAttribute("data-theme") === "light";
   }
 
   function polar(cx, cy, r, deg) {
@@ -421,19 +831,24 @@ html[data-psy-theme="light"] .cl-bar{background:#dcece4!important}
   }
 
   function renderPieSvg(res) {
+    const light = isLightTheme();
+    const bgFill = light ? "#f4faf7" : "#0a1514";
+    const emptyFill = light ? "#d8ebe1" : "#1b2e28";
+    const mainTxt = light ? "#0f241d" : "#eef6f3";
+    const subTxt = light ? "#456459" : "#9eb5af";
     const cx = 135, cy = 135, rOut = 112, rIn = 62;
     const totalShare = res.clusters.reduce(function (a, c) { return a + c.share; }, 0);
     const parts = [
       '<svg id="addictPieSvg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 270 270" width="250" height="250" style="display:block;margin:auto">'
     ];
     if (totalShare <= 0) {
-      parts.push('<circle cx="' + cx + '" cy="' + cy + '" r="' + rOut + '" fill="#1b2e28"/><circle cx="' + cx + '" cy="' + cy + '" r="' + rIn + '" fill="#0a1514"/>');
+      parts.push('<circle cx="' + cx + '" cy="' + cy + '" r="' + rOut + '" fill="' + emptyFill + '"/><circle cx="' + cx + '" cy="' + cy + '" r="' + rIn + '" fill="' + bgFill + '"/>');
     } else {
       let cursor = 0;
       res.clusters.forEach(function (cl) {
         if (cl.share <= 0) return;
         const sweep = cl.share >= 99.9 ? 359.9 : (cl.share / 100) * 360;
-        parts.push('<path d="' + donutArc(cx, cy, rOut, rIn, cursor, cursor + sweep) + '" fill="' + cl.color + '" stroke="#0a1514" stroke-width="2"/>');
+        parts.push('<path d="' + donutArc(cx, cy, rOut, rIn, cursor, cursor + sweep) + '" fill="' + cl.color + '" stroke="' + bgFill + '" stroke-width="2"/>');
         if (cl.share >= 8) {
           const lp = polar(cx, cy, (rOut + rIn) / 2, cursor + sweep / 2);
           parts.push('<text x="' + lp[0].toFixed(1) + '" y="' + lp[1].toFixed(1) + '" text-anchor="middle" dominant-baseline="central" fill="#081211" font-weight="800" font-size="12" font-family="system-ui,sans-serif">' + cl.share.toFixed(1) + '%</text>');
@@ -441,21 +856,26 @@ html[data-psy-theme="light"] .cl-bar{background:#dcece4!important}
         cursor += sweep;
       });
     }
-    parts.push('<circle cx="' + cx + '" cy="' + cy + '" r="' + (rIn - 2) + '" fill="#0a1514"/>');
-    parts.push('<text x="' + cx + '" y="' + (cy - 6) + '" text-anchor="middle" fill="#eef6f3" font-size="23" font-weight="800" font-family="system-ui,sans-serif">' + (res.overallPct === null ? "Ост." : res.overallPct + "%") + '</text>');
-    parts.push('<text x="' + cx + '" y="' + (cy + 14) + '" text-anchor="middle" fill="#9eb5af" font-size="10.5" font-family="system-ui,sans-serif">ИНДЕКС ЧАСТОТЫ</text>');
+    parts.push('<circle cx="' + cx + '" cy="' + cy + '" r="' + (rIn - 2) + '" fill="' + bgFill + '"/>');
+    parts.push('<text x="' + cx + '" y="' + (cy - 6) + '" text-anchor="middle" fill="' + mainTxt + '" font-size="' + (res.overallPct === null ? "15" : "23") + '" font-weight="800" font-family="system-ui,sans-serif">' + (res.overallPct === null ? "Без оценки" : res.overallPct + "%") + '</text>');
+    parts.push('<text x="' + cx + '" y="' + (cy + 14) + '" text-anchor="middle" fill="' + subTxt + '" font-size="10.5" font-family="system-ui,sans-serif">ИНДЕКС ЧАСТОТЫ</text>');
     parts.push('</svg>');
     return parts.join("");
   }
 
   function renderBarsSvg(res) {
+    const light = isLightTheme();
+    const bgFill = light ? "#f4faf7" : "#0a1514";
+    const trackFill = light ? "#d9ece3" : "#132521";
+    const labelCol = light ? "#0f241d" : "#dcebe6";
+    const mutedCol = light ? "#456459" : "#a4bbb5";
     const items = res.sortedRated.length ? res.sortedRated : res.items;
     const rowH = 26;
     const padTop = 14;
-    const w = 720;
+    const w = 740;
     const h = padTop + items.length * rowH + 14;
-    const labelW = 195;
-    const barMaxW = 345;
+    const labelW = 205;
+    const barMaxW = 340;
     const clColor = Object.create(null);
     CLUSTERS.forEach(function (c) { clColor[c.id] = c.color; });
 
@@ -465,17 +885,17 @@ html[data-psy-theme="light"] .cl-bar{background:#dcece4!important}
       const bw = Math.max(score > 0 ? 4 : 0, Math.round((score / 100) * barMaxW));
       const fill = it.craving ? "#ef4444" : (clColor[it.cluster] || "#73e5c3");
       const statusText = it.score === null
-        ? "Остаток"
-        : (it.zone === "remission" ? ">3 лет (0%)" : (it.zone === "absent" ? "Нет опыта (0%)" : score + "%" + (it.craving ? " · тяга" : "")));
+        ? "Без оценки"
+        : (it.zone === "remission" ? "Более 3 лет без привычки" : (it.zone === "absent" ? "Нет опыта" : score + "%" + (it.craving ? " (тяга)" : "")));
       return [
-        '<text x="10" y="' + (y + 15) + '" fill="#dcebe6" font-size="12" font-family="system-ui,sans-serif">' + esc(it.short) + '</text>',
-        '<rect x="' + labelW + '" y="' + (y + 5) + '" width="' + barMaxW + '" height="12" rx="6" fill="#132521"/>',
+        '<text x="10" y="' + (y + 15) + '" fill="' + labelCol + '" font-size="12" font-family="system-ui,sans-serif">' + esc(it.short) + '</text>',
+        '<rect x="' + labelW + '" y="' + (y + 5) + '" width="' + barMaxW + '" height="12" rx="6" fill="' + trackFill + '"/>',
         bw > 0 ? '<rect x="' + labelW + '" y="' + (y + 5) + '" width="' + bw + '" height="12" rx="6" fill="' + fill + '"/>' : '',
-        '<text x="' + (labelW + barMaxW + 10) + '" y="' + (y + 15) + '" fill="' + (it.craving ? "#fca5a5" : "#a4bbb5") + '" font-size="11.5" font-family="ui-monospace,monospace">' + esc(statusText) + '</text>'
+        '<text x="' + (labelW + barMaxW + 10) + '" y="' + (y + 15) + '" fill="' + (it.craving ? "#dc2626" : mutedCol) + '" font-size="11.5" font-family="ui-monospace,monospace">' + esc(statusText) + '</text>'
       ].join("");
     }).join("");
 
-    return '<svg id="addictBarsSvg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + w + ' ' + h + '" width="100%" style="display:block;max-width:760px;margin:auto"><rect width="' + w + '" height="' + h + '" rx="12" fill="#0a1514"/>' + rows + '</svg>';
+    return '<svg id="addictBarsSvg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + w + ' ' + h + '" width="100%" style="display:block;max-width:760px;margin:auto"><rect width="' + w + '" height="' + h + '" rx="12" fill="' + bgFill + '"/>' + rows + '</svg>';
   }
 
   if (typeof module !== "undefined" && module.exports) {
@@ -483,6 +903,8 @@ html[data-psy-theme="light"] .cl-bar{background:#dcece4!important}
       ITEMS: ITEMS,
       CLUSTERS: CLUSTERS,
       CHOICES: CHOICES,
+      FACTOR_DETAILS: FACTOR_DETAILS,
+      evaluateClarifiers: evaluateClarifiers,
       computeAddictionsResult: computeAddictionsResult,
       roundShares100: roundShares100
     };
@@ -496,6 +918,7 @@ html[data-psy-theme="light"] .cl-bar{background:#dcece4!important}
   let idx = 0;
   let answers = {};
   let cravings = {};
+  let clarifiers = {};
   let startedAt = 0;
   let elapsedBeforeMs = 0;
   let timerId = null;
@@ -536,12 +959,8 @@ html[data-psy-theme="light"] .cl-bar{background:#dcece4!important}
 
   function saveDraft() {
     writeJson(DRAFT_KEY, {
-      mode: mode,
-      idx: idx,
-      answers: answers,
-      cravings: cravings,
-      elapsedMs: getElapsedMs(),
-      savedAt: new Date().toISOString()
+      mode: mode, idx: idx, answers: answers, cravings: cravings, clarifiers: clarifiers,
+      elapsedMs: getElapsedMs(), savedAt: new Date().toISOString()
     });
   }
 
@@ -549,12 +968,27 @@ html[data-psy-theme="light"] .cl-bar{background:#dcece4!important}
     return CLUSTERS.find(function (c) { return c.id === cid; }) || CLUSTERS[0];
   }
 
+  function buildReferenceCatalogHtml() {
+    return ITEMS.map(function (it) {
+      const det = FACTOR_DETAILS[it.id];
+      const cl = clusterMeta(it.cluster);
+      return '<div class="cons-card">' +
+        '<div class="cons-head"><strong>' + esc(it.short) + '</strong><span class="tag-chip" style="border-color:' + cl.color + '">' + esc(cl.name) + '</span></div>' +
+        '<div class="cons-grid">' +
+          '<div class="cons-col"><strong>Физиологические и нейробиологические последствия</strong>' + esc(det.bio) + '</div>' +
+          '<div class="cons-col"><strong>Психологические и когнитивные последствия</strong>' + esc(det.psy) + '</div>' +
+          '<div class="cons-col"><strong>Ориентир для профилактики и восстановления</strong>' + esc(det.step) + '</div>' +
+        '</div>' +
+      '</div>';
+    }).join("");
+  }
+
   function renderQuestion() {
     const item = activeItems[idx];
     const cl = clusterMeta(item.cluster);
     const skipped = Object.keys(answers).filter(function (k) { return answers[k] === "skip"; }).length;
 
-    $("hudIdx").textContent = (idx + 1) + " / " + activeItems.length;
+    $("hudIdx").textContent = (idx + 1) + " из " + activeItems.length;
     $("hudCluster").textContent = cl.short;
     $("hudSkip").textContent = String(skipped);
     $("hudTime").textContent = formatClock(getElapsedMs());
@@ -610,11 +1044,13 @@ html[data-psy-theme="light"] .cl-bar{background:#dcece4!important}
       idx = Math.min(activeItems.length - 1, Math.max(0, Number(draft.idx) || 0));
       answers = draft.answers || {};
       cravings = draft.cravings || {};
+      clarifiers = draft.clarifiers || {};
       elapsedBeforeMs = Number(draft.elapsedMs) || 0;
     } else {
       idx = 0;
       answers = {};
       cravings = {};
+      clarifiers = {};
       elapsedBeforeMs = 0;
     }
     $("introBox").hidden = true;
@@ -627,21 +1063,14 @@ html[data-psy-theme="light"] .cl-bar{background:#dcece4!important}
   function persistHistory(res, replaceLatest) {
     const hist = readJson(HIST_KEY, []);
     const compact = {
-      date: res.date,
-      mode: res.mode,
-      overallPct: res.overallPct,
-      answeredCount: res.answeredCount,
-      unkCount: res.unkCount,
-      remissionCount: res.remissionCount,
-      neverCount: res.neverCount,
-      highFreqCount: res.highFreqCount,
-      cravingCount: res.cravingCount,
-      durationMs: res.durationMs,
-      durationClock: res.durationClock,
-      leadCluster: res.leadCluster ? res.leadCluster.name : "—",
+      date: res.date, mode: res.mode, overallPct: res.overallPct,
+      answeredCount: res.answeredCount, unkCount: res.unkCount,
+      remissionCount: res.remissionCount, neverCount: res.neverCount,
+      highFreqCount: res.highFreqCount, cravingCount: res.cravingCount,
+      durationMs: res.durationMs, durationClock: res.durationClock,
+      leadCluster: res.leadCluster ? res.leadCluster.name : "Нет данных",
       leadShare: res.leadCluster ? res.leadCluster.share : 0,
-      answers: answers,
-      cravings: cravings
+      answers: answers, cravings: cravings, clarifiers: clarifiers
     };
     if (replaceLatest && hist.length && hist[0].date === res.date) {
       hist[0] = compact;
@@ -654,33 +1083,65 @@ html[data-psy-theme="light"] .cl-bar{background:#dcece4!important}
   function renderHistory() {
     const hist = readJson(HIST_KEY, []);
     const box = $("histBox");
-    if (!hist.length) {
-      box.innerHTML = "";
-      return;
-    }
+    if (!hist.length) { box.innerHTML = ""; return; }
     box.innerHTML = '<h3 style="margin:0 0 8px;font-size:16px">Локальная история замеров (' + hist.length + ')</h3><div class="hist-list">' +
       hist.slice(0, 8).map(function (h) {
-        const dt = h.date ? new Date(h.date).toLocaleString("ru-RU", { day: "2-digit", month: "2-digit", year: "2-digit", hour: "2-digit", minute: "2-digit" }) : "—";
-        const idxStr = h.overallPct === null ? "Остаток" : (h.overallPct + "%");
-        return '<div class="hist-row"><span><strong>' + esc(dt) + '</strong> · ' + (h.mode === "quick12" ? "12 ф." : "24 ф.") + ' · ⏱ ' + esc(h.durationClock || "—") + '</span><span>Индекс: <strong>' + idxStr + '</strong> · Высоких: ' + (h.highFreqCount || 0) + ' · Тяга: ' + (h.cravingCount || 0) + ' · Ост: ' + (h.unkCount || 0) + '</span></div>';
+        const dt = h.date ? new Date(h.date).toLocaleString("ru-RU", { day: "2-digit", month: "2-digit", year: "2-digit", hour: "2-digit", minute: "2-digit" }) : "Без даты";
+        const idxStr = h.overallPct === null ? "Без оценки" : (h.overallPct + "%");
+        return '<div class="hist-row"><span><strong>' + esc(dt) + '</strong> · ' + (h.mode === "quick12" ? "12 факторов" : "24 фактора") + ' · Время ' + esc(h.durationClock || "нет данных") + '</span><span>Индекс: <strong>' + idxStr + '</strong> · Высоких: ' + (h.highFreqCount || 0) + ' · Тяга: ' + (h.cravingCount || 0) + ' · Пропущено: ' + (h.unkCount || 0) + '</span></div>';
       }).join("") + '</div>';
   }
 
-  function renderResult(res, isUpdate) {
+  function renderConsequences(res) {
+    const listBox = $("consequencesList");
+    if (!res.activeHabits.length) {
+      listBox.innerHTML = '<p style="margin:0;font-size:13.8px;color:var(--muted)">Среди оценённых пунктов нет активных регулярных контактов. При желании Вы можете открыть полный справочник последствий по всем 24 факторам ниже.</p>';
+      return;
+    }
+    listBox.innerHTML = res.activeHabits.map(function (it) {
+      const det = FACTOR_DETAILS[it.id];
+      const riskClass = (it.craving || it.clarifier.level === "high" || it.score >= 85)
+        ? "risk-high"
+        : ((it.clarifier.level === "mid" || it.score >= 65) ? "risk-mid" : "");
+      const riskLabel = riskClass === "risk-high"
+        ? "Повышенное внимание"
+        : (riskClass === "risk-mid" ? "Умеренная зона риска" : "Наблюдение и профилактика");
+      const notesHtml = it.clarifier.notes.length
+        ? '<div class="cons-context"><strong>По Вашим уточняющим ответам:</strong><ul style="margin:6px 0 0;padding-left:18px">' +
+          it.clarifier.notes.map(function (n) {
+            return '<li><strong>' + esc(n.answer) + ':</strong> ' + esc(n.note) + '</li>';
+          }).join("") + '</ul></div>'
+        : '';
+      return '<div class="cons-card ' + riskClass + '">' +
+        '<div class="cons-head">' +
+          '<strong>' + esc(it.short) + '</strong>' +
+          '<span class="tag-chip">' + esc(it.choiceLabel) + ' · ' + esc(riskLabel) + (it.craving ? ' · Отмечена тяга' : '') + '</span>' +
+        '</div>' +
+        '<div class="cons-grid">' +
+          '<div class="cons-col"><strong>Физиологические и нейробиологические последствия</strong>' + esc(det.bio) + '</div>' +
+          '<div class="cons-col"><strong>Психологические и когнитивные последствия</strong>' + esc(det.psy) + '</div>' +
+          '<div class="cons-col"><strong>Ориентир для профилактики и восстановления</strong>' + esc(det.step) + '</div>' +
+        '</div>' +
+        notesHtml +
+      '</div>';
+    }).join("");
+  }
+
+  function renderResult(res) {
     lastResult = res;
     $("introBox").hidden = true;
     $("playBox").hidden = true;
     $("resultBox").hidden = false;
 
-    $("resModeBadge").textContent = (res.mode === "quick12" ? "Быстрый срез · 12 факторов" : "Полный профиль · 24 фактора") + " · ⏱ " + res.durationClock;
+    $("resModeBadge").textContent = (res.mode === "quick12" ? "Быстрый срез: 12 факторов" : "Полный профиль: 24 фактора") + " · Время " + res.durationClock;
 
     $("kpiGrid").innerHTML = [
-      { label: "Индекс частоты привычек", val: res.overallPct === null ? "Остаток" : res.overallPct + "%" },
-      { label: "Высокая частота (≥ неск. раз/нед)", val: String(res.highFreqCount) },
-      { label: "Отмечена тяга (слой 2)", val: String(res.cravingCount) },
-      { label: "Вне привычки >3 лет", val: String(res.remissionCount) },
+      { label: "Индекс частоты привычек", val: res.overallPct === null ? "Без оценки" : res.overallPct + "%" },
+      { label: "Высокая частота (от нескольких раз в неделю)", val: String(res.highFreqCount) },
+      { label: "Отмечена субъективная тяга", val: String(res.cravingCount) },
+      { label: "Вне привычки более трёх лет", val: String(res.remissionCount) },
       { label: "Время прохождения", val: res.durationClock },
-      { label: "Пропущено (Остаток)", val: String(res.unkCount) }
+      { label: "Пропущено вопросов (без оценки)", val: String(res.unkCount) }
     ].map(function (k) {
       return '<div class="kpi"><small>' + esc(k.label) + '</small><strong>' + esc(k.val) + '</strong></div>';
     }).join("");
@@ -689,47 +1150,76 @@ html[data-psy-theme="light"] .cl-bar{background:#dcece4!important}
     $("barWrap").innerHTML = renderBarsSvg(res);
 
     $("clusterList").innerHTML = res.clusters.map(function (cl) {
-      const intStr = cl.intensity === null ? "Остаток" : cl.intensity + "%";
-      return '<div class="cl-row"><div class="cl-head"><strong style="color:' + cl.color + '">' + esc(cl.name) + '</strong><span style="font-family:ui-monospace,monospace">' + cl.share.toFixed(1) + '% доли · ср. ' + intStr + '</span></div><div class="cl-bar"><span style="width:' + (cl.intensity || 0) + '%;background:' + cl.color + '"></span></div></div>';
+      const intStr = cl.intensity === null ? "без оценки" : cl.intensity + "%";
+      return '<div class="cl-row"><div class="cl-head"><strong style="color:' + cl.color + '">' + esc(cl.name) + '</strong><span style="font-family:ui-monospace,monospace">' + cl.share.toFixed(1) + '% доли · средняя частота ' + intStr + '</span></div><div class="cl-bar"><span style="width:' + (cl.intensity || 0) + '%;background:' + cl.color + '"></span></div></div>';
     }).join("");
 
-    // Layer 2: Craving vs Conscious choice toggles
     const crList = $("cravingList");
     if (!res.topHabits.length) {
-      crList.innerHTML = '<p style="margin:0;font-size:13.5px;color:var(--muted)">Нет факторов с частотой «несколько раз в месяц» и выше — отмечать тягу не требуется.</p>';
+      crList.innerHTML = '<p style="margin:0;font-size:13.8px;color:var(--muted)">Нет факторов с частотой «несколько раз в месяц» и выше — уточняющие вопросы по регулярным привычкам не требуются.</p>';
     } else {
       crList.innerHTML = res.topHabits.map(function (it) {
+        const det = FACTOR_DETAILS[it.id];
+        const savedClar = clarifiers[it.id] || {};
+        const clarHtml = (det && det.clarifiers && det.clarifiers.length)
+          ? '<div class="clar-box">' + det.clarifiers.map(function (cq) {
+              return '<div class="clar-q"><div class="clar-q-label">' + esc(cq.q) + '</div><div class="clar-opts">' +
+                cq.opts.map(function (op) {
+                  const isSel = savedClar[cq.id] === op.v;
+                  const selCls = isSel ? (" sel-" + op.risk) : "";
+                  return '<button type="button" class="clar-btn' + selCls + '" data-cl-item="' + it.id + '" data-cl-q="' + cq.id + '" data-cl-v="' + op.v + '">' + esc(op.t) + '</button>';
+                }).join("") + '</div></div>';
+            }).join("") + '</div>'
+          : '';
         return '<div class="cr-item">' +
-          '<div><strong>' + esc(it.short) + '</strong> <span class="cr-badge">' + esc(it.choiceLabel) + ' · ' + it.score + '%</span></div>' +
-          '<div class="pill-toggle">' +
-            '<button type="button" data-cr-id="' + it.id + '" data-cr-val="0" class="' + (!it.craving ? "active-ok" : "") + '">Контролирую</button>' +
-            '<button type="button" data-cr-id="' + it.id + '" data-cr-val="1" class="' + (it.craving ? "active-crave" : "") + '">Тяга / трудно остановиться</button>' +
+          '<div class="cr-head">' +
+            '<div><strong>' + esc(it.short) + '</strong> <span class="cr-badge">' + esc(it.choiceLabel) + ' · ' + it.score + '%</span></div>' +
+            '<div class="pill-toggle">' +
+              '<button type="button" data-cr-id="' + it.id + '" data-cr-val="0" class="' + (!it.craving ? "active-ok" : "") + '">Контролирую</button>' +
+              '<button type="button" data-cr-id="' + it.id + '" data-cr-val="1" class="' + (it.craving ? "active-crave" : "") + '">Ощущаю тягу или трудно остановиться</button>' +
+            '</div>' +
           '</div>' +
+          clarHtml +
         '</div>';
       }).join("");
+
       crList.querySelectorAll("[data-cr-id]").forEach(function (btn) {
         btn.addEventListener("click", function () {
           const id = btn.getAttribute("data-cr-id");
-          const val = btn.getAttribute("data-cr-val") === "1";
-          cravings[id] = val;
-          const updated = computeAddictionsResult(activeItems, answers, cravings, res.durationMs, res.mode);
+          cravings[id] = btn.getAttribute("data-cr-val") === "1";
+          const updated = computeAddictionsResult(activeItems, answers, cravings, res.durationMs, res.mode, clarifiers);
           updated.date = res.date;
           persistHistory(updated, true);
-          renderResult(updated, true);
+          renderResult(updated);
+        });
+      });
+
+      crList.querySelectorAll("[data-cl-item]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          const itemId = btn.getAttribute("data-cl-item");
+          const qId = btn.getAttribute("data-cl-q");
+          const val = btn.getAttribute("data-cl-v");
+          if (!clarifiers[itemId]) clarifiers[itemId] = {};
+          clarifiers[itemId][qId] = val;
+          const updated = computeAddictionsResult(activeItems, answers, cravings, res.durationMs, res.mode, clarifiers);
+          updated.date = res.date;
+          persistHistory(updated, true);
+          renderResult(updated);
         });
       });
     }
 
-    // Status groups: Remission >3y, Never, Residual
+    renderConsequences(res);
+
     const chipify = function (arr, emptyMsg) {
       if (!arr.length) return '<span style="color:var(--muted);font-size:13px">' + emptyMsg + '</span>';
       return '<div class="tag-list">' + arr.map(function (x) { return '<span class="tag-chip">' + esc(x.short) + '</span>'; }).join("") + '</div>';
     };
     $("statusGroupsCard").innerHTML =
       '<div style="display:grid;gap:12px">' +
-        '<div><strong style="color:var(--accent)">✓ Ремиссия / вне привычки более 3 лет (' + res.remissionItems.length + ')</strong>' + chipify(res.remissionItems, "Нет отмеченных пунктов") + '</div>' +
-        '<div><strong style="color:var(--info)">○ Никогда не было такого опыта (' + res.neverItems.length + ')</strong>' + chipify(res.neverItems, "Нет отмеченных пунктов") + '</div>' +
-        '<div><strong style="color:var(--muted)">◇ Пропущено · Остаток / UNKNOWN (' + res.skippedItems.length + ')</strong>' + chipify(res.skippedItems, "Все пункты оценены (Остаток = 0)") + '</div>' +
+        '<div><strong style="color:var(--accent)">Ремиссия: вне привычки более трёх лет (' + res.remissionItems.length + ')</strong>' + chipify(res.remissionItems, "Нет отмеченных пунктов") + '</div>' +
+        '<div><strong style="color:var(--info)">Никогда не было такого опыта (' + res.neverItems.length + ')</strong>' + chipify(res.neverItems, "Нет отмеченных пунктов") + '</div>' +
+        '<div><strong style="color:var(--muted)">Пропущенные вопросы: отсутствующие данные (' + res.skippedItems.length + ')</strong>' + chipify(res.skippedItems, "Все пункты оценены") + '</div>' +
       '</div>';
 
     const cravingNames = res.topHabits.filter(function (x) { return x.craving; }).map(function (x) { return x.short; });
@@ -737,20 +1227,19 @@ html[data-psy-theme="light"] .cl-bar{background:#dcece4!important}
     $("interpretBox").innerHTML =
       '<strong>Сводка профиля:</strong> ' + esc(res.profile) + '.' +
       (res.leadCluster && res.leadCluster.share > 0 ? '<br><strong>Ведущий кластер регулярной нагрузки:</strong> ' + esc(res.leadCluster.name) + ' (' + res.leadCluster.share.toFixed(1) + '% доли).' : '') +
-      (topNames.length ? '<br><strong>Самые регулярные контакты:</strong> ' + esc(topNames.join(", ")) + '.' : '') +
-      (cravingNames.length ? '<br><strong>Точки субъективной тяги (приоритет внимания):</strong> ' + esc(cravingNames.join(", ")) + ' — попробуйте 7-дневный эксперимент осознанной паузы по одному пункту за раз.' : '') +
-      '<br><small><strong>Важно:</strong> методика не ставит диагноз аддикции или расстройства. При химических зависимостях (алкоголь, никотин, препараты) или потере контроля над поведением безопаснее и эффективнее опираться на врача-нарколога, психотерапевта или группы поддержки.</small>';
+      (topNames.length ? '<br><strong>Наиболее регулярные контакты:</strong> ' + esc(topNames.join(", ")) + '.' : '') +
+      (cravingNames.length ? '<br><strong>Точки субъективной тяги (приоритет внимания):</strong> ' + esc(cravingNames.join(", ")) + ' — полезно обсудить эти пункты со специалистом или провести бережный 7-дневный эксперимент осознанной паузы по одному пункту за раз.' : '') +
+      '<br><small><strong>Важное методологическое уточнение:</strong> опросник не является клиническим диагнозом. При химических зависимостях (этанол, табак и никотин, препараты без назначения) или выраженной потере контроля над поведением наиболее безопасна и результативна очная поддержка врача-нарколога, психотерапевта или клинического психолога.</small>';
 
-    if (!isUpdate) renderHistory();
-    else renderHistory();
+    renderHistory();
   }
 
   function finishTest() {
     stopClock();
-    const res = computeAddictionsResult(activeItems, answers, cravings, getElapsedMs(), mode);
+    const res = computeAddictionsResult(activeItems, answers, cravings, getElapsedMs(), mode, clarifiers);
     try { localStorage.removeItem(DRAFT_KEY); } catch (e) {}
     persistHistory(res, false);
-    renderResult(res, false);
+    renderResult(res);
   }
 
   function exportReport(format) {
@@ -760,22 +1249,29 @@ html[data-psy-theme="light"] .cl-bar{background:#dcece4!important}
     const metrics = lastResult.clusters.map(function (c) {
       return {
         label: c.name,
-        value: c.share.toFixed(1) + "% доли · ср. " + (c.intensity === null ? "Остаток" : c.intensity + "%"),
+        value: c.share.toFixed(1) + "% доли · средняя частота " + (c.intensity === null ? "без оценки" : c.intensity + "%"),
         pct: c.intensity === null ? 0 : c.intensity
       };
     });
+    const clarNotes = [];
+    lastResult.topHabits.slice(0, 5).forEach(function (it) {
+      if (it.clarifier && it.clarifier.notes.length) {
+        clarNotes.push(it.short + ": " + it.clarifier.notes.map(function (n) { return n.answer; }).join("; "));
+      }
+    });
     const notes = [
-      "Индекс частоты привычек: " + (lastResult.overallPct === null ? "Остаток" : lastResult.overallPct + "%") + " · Режим: " + (lastResult.mode === "quick12" ? "12 ключевых" : "24 фактора") + " · Время: " + lastResult.durationClock,
-      "Высокая частота: " + lastResult.highFreqCount + " · Отмечена тяга: " + lastResult.cravingCount + " · Вне привычки >3 лет: " + lastResult.remissionCount + " · Нет опыта: " + lastResult.neverCount + " · Остаток: " + lastResult.unkCount,
-      "Топ-факторы: " + (lastResult.topHabits.slice(0, 6).map(function (x) { return x.short + " (" + x.choiceLabel + (x.craving ? ", тяга" : "") + ")"; }).join(", ") || "нет регулярных"),
-      "Reality = Model + Residual · UNKNOWN != ABSENT · Не диагноз · 100% локально"
+      "Индекс частоты привычек: " + (lastResult.overallPct === null ? "без оценки" : lastResult.overallPct + "%") + " · Режим: " + (lastResult.mode === "quick12" ? "12 ключевых факторов" : "24 фактора") + " · Время: " + lastResult.durationClock,
+      "Высокая частота: " + lastResult.highFreqCount + " · Отмечена тяга: " + lastResult.cravingCount + " · Вне привычки более трёх лет: " + lastResult.remissionCount + " · Нет опыта: " + lastResult.neverCount + " · Пропущено: " + lastResult.unkCount,
+      "Ведущие факторы: " + (lastResult.topHabits.slice(0, 6).map(function (x) { return x.short + " (" + x.choiceLabel + (x.craving ? ", тяга" : "") + ")"; }).join(", ") || "нет регулярных")
     ];
+    if (clarNotes.length) notes.push("Уточняющие ответы: " + clarNotes.join(" | "));
+    notes.push("Скрининговый инструмент самонаблюдения; не является клиническим диагнозом. Все данные хранятся локально.");
     const opts = {
       title: "Карта зависимостей и регулярных привычек",
       subtitle: lastResult.profile,
       charts: [
-        { el: pieEl, caption: "Доля по 4 кластерам (100%)" },
-        { el: barEl, caption: "Интенсивность частоты по факторам (0–100%)" }
+        { el: pieEl, caption: "Доля по четырём кластерам (в процентах)" },
+        { el: barEl, caption: "Интенсивность частоты по факторам (от 0 до 100 процентов)" }
       ],
       metrics: metrics,
       notes: notes,
@@ -796,7 +1292,10 @@ html[data-psy-theme="light"] .cl-bar{background:#dcece4!important}
     setTimeout(function () { URL.revokeObjectURL(url); a.remove(); }, 200);
   }
 
-  // Wire controls
+  const refHtml = buildReferenceCatalogHtml();
+  if ($("introRefBody")) $("introRefBody").innerHTML = refHtml;
+  if ($("resultRefBody")) $("resultRefBody").innerHTML = refHtml;
+
   const draft = readJson(DRAFT_KEY, null);
   if (draft && draft.answers && Object.keys(draft.answers).length) {
     $("resumeDraftBtn").hidden = false;
@@ -820,11 +1319,14 @@ html[data-psy-theme="light"] .cl-bar{background:#dcece4!important}
 
   $("csvBtn").addEventListener("click", function () {
     if (!lastResult) return;
-    const rows = [["Фактор", "Кластер", "Ответ", "Индекс частоты %", "Субъективная тяга"]];
+    const rows = [["Фактор", "Кластер", "Ответ", "Индекс частоты %", "Субъективная тяга", "Уточняющие ответы"]];
     lastResult.items.forEach(function (it) {
-      rows.push([it.short, clusterMeta(it.cluster).name, it.choiceLabel, it.score === null ? "UNKNOWN" : it.score, it.craving ? "Да" : "Нет"]);
+      const clarStr = it.clarifier && it.clarifier.notes.length
+        ? it.clarifier.notes.map(function (n) { return n.q + " — " + n.answer; }).join(" | ")
+        : "";
+      rows.push([it.short, clusterMeta(it.cluster).name, it.choiceLabel, it.score === null ? "Нет данных" : it.score, it.craving ? "Да" : "Нет", clarStr]);
     });
-    rows.push(["Время прохождения", lastResult.durationClock, "", lastResult.overallPct === null ? "UNKNOWN" : lastResult.overallPct, ""]);
+    rows.push(["Время прохождения", lastResult.durationClock, "", lastResult.overallPct === null ? "Нет данных" : lastResult.overallPct, "", ""]);
     const csv = "\uFEFF" + rows.map(function (r) {
       return r.map(function (v) { return '"' + String(v).replace(/"/g, '""') + '"'; }).join(";");
     }).join("\n");
@@ -834,11 +1336,12 @@ html[data-psy-theme="light"] .cl-bar{background:#dcece4!important}
   $("jsonBtn").addEventListener("click", function () {
     if (!lastResult) return;
     const payload = {
-      schema: "psy-addictions-habits-v1",
+      schema: "psy-addictions-habits-v2",
       exportedAt: new Date().toISOString(),
       result: lastResult,
       answers: answers,
-      cravings: cravings
+      cravings: cravings,
+      clarifiers: clarifiers
     };
     downloadFile("addictions-habits-" + new Date().toISOString().slice(0, 10) + ".json", JSON.stringify(payload, null, 2), "application/json");
   });
@@ -850,15 +1353,16 @@ html[data-psy-theme="light"] .cl-bar{background:#dcece4!important}
     reader.onload = function () {
       try {
         const parsed = JSON.parse(String(reader.result || ""));
-        if (!parsed || parsed.schema !== "psy-addictions-habits-v1" || !parsed.answers) return;
+        if (!parsed || (parsed.schema !== "psy-addictions-habits-v1" && parsed.schema !== "psy-addictions-habits-v2") || !parsed.answers) return;
         mode = (parsed.result && parsed.result.mode) || "full24";
         activeItems = mode === "quick12" ? ITEMS.filter(function (i) { return i.core; }) : ITEMS.slice();
         answers = parsed.answers || {};
         cravings = parsed.cravings || {};
+        clarifiers = parsed.clarifiers || {};
         const dur = parsed.result ? parsed.result.durationMs : 0;
-        const res = computeAddictionsResult(activeItems, answers, cravings, dur, mode);
+        const res = computeAddictionsResult(activeItems, answers, cravings, dur, mode, clarifiers);
         persistHistory(res, false);
-        renderResult(res, false);
+        renderResult(res);
       } catch (err) {}
     };
     reader.readAsText(file);
@@ -872,6 +1376,15 @@ html[data-psy-theme="light"] .cl-bar{background:#dcece4!important}
       if (ch) selectChoice(ch.id);
     }
   });
+
+  if (typeof MutationObserver !== "undefined") {
+    new MutationObserver(function () {
+      if (lastResult && !$("resultBox").hidden) {
+        $("pieWrap").innerHTML = renderPieSvg(lastResult);
+        $("barWrap").innerHTML = renderBarsSvg(lastResult);
+      }
+    }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-psy-theme", "data-theme"] });
+  }
 })(typeof window !== "undefined" ? window : globalThis);
 </script>
 <script defer src="../../assets/psy-menu.js?v=1"></script>

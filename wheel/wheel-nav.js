@@ -62,14 +62,14 @@
         { label: "Архитектура решений", path: "psychology/decision-biases/", cat: "psy", tags: "решения выбор эвристики премортем", keys: ["psy_decision_biases_hist_v1"] },
         { label: "Ритм восстановления и сна", path: "psychology/sleep-recovery/", cat: "psy", tags: "сон восстановление экраны", keys: ["psy_sleep_recovery_hist_v1"] },
         { label: "Компас диалога и обратной связи", path: "psychology/communication-compass/", cat: "psy", tags: "диалог эмпатия обратная связь", keys: ["psy_comm_compass_hist_v1"] },
-        { label: "Мотивация по Герчикову (совр., %)", path: "psychology/gerchikov-modern/", cat: "psy", tags: "герчиков мотивация проценты круговая диаграмма", keys: ["psy_gerchikov_modern_hist_v1"] },
-        { label: "Формула темперамента Белова (совр., %)", path: "psychology/belov-modern/", cat: "psy", tags: "белов темперамент формула проценты диаграмма", keys: ["psy_belov_modern_hist_v1"] },
+        { label: "Мотивация по Герчикову (современная редакция, проценты)", path: "psychology/gerchikov-modern/", cat: "psy", tags: "герчиков мотивация проценты круговая диаграмма", keys: ["psy_gerchikov_modern_hist_v1"] },
+        { label: "Формула темперамента Белова (современная редакция, проценты)", path: "psychology/belov-modern/", cat: "psy", tags: "белов темперамент формула проценты диаграмма", keys: ["psy_belov_modern_hist_v1"] },
         { label: "Профиль психотипов (8 радикалов)", path: "psychology/psychotypes/", cat: "psy", tags: "психотипы радикалы характер диаграмма", keys: ["psy_psychotypes_hist_v1"] },
         { label: "Ригидность и гибкость мышления", path: "psychology/cognitive-rigidity/", cat: "psy", tags: "ригидность гибкость мышление установки", keys: ["psy_cog_rigidity_hist_v1"] },
         { label: "Синдром самозванца и компетентность", path: "psychology/impostor-calibration/", cat: "psy", tags: "самозванец компетентность перфекционизм", keys: ["psy_impostor_hist_v1"] },
         { label: "Локус контроля и зона влияния", path: "psychology/locus-control/", cat: "psy", tags: "локус контроля интернальность экстернальность", keys: ["psy_locus_hist_v1"] },
         { label: "Карта триггеров стресса и тела", path: "psychology/stress-triggers/", cat: "psy", tags: "стресс триггеры тело стабилизация", keys: ["psy_stress_triggers_hist_v1"] },
-        { label: "Профиль перфекционизма (адаптивный vs дезадаптивный)", path: "psychology/perfectionism-profile/", cat: "psy", tags: "перфекционизм стандарты страх ошибки критика идеальность", keys: ["psy_perfectionism_hist_v1"] },
+        { label: "Профиль перфекционизма (адаптивный и дезадаптивный)", path: "psychology/perfectionism-profile/", cat: "psy", tags: "перфекционизм стандарты страх ошибки критика идеальность", keys: ["psy_perfectionism_hist_v1"] },
         { label: "Исполнительные функции и рабочая память", path: "psychology/attention-executive/", cat: "psy", tags: "внимание исполнительные функции память фокус планирование", keys: ["psy_exec_func_hist_v1"] },
         { label: "Критическое мышление и информационная гигиена", path: "psychology/critical-thinking/", cat: "psy", tags: "критическое мышление факты источники манипуляции аргументы", keys: ["psy_crit_think_hist_v1"] },
         { label: "Метапознание и стратегии обучения", path: "psychology/learning-styles/", cat: "psy", tags: "обучение метапознание память учёба конспекты практика", keys: ["psy_learning_meta_hist_v1"] },
@@ -79,19 +79,19 @@
         { label: "Цифровая гигиена и дофаминовая нагрузка", path: "psychology/digital-wellbeing/", cat: "psy", tags: "цифровая гигиена телефон дофамин скроллинг экран fomo соцсети", keys: ["psy_digital_well_hist_v1"] },
         { label: "Архитектура привычек и автоматизмов", path: "psychology/habit-architecture/", cat: "psy", tags: "привычки дисциплина автоматизмы триггеры система срывы", keys: ["psy_habit_arch_hist_v1"] },
         { label: "Хронотип и суточные окна продуктивности", path: "psychology/chronotype-energy/", cat: "psy", tags: "хронотип энергия жаворонок сова биоритмы продуктивность расписание", keys: ["psy_chronotype_hist_v1"] },
-        { label: "Самосострадание vs внутренний критик (К. Нефф)", path: "psychology/self-compassion/", cat: "psy", tags: "самосострадание самокритик поддержка доброта нефф принятие", keys: ["psy_self_compassion_hist_v1"] },
-        { label: "Временная перспектива (Ф. Зимбардо, совр.)", path: "psychology/time-perspective/", cat: "psy", tags: "временная перспектива зимбардо прошлое настоящее будущее баланс", keys: ["psy_time_persp_hist_v1"] },
+        { label: "Самосострадание и внутренний критик (К. Нефф)", path: "psychology/self-compassion/", cat: "psy", tags: "самосострадание самокритик поддержка доброта нефф принятие", keys: ["psy_self_compassion_hist_v1"] },
+        { label: "Временная перспектива (методика Ф. Зимбардо)", path: "psychology/time-perspective/", cat: "psy", tags: "временная перспектива зимбардо прошлое настоящее будущее баланс", keys: ["psy_time_persp_hist_v1"] },
         { label: "Поток и вовлечённость в деятельность", path: "psychology/flow-engagement/", cat: "psy", tags: "поток вовлечённость чиксентмихайи интерес вдохновение процесс", keys: ["psy_flow_eng_hist_v1"] },
         { label: "Ассертивность и уверенная коммуникация", path: "psychology/assertiveness-rights/", cat: "psy", tags: "ассертивность уверенность границы отказ нет просьба критика", keys: ["psy_assertiveness_hist_v1"] },
         { label: "Психологическая безопасность и доверие в команде", path: "psychology/trust-safety/", cat: "psy", tags: "психологическая безопасность доверие команда открытость ошибки коллектив", keys: ["psy_trust_safety_hist_v1"] },
         { label: "Контуры эмпатии и защита от эмоционального заражения", path: "psychology/empathy-contours/", cat: "psy", tags: "эмпатия сопереживание границы заражение понимание забота", keys: ["psy_empathy_hist_v1"] },
-        { label: "Социальная батарейка и баланс интро-/экстраверсии", path: "psychology/social-energy/", cat: "psy", tags: "социальная батарейка интроверсия экстраверсия общение уединение", keys: ["psy_social_energy_hist_v1"] },
+        { label: "Социальная батарейка и баланс интроверсии и экстраверсии", path: "psychology/social-energy/", cat: "psy", tags: "социальная батарейка интроверсия экстраверсия общение уединение", keys: ["psy_social_energy_hist_v1"] },
         { label: "Устойчивость к манипуляциям и газлайтингу", path: "psychology/manipulation-shield/", cat: "psy", tags: "манипуляции газлайтинг давление вина границы защита факты", keys: ["psy_manip_shield_hist_v1"] },
         { label: "Языки заботы, поддержки и признания", path: "psychology/love-care-languages/", cat: "psy", tags: "языки любви забота поддержка близость признание внимание время", keys: ["psy_care_lang_hist_v1"] },
         { label: "Переговорный профиль и поиск взаимовыгодных решений", path: "psychology/negotiation-style/", cat: "psy", tags: "переговоры сделки win-win интересы позиция аргументация", keys: ["psy_negotiation_hist_v1"] },
         { label: "Якоря карьеры (Э. Шейн, современная редакция)", path: "psychology/career-anchors/", cat: "psy", tags: "якоря карьеры шейн карьера профессия автономия управление стабильность", keys: ["psy_career_anchors_hist_v1"] },
         { label: "Современные стили лидерства и влияния", path: "psychology/leadership-styles/", cat: "psy", tags: "лидерство управление стиль влияния команда коучинг визионер", keys: ["psy_leadership_hist_v1"] },
-        { label: "Командные роли (в традиции Белбина, совр.)", path: "psychology/team-roles/", cat: "psy", tags: "командные роли белбин команда генератор аналитик координатор реализатор", keys: ["psy_team_roles_hist_v1"] },
+        { label: "Командные роли (в традиции М. Белбина)", path: "psychology/team-roles/", cat: "psy", tags: "командные роли белбин команда генератор аналитик координатор реализатор", keys: ["psy_team_roles_hist_v1"] },
         { label: "Самоэффективность и агентность (А. Бандура)", path: "psychology/self-efficacy/", cat: "psy", tags: "самоэффективность агентность бандура уверенность преодоление инициатива", keys: ["psy_self_efficacy_hist_v1"] },
         { label: "Осмысленность жизни и горизонт целей", path: "psychology/meaning-purpose/", cat: "psy", tags: "смысл жизни цели франкл предназначение вклад горизонт", keys: ["psy_meaning_hist_v1"] },
         { label: "Готовность к переменам и навигация переходов", path: "psychology/change-readiness/", cat: "psy", tags: "перемены адаптация переходы гибкость трансформация кризис", keys: ["psy_change_ready_hist_v1"] },
@@ -141,17 +141,17 @@
         { label: "Профиль ранних схем (Дж. Янг · 5 доменов)", path: "psychology/young-schemas/", cat: "psy", tags: "янг схемы схематерапия домены", keys: ["psy_young_schemas_hist_v1"] },
         { label: "Межличностный октант (Т. Лири · 8 стилей)", path: "psychology/leary-interpersonal/", cat: "psy", tags: "лири октант межличностный отношения", keys: ["psy_leary_octant_hist_v1"] },
         { label: "Карта зависимостей и привычек (24 фактора)", path: "psychology/addictions-habits/", cat: "psy", tags: "зависимость зависимости аддикции привычки алкоголь никотин кофе чай сахар мясо соцсети игры секс порно шопинг", keys: ["psy_addictions_hist_v1"] },
-        { label: "Структура ↔ Вайб (SV-14): программирование и вайбкодинг", path: "psychology/vibecoding-vs-classic/", cat: "psy", tags: "вайбкодинг вайбкодер вайб vibecoding программирование классическое код архитектура разработчик ии найм sv14", keys: ["psy_vibecoding_classic_v1"] },
-        { label: "Кто Я? · Разобуславливание субъекта восприятия (Если → То)", path: "psychology/subject-deconditioning/", cat: "psy", tags: "кто я разобуславливание субъект восприятия роль тело имя коучинг ветвление если то бумага", keys: ["psy_subject_decond_v1"] },
-        { label: "Зеркало убеждений и автопилота · Если → То (Шаг 2)", path: "psychology/belief-deconditioning/", cat: "psy", tags: "убеждения автопилот сценарии должен страх оценки пауза авторство выбор разобуславливание коучинг ветвление если то бумага", keys: ["psy_belief_decond_v1"] },
-        { label: "Соавтор реальности · Если → То (Шаг 3 · созидание)", path: "psychology/reality-coauthor/", cat: "psy", tags: "соавтор реальности созидание мечта масштаб звезда вклада позитивный мир отношения творчество энергия коучинг ветвление если то бумага", keys: ["psy_reality_coauthor_v1"] },
-        { label: "Центр трилогии «Если → То» · Единая PDF-тетрадь (98 вопр.)", path: "psychology/deconditioning-hub/", cat: "psy", tags: "трилогия центр тетрадь разобуславливание соавтор убеждения кто я pdf бумага", keys: ["psy_subject_decond_v1", "psy_belief_decond_v1", "psy_reality_coauthor_v1"] },
-        { label: "OCAI · Профиль организационной культуры (Сейчас vs Желаемое)", path: "psychology/ocai-culture/", cat: "psy", tags: "оргдиагностика организационная культура ocai камерон куинн клан адхократия рынок иерархия hr", keys: ["psy_ocai_culture_v1"] },
+        { label: "Структура и Вайб (SV-14): программирование и вайбкодинг", path: "psychology/vibecoding-vs-classic/", cat: "psy", tags: "вайбкодинг вайбкодер вайб vibecoding программирование классическое код архитектура разработчик ии найм sv14", keys: ["psy_vibecoding_classic_v1"] },
+        { label: "Кто Я? · Разобуславливание субъекта восприятия (диалог «Если — То»)", path: "psychology/subject-deconditioning/", cat: "psy", tags: "кто я разобуславливание субъект восприятия роль тело имя коучинг ветвление если то бумага", keys: ["psy_subject_decond_v1"] },
+        { label: "Зеркало убеждений и автопилота · Шаг 2 (диалог «Если — То»)", path: "psychology/belief-deconditioning/", cat: "psy", tags: "убеждения автопилот сценарии должен страх оценки пауза авторство выбор разобуславливание коучинг ветвление если то бумага", keys: ["psy_belief_decond_v1"] },
+        { label: "Соавтор реальности · Шаг 3 (созидание, диалог «Если — То»)", path: "psychology/reality-coauthor/", cat: "psy", tags: "соавтор реальности созидание мечта масштаб звезда вклада позитивный мир отношения творчество энергия коучинг ветвление если то бумага", keys: ["psy_reality_coauthor_v1"] },
+        { label: "Центр трилогии «Если — То» · Единая PDF-тетрадь (98 вопросов)", path: "psychology/deconditioning-hub/", cat: "psy", tags: "трилогия центр тетрадь разобуславливание соавтор убеждения кто я pdf бумага", keys: ["psy_subject_decond_v1", "psy_belief_decond_v1", "psy_reality_coauthor_v1"] },
+        { label: "OCAI · Профиль организационной культуры (текущая и желаемая)", path: "psychology/ocai-culture/", cat: "psy", tags: "оргдиагностика организационная культура ocai камерон куинн клан адхократия рынок иерархия hr", keys: ["psy_ocai_culture_v1"] },
         { label: "Управленческий код PAEI (И. Адизес · % и формула)", path: "psychology/adizes-paei/", cat: "psy", tags: "оргдиагностика адизес paei управленческий код менеджмент руководитель команда hr", keys: ["psy_adizes_paei_v1"] },
         { label: "5 пороков команды (П. Ленсиони · пирамида здоровья)", path: "psychology/lencioni-dysfunctions/", cat: "psy", tags: "оргдиагностика ленсиони пороки команды дисфункции доверие конфликт пирамида hr", keys: ["psy_lencioni_team_v1"] },
         { label: "Индекс вовлечённости и оргклимата (Q12+ и eNPS)", path: "psychology/gallup-q12-engagement/", cat: "psy", tags: "оргдиагностика вовлечённость gallup q12 enps оргклимат климат лояльность hr", keys: ["psy_gallup_q12_v1"] },
         { label: "QA-проверка публикации", path: "psychology/qa.html", cat: "psy", tags: "qa проверка тесты статус" },
-        { label: "Все 100+ методик в каталоге →", path: "psychology/", cat: "psy", tags: "каталог все методики проективные тренажёры" }
+        { label: "Все 100+ методик в каталоге —", path: "psychology/", cat: "psy", tags: "каталог все методики проективные тренажёры" }
       ]
     }
   ];
@@ -677,6 +677,23 @@
     };
 
     mountWheelExport(baseHref);
+
+    if (typeof document !== "undefined") {
+      if (root.PsyTheory && typeof root.PsyTheory.mountTheory === "function") {
+        root.PsyTheory.mountTheory();
+      } else if (!document.getElementById("psy-theory-loader")) {
+        var ths = document.createElement("script");
+        ths.id = "psy-theory-loader";
+        ths.src = new URL("assets/psy-theory.js?v=1", baseHref).href;
+        ths.onload = function () {
+          if (root.PsyTheory && typeof root.PsyTheory.mountTheory === "function") {
+            root.PsyTheory.mountTheory();
+          }
+        };
+        document.head.appendChild(ths);
+      }
+    }
+
   }
 
   if (typeof module !== "undefined" && module.exports) {

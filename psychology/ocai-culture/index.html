@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#081217">
-<meta name="description" content="Организационная психодиагностика OCAI (К. Камерон, Р. Куинн): 6 измерений культуры, 4 типа (Клан, Адхократия, Рынок, Иерархия), сравнение «Сейчас vs Желаемое», SVG-диаграмма конкурирующих ценностей и экспорт PDF/PNG/CSV/JSON.">
-<title>OCAI · Профиль организационной культуры (Сейчас vs Желаемое) · YUGATNEO / PSY-TOOLS</title>
+<meta name="description" content="Организационная психодиагностика OCAI (К. Камерон, Р. Куинн): 6 измерений культуры, 4 типа (Клан, Адхократия, Рынок, Иерархия), сравнение «текущая и желаемая», SVG-диаграмма конкурирующих ценностей и экспорт PDF/PNG/CSV/JSON.">
+<title>OCAI · Профиль организационной культуры (текущая и желаемая) · YUGATNEO / PSY-TOOLS</title>
 <link rel="stylesheet" href="../../assets/yugatneo-theme.css?v=1">
 <style>
 :root{color-scheme:dark;--bg:#071116;--panel:#0f1e26;--panel2:#152933;--line:#264554;--text:#edf6fa;--muted:#9cb7c4;--accent:#38d39f;--warm:#f6be62;--clan:#34d399;--adhoc:#c084fc;--market:#f59e0b;--hier:#60a5fa;--danger:#f87171}
@@ -77,14 +77,14 @@ h1{font-size:clamp(24px,4.4vw,37px);line-height:1.15;margin:6px 0 10px;letter-sp
     <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:6px">
       <span class="pill">Организационная психодиагностика</span>
       <span class="pill">OCAI · К. Камерон &amp; Р. Куинн</span>
-      <span class="pill">6 измерений · Сейчас vs Желаемое · PDF/PNG</span>
+      <span class="pill">6 измерений · текущая и желаемая · PDF/PNG</span>
     </div>
     <h1>Профиль организационной культуры (OCAI)</h1>
     <p class="lead">Рамочная модель конкурирующих ценностей для диагностики культуры компании или отдела. Распределите по <strong>100 баллов</strong> между 4 утверждениями (A, B, C, D) в каждом из 6 измерений — отдельно для <strong>«Сейчас»</strong> и <strong>«Желаемое через 1–3 года»</strong>. Любое измерение, по которому недостаточно данных, можно пометить как <strong>«Остаток (Н/Д)»</strong>.</p>
     <div class="meta-row no-print">
       <input type="text" id="orgNameInput" placeholder="Компания / команда (например: Продуктовый отдел · Q4)">
       <div class="controls">
-        <button type="button" class="btn sm" id="presetStartupBtn">Пример: Стартап → Масштаб</button>
+        <button type="button" class="btn sm" id="presetStartupBtn">Пример: Стартап — Масштаб</button>
         <button type="button" class="btn sm" id="presetCorpBtn">Пример: Корпорация → Agile</button>
         <button type="button" class="btn sm" id="resetBtn">Сбросить (25/25/25/25)</button>
       </div>
@@ -143,7 +143,7 @@ h1{font-size:clamp(24px,4.4vw,37px);line-height:1.15;margin:6px 0 10px;letter-sp
     <div class="hist-list" id="histList"></div>
   </section>
 
-  <p class="footer-note">Локальное хранение · 0 внешних сетевых запросов · Reality = Model + Residual (UNKNOWN ≠ ABSENT) · YUGATNEO / PSY-TOOLS</p>
+  <p class="footer-note">Локальное хранение · 0 внешних сетевых запросов · Методический принцип открытых границ модели (пропущенные пункты не приравниваются к нулю) · YUGATNEO / PSY-TOOLS</p>
 </main>
 
 <script>
@@ -563,7 +563,7 @@ h1{font-size:clamp(24px,4.4vw,37px);line-height:1.15;margin:6px 0 10px;letter-sp
       return '<div class="quad-box">' +
         '<strong style="color:' + q.color + '">' + esc(q.name) + '</strong>' +
         '<div style="font-size:12px;color:var(--muted);margin:2px 0 6px">' + esc(q.axis) + '</div>' +
-        '<div style="font-family:ui-monospace,monospace;font-size:13.5px;margin-bottom:6px">Сейчас: <strong>' + (n === null ? "Н/Д" : n) + '</strong> · Желаемое: <strong>' + (p === null ? "Н/Д" : p) + '</strong> · Δ ' + dTxt + '</div>' +
+        '<div style="font-family:ui-monospace,monospace;font-size:13.5px;margin-bottom:6px">Сейчас: <strong>' + (n === null ? "нет данных" : n) + '</strong> · Желаемое: <strong>' + (p === null ? "нет данных" : p) + '</strong> · Δ ' + dTxt + '</div>' +
         '<p style="margin:0 0 5px">' + esc(q.desc) + '</p>' +
         '<small style="color:var(--muted)">' + esc(q.risk) + '</small>' +
       "</div>";
@@ -634,14 +634,14 @@ h1{font-size:clamp(24px,4.4vw,37px);line-height:1.15;margin:6px 0 10px;letter-sp
     const res = computeOcai(state);
     return {
       title: "OCAI · Профиль организационной культуры" + (orgName ? (" — " + orgName) : ""),
-      subtitle: "Модель конкурирующих ценностей (Сейчас vs Желаемое) · " + new Date().toLocaleDateString("ru-RU"),
+      subtitle: "Модель конкурирующих ценностей (текущая и желаемая) · " + new Date().toLocaleDateString("ru-RU"),
       filename: "ocai-culture-profile",
       chartSelector: "#ocaiChartSvg",
       extraCharts: ["#ocaiDeltaSvg"],
       metrics: QUADS.map(function (q) {
         return {
           label: q.name,
-          value: res.ratedCount ? ("Сейчас " + res.now[q.key] + " → Желаемое " + res.pref[q.key] + " (Δ " + (res.delta[q.key] > 0 ? "+" : "") + res.delta[q.key] + ")") : "Остаток"
+          value: res.ratedCount ? ("Сейчас " + res.now[q.key] + " — Желаемое " + res.pref[q.key] + " (Δ " + (res.delta[q.key] > 0 ? "+" : "") + res.delta[q.key] + ")") : "Остаток"
         };
       }).concat([{ label: "Индекс культурного напряжения", value: res.tensionIndex === null ? "Остаток" : (res.tensionIndex + " п.п.") }]),
       notes: [
@@ -649,7 +649,7 @@ h1{font-size:clamp(24px,4.4vw,37px);line-height:1.15;margin:6px 0 10px;letter-sp
         res.dominantNow ? ("Ведущий тип сейчас: " + res.dominantNow.name + " (" + res.now[res.dominantNow.key] + "%)") : "Ведущий тип: Остаток",
         res.dominantPref ? ("Целевой тип: " + res.dominantPref.name + " (" + res.pref[res.dominantPref.key] + "%)") : "Целевой тип: Остаток"
       ],
-      footer: "Reality = Model + Residual · UNKNOWN ≠ ABSENT · YUGATNEO / PSY-TOOLS"
+      footer: "Методический принцип открытых границ модели · пропущенные пункты не приравниваются к нулю · YUGATNEO / PSY-TOOLS"
     };
   }
 
@@ -662,7 +662,7 @@ h1{font-size:clamp(24px,4.4vw,37px);line-height:1.15;margin:6px 0 10px;letter-sp
 
   $("orgNameInput").addEventListener("input", function (e) { orgName = e.target.value.trim(); saveDraft(); });
   $("presetStartupBtn").addEventListener("click", function () {
-    orgName = "Пример: Стартап → Масштабирование";
+    orgName = "Пример: Стартап — Масштабирование";
     $("orgNameInput").value = orgName;
     DIMENSIONS.forEach(function (d) {
       state[d.id] = { residual: false, now: { A: 35, B: 45, C: 15, D: 5 }, pref: { A: 25, B: 30, C: 25, D: 20 } };
