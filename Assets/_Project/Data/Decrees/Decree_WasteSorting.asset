@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0f326019095681048c441be61326ae83, type: 3}
+  m_Name: Decree_WasteSorting
+  m_EditorClassIdentifier: 
+  Id: waste_sorting_media
+  DisplayName: Раздельный сбор мусора + реформа СМИ
+  Description: По всем источникам информации запускается Product Placement раздельного выброса мусора.
+  CostWord: 15
+  DurationSeconds: 180
+  ExclusiveGroup: social
+  ProductionMultiplier: 1
+  PanicDelta: -5
+  LoyaltyDelta: 5
+  EcologyDelta: 10
+  HasMediaPlacement: 1
+  MediaPlacementNote: Product Placement - раздельный выброс мусора во всех медиа.
+  DelayedEcologyPerMinute: 10
+  DelayedPanicPerMinute: -1
+  RiskEventId: waste_sabotage

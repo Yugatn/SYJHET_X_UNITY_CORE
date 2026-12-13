@@ -1,0 +1,26 @@
+{
+  "name": "AmbivalentSolipsism.Tests",
+  "rootNamespace": "AmbivalentSolipsism.Tests",
+  "references": [
+    "AmbivalentSolipsism.Core",
+    "AmbivalentSolipsism.Data",
+    "AmbivalentSolipsism.Strategy",
+    "AmbivalentSolipsism.Stealth",
+    "AmbivalentSolipsism.Reforms"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": true,
+  "precompiledReferences": [
+    "nunit.framework.dll"
+  ],
+  "autoReferenced": false,
+  "defineConstraints": [
+    "UNITY_INCLUDE_TESTS"
+  ],
+  "versionDefines": [],
+  "noEngineReferences": false
+}

@@ -1,0 +1,25 @@
+{
+  "name": "AmbivalentSolipsism.Editor",
+  "rootNamespace": "AmbivalentSolipsism.EditorTools",
+  "references": [
+    "AmbivalentSolipsism.Core",
+    "AmbivalentSolipsism.Data",
+    "AmbivalentSolipsism.Strategy",
+    "AmbivalentSolipsism.UI",
+    "AmbivalentSolipsism.Audio",
+    "Unity.RenderPipelines.Universal.Runtime",
+    "Unity.RenderPipelines.Core.Runtime",
+    "AmbivalentSolipsism.Reforms"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": false,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false
+}

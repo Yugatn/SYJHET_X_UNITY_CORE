@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbef058f534f0667fb63c85d96af9cf5, type: 3}
+  m_Name: Building_Workshop
+  m_EditorClassIdentifier: 
+  Id: workshop
+  DisplayName: Мастерская
+  Description: 
+  GridSize: {x: 1, y: 1}
+  BuildSeconds: 6
+  MaxHealth: 100
+  IsHeadquarters: 0
+  IsUnderground: 0
+  Recipe: {fileID: 11400000, guid: 0f17205fd10d3a22b18c92aa814e60ec, type: 2}
+  Costs:
+  - Resource: {fileID: 11400000, guid: d4d480238daaa24c911d16bcc61ef8db, type: 2}
+    Amount: 35
+  - Resource: {fileID: 11400000, guid: 3576915aaf1fb69dc0a17a6062783b00, type: 2}
+    Amount: 10
+  Production: []
+  Consumption: []
+  ProductionIntervalSeconds: 8
+  IsAirDefense: 0
+  AttackRange: 6
+  AttackDamage: 25
+  AttackIntervalSeconds: 1
+  Color: {r: 0.6, g: 0.9, b: 0.6, a: 1}

@@ -1,0 +1,91 @@
+namespace AmbivalentSolipsism.Core.Services
+{
+    public interface IEconomyService
+    {
+        float Get(string resourceId);
+        bool CanAfford(string resourceId, float amount);
+        void Add(string resourceId, float amount);
+        bool Spend(string resourceId, float amount);
+    }
+
+    public interface IConstructionService
+    {
+        bool TryPlace(string buildingId, int gridX, int gridY);
+        int ConstructedCount { get; }
+    }
+
+    public interface IDecreeService
+    {
+        bool ActivateDecree(string decreeId);
+        string ActiveDecreeId { get; }
+        float ProductionMultiplier { get; }
+    }
+
+    public interface ISpeechService
+    {
+        bool PerformSpeech(string speechId);
+        float Burnout { get; }
+    }
+
+    public interface IGameModeService
+    {
+        GameMode CurrentMode { get; }
+        void SwitchTo(GameMode mode);
+    }
+
+    public interface IPanicService
+    {
+        float Panic { get; }
+    }
+}
+
+namespace AmbivalentSolipsism.Core.Services
+{
+    public interface IPlacementSelectionService
+    {
+        string SelectedBuildingId { get; set; }
+    }
+
+    public interface ISaveGameService
+    {
+        void SaveGame();
+        void LoadGame();
+    }
+}
+
+namespace AmbivalentSolipsism.Core.Services
+{
+    public interface ITaxService
+    {
+        float TaxRate { get; }
+        void SetTaxRate(float rate);
+        void AdjustTax(float delta);
+    }
+}
+
+namespace AmbivalentSolipsism.Core.Services
+{
+    // Слой REFORMS общается со STRATEGY/META только через этот контракт.
+    // Вектор речи передаётся строкой ("Hope"/"Anger"/"Order"/"Survival"),
+    // чтобы CORE не зависел от DATA (SpeechVector живёт в DATA).
+    public interface IReformService
+    {
+        bool EnactReform(string reformId);
+        bool IsActive(string reformId);
+        bool IsEnacting(string reformId);
+        float ProductionMultiplier { get; }
+        int UnexplainedContradictions { get; }
+        bool TryExplainSpeech(string speechVector);
+        bool TryExplainSpeechFor(string speechVector, System.Collections.Generic.IEnumerable<string> reformIds);
+        System.Collections.Generic.IReadOnlyList<string> ActiveReformIds { get; }
+        void Tick(float deltaTime);
+        void RestoreActive(System.Collections.Generic.IEnumerable<string> reformIds);
+    }
+
+    public interface ICognitiveDissonanceService
+    {
+        float Dissonance { get; }
+        void Add(float delta);
+        void Restore(float value);
+    }
+}

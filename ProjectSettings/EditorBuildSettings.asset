@@ -1,0 +1,9 @@
+--- !u!1045 &1
+EditorBuildSettings:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Scenes:
+  - enabled: 1
+    path: Assets/_Project/Scenes/L01_Strategy_Revolution.unity
+    guid: b3049e9c6ab3512f61ceca8a71b521df
+  m_configObjects: {}

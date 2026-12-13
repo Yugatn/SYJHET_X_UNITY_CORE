@@ -1,0 +1,39 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 75fcb3f158ea0303ea80294f7f441a7f, type: 3}
+  m_Name: Reform_Centralization
+  m_EditorClassIdentifier: 
+  Id: reform_centralization
+  DisplayName: Жесткая централизация
+  Branch: 1
+  Philosophy: 0
+  Description: Власть собирается в одних руках ради скорости решений.
+  CostWord: 10
+  CostMetal: 0
+  EnactmentSeconds: 20
+  ProductionMultiplier: 1.15
+  PanicDelta: 5
+  DissonanceOnContradiction: 30
+  Explainability: 30
+  DissonanceDecayBonusPerMinute: 0
+  Requires: []
+  Contradicts:
+  - {fileID: 11400000, guid: 546eb1a29f09a42fc74d8bb18d6a047b, type: 2}
+  ExplanationVector: 2
+  ExplanationLines:
+  - Порядок это не клетка. Это позвоночник, на котором держится страна.
+  - Свобода без позвоночника расползается. Сначала встать.
+  FactionShifts:
+  - FactionId: loyalists
+    Delta: 10
+  - FactionId: radicals
+    Delta: -5

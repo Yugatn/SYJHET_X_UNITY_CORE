@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fd370761d3d354817eec01fca132bb95, type: 3}
+  m_Name: Drone_Scout
+  m_EditorClassIdentifier: 
+  Id: scout_drone
+  DisplayName: Дрон-разведчик
+  Kind: 0
+  MaxHealth: 30
+  Speed: 1.4
+  DamageToHQ: 10
+  DamageResistance: 0
+  BurnDps: 0
+  BurnDurationSeconds: 0
+  BuildingDamage: 0
+  Reward:
+  - Resource: {fileID: 11400000, guid: d4d480238daaa24c911d16bcc61ef8db, type: 2}
+    Amount: 5
+  Color: {r: 0.9, g: 0.3, b: 0.3, a: 1}

@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3584973fd23dc73facf26e2628fd4d84, type: 3}
+  m_Name: StealthSettings
+  m_EditorClassIdentifier: 
+  WalkSpeed: 3
+  RunSpeed: 5.5
+  SneakSpeed: 1.6
+  CrouchSpeed: 1.8
+  RunNoiseRadius: 5
+  WalkNoiseRadius: 2
+  VisionRange: 5
+  VisionAngle: 70
+  DetectionFillSeconds: 1.2
+  DetectionDecayPerSecond: 0.5
+  PatrolSpeed: 1.8
+  ChaseSpeed: 3.4
+  MaxDistractionItems: 3
+  ReputationStart: 50
+  ReputationStealthPass: 5
+  ReputationZoneClear: 10
+  ReputationFight: -10
+  ReputationFlee: -20
+  ReputationDoubleBonusThreshold: 80
+  ReputationFailThreshold: 30

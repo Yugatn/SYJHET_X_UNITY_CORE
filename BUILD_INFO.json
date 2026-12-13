@@ -1,0 +1,15 @@
+{
+  "project": "Ambivalent Solipsism",
+  "iteration": "IMP-002",
+  "iteration_type": "improvement",
+  "base_version": "AS_ITER_IMP001",
+  "name": "Word Explanation",
+  "date": "2026-12-12",
+  "unity_version": "6000.0.58f2",
+  "unity_min": "6000.0.58f2",
+  "unity_recommended": "6000.0.65f1+ (LTS 6000.0.x)",
+  "urp": "17 (2D Renderer)",
+  "packages": ["com.unity.inputsystem", "com.unity.render-pipelines.universal", "com.unity.cinemachine", "com.unity.2d.tilemap", "com.unity.addressables"],
+  "entry_scene": "Assets/_Project/Scenes/L01_Strategy_Revolution.unity",
+  "status": "playable_static_checked_unverified_no_unity_in_build_env"
+}

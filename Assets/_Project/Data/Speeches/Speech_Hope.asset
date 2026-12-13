@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aa15b5c72c70fdf377ef7094b664b7b3, type: 3}
+  m_Name: Speech_Hope
+  m_EditorClassIdentifier: 
+  Id: hope
+  DisplayName: Надежда
+  Vector: 0
+  WordGain: 15
+  LoyaltyDelta: 5
+  PanicDelta: -10
+  CooldownSeconds: 30
+  BurnoutGain: 15
+  ExplainsReforms:
+  - {fileID: 11400000, guid: 546eb1a29f09a42fc74d8bb18d6a047b, type: 2}
+  IsAmbivalent: 0
+  SecondaryVector: 2

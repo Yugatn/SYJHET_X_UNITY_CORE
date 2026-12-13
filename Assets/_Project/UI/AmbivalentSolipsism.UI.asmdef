@@ -1,0 +1,19 @@
+{
+  "name": "AmbivalentSolipsism.UI",
+  "rootNamespace": "AmbivalentSolipsism.UI",
+  "references": [
+    "AmbivalentSolipsism.Core",
+    "AmbivalentSolipsism.Data",
+    "Unity.InputSystem",
+    "Unity.ugui"
+  ],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false
+}

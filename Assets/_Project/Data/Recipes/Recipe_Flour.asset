@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9e53a70e4c189d16fd4062746c11d742, type: 3}
+  m_Name: Recipe_Flour
+  m_EditorClassIdentifier: 
+  Id: flour
+  DisplayName: Мука
+  Inputs:
+  - Resource: {fileID: 11400000, guid: ae7d08a86a442540be677635cb847e26, type: 2}
+    Amount: 5
+  Outputs:
+  - Resource: {fileID: 11400000, guid: 4f46f46423f7a2f70e77ec4245a1f12d, type: 2}
+    Amount: 5
+  DurationSeconds: 6

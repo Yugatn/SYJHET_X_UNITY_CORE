@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbef058f534f0667fb63c85d96af9cf5, type: 3}
+  m_Name: Building_GatheringCenter
+  m_EditorClassIdentifier: 
+  Id: gathering_center
+  DisplayName: Центр Сбора
+  Description: 
+  GridSize: {x: 1, y: 1}
+  BuildSeconds: 4
+  MaxHealth: 100
+  IsHeadquarters: 0
+  IsUnderground: 0
+  Recipe: {fileID: 0}
+  Costs:
+  - Resource: {fileID: 11400000, guid: d4d480238daaa24c911d16bcc61ef8db, type: 2}
+    Amount: 20
+  Production:
+  - Resource: {fileID: 11400000, guid: d4d480238daaa24c911d16bcc61ef8db, type: 2}
+    Amount: 10
+  Consumption: []
+  ProductionIntervalSeconds: 5
+  IsAirDefense: 0
+  AttackRange: 6
+  AttackDamage: 25
+  AttackIntervalSeconds: 1
+  Color: {r: 0.5, g: 0.7, b: 0.9, a: 1}

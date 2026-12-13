@@ -1,0 +1,357 @@
+using System.Collections.Generic;
+using AmbivalentSolipsism.Core.Save;
+using AmbivalentSolipsism.Core.Services;
+using AmbivalentSolipsism.Data;
+using AmbivalentSolipsism.Stealth.Combat;
+using AmbivalentSolipsism.Stealth.Detection;
+using AmbivalentSolipsism.Reforms;
+using AmbivalentSolipsism.Strategy.Economy;
+using AmbivalentSolipsism.Strategy.Decrees;
+using AmbivalentSolipsism.Strategy.Defense;
+using AmbivalentSolipsism.Strategy.Speeches;
+using NUnit.Framework;
+using UnityEngine;
+
+namespace AmbivalentSolipsism.Tests
+{
+    public sealed class MvpLogicTests
+    {
+        private ResourceDataSO _resource;
+        private StealthSettingsSO _stealth;
+        private EconomySettingsSO _economy;
+
+        [SetUp]
+        public void SetUp()
+        {
+            _resource = ScriptableObject.CreateInstance<ResourceDataSO>();
+            _resource.Id = "metal";
+            _resource.StartingAmount = 50f;
+            _resource.StorageCap = 100f;
+            _stealth = ScriptableObject.CreateInstance<StealthSettingsSO>();
+            _economy = ScriptableObject.CreateInstance<EconomySettingsSO>();
+        }
+
+        [TearDown]
+        public void TearDown()
+        {
+            Object.DestroyImmediate(_resource);
+            Object.DestroyImmediate(_stealth);
+            Object.DestroyImmediate(_economy);
+        }
+
+        [Test]
+        public void Wallet_Add_ClampsToCap()
+        {
+            ResourceWallet wallet = new ResourceWallet(new EventBus(), new[] { _resource });
+            wallet.Add("metal", 80f);
+            Assert.AreEqual(100f, wallet.Get("metal"));
+        }
+
+        [Test]
+        public void Wallet_Spend_FailsWhenInsufficient()
+        {
+            ResourceWallet wallet = new ResourceWallet(new EventBus(), new[] { _resource });
+            Assert.IsFalse(wallet.Spend("metal", 999f));
+            Assert.AreEqual(50f, wallet.Get("metal"));
+        }
+
+        [Test]
+        public void Wallet_SpendCosts_SpendsAllOrNothing()
+        {
+            ResourceWallet wallet = new ResourceWallet(new EventBus(), new[] { _resource });
+            List<ResourceAmount> costs = new List<ResourceAmount>
+            {
+                new ResourceAmount { Resource = _resource, Amount = 20f }
+            };
+            Assert.IsTrue(wallet.Spend(costs));
+            Assert.AreEqual(30f, wallet.Get("metal"));
+        }
+
+        [Test]
+        public void Panic_RisesWithoutFood_AndClamps()
+        {
+            float panic = PanicCalculator.Calculate(0f, 1f, _economy);
+            Assert.Greater(panic, 0f);
+            Assert.AreEqual(100f, PanicCalculator.Clamp(150f));
+            Assert.AreEqual(0f, PanicCalculator.Clamp(-5f));
+        }
+
+        [Test]
+        public void Reputation_BonusMultiplier_Thresholds()
+        {
+            Assert.AreEqual(2f, ReputationCalculator.BonusMultiplier(80, _stealth));
+            Assert.AreEqual(1f, ReputationCalculator.BonusMultiplier(50, _stealth));
+            Assert.AreEqual(0f, ReputationCalculator.BonusMultiplier(29, _stealth));
+        }
+
+        [Test]
+        public void Detection_FillsWhenVisible_DecaysWhenHidden()
+        {
+            float visible = DetectionCalculator.UpdateMeter(0f, _stealth.DetectionFillSeconds, true, _stealth);
+            Assert.AreEqual(1f, visible, 0.001f);
+            float hidden = DetectionCalculator.UpdateMeter(1f, 1f, false, _stealth);
+            Assert.Less(hidden, 1f);
+        }
+
+        [Test]
+        public void Vision_RejectsTargetBehind()
+        {
+            bool seen = DetectionCalculator.IsInVision(Vector2.zero, Vector2.right, new Vector2(-3f, 0f), _stealth);
+            Assert.IsFalse(seen);
+        }
+
+        [Test]
+        public void DistractionInventory_RespectsMax()
+        {
+            DistractionInventory inventory = new DistractionInventory(2);
+            Assert.IsTrue(inventory.TryPickup());
+            Assert.IsTrue(inventory.TryPickup());
+            Assert.IsFalse(inventory.TryPickup());
+            Assert.IsTrue(inventory.TryThrow());
+        }
+
+        [Test]
+        public void Fight_QteWindow()
+        {
+            Assert.IsTrue(FightResolver.IsQteSuccess(0.5f, 0.4f, 0.6f));
+            Assert.IsFalse(FightResolver.IsQteSuccess(0.7f, 0.4f, 0.6f));
+        }
+
+        [Test]
+        public void Tax_ZeroRate_NoWordNoPanic_FullRate_Max()
+        {
+            Assert.AreEqual(0f, TaxCalculator.WordPerTick(0f, _economy));
+            Assert.AreEqual(0f, TaxCalculator.PanicPerTick(0f, _economy));
+            Assert.AreEqual(_economy.MaxTaxWordPerTick, TaxCalculator.WordPerTick(100f, _economy), 0.001f);
+            Assert.AreEqual(_economy.MaxTaxPanicPerTick, TaxCalculator.PanicPerTick(100f, _economy), 0.001f);
+        }
+
+        [Test]
+        public void Recipe_CanProcess_RequiresAllInputs()
+        {
+            ResourceWallet wallet = new ResourceWallet(new EventBus(), new[] { _resource });
+            RecipeDataSO recipe = ScriptableObject.CreateInstance<RecipeDataSO>();
+            recipe.Inputs = new System.Collections.Generic.List<ResourceAmount>
+            {
+                new ResourceAmount { Resource = _resource, Amount = 20f }
+            };
+            Assert.IsTrue(RecipeService.CanProcess(wallet, recipe));
+            wallet.Spend("metal", 40f);
+            Assert.IsFalse(RecipeService.CanProcess(wallet, recipe));
+            Object.DestroyImmediate(recipe);
+        }
+
+        [Test]
+        public void AirNetwork_CountsOnlyLinkedGroups()
+        {
+            System.Collections.Generic.List<UnityEngine.Vector2> towers = new System.Collections.Generic.List<UnityEngine.Vector2>
+            {
+                new UnityEngine.Vector2(0f, 0f), new UnityEngine.Vector2(5f, 0f), new UnityEngine.Vector2(20f, 0f)
+            };
+            Assert.AreEqual(2, AirNetworkCalculator.CountNetworkedTowers(towers, 7f));
+            Assert.AreEqual(0, AirNetworkCalculator.CountNetworkedTowers(towers, 3f));
+        }
+
+        [Test]
+        public void Riot_TriggersAtThreshold_AndFocusIgnoresResistance()
+        {
+            Assert.IsFalse(RiotCalculator.ShouldRiot(79f, _economy));
+            Assert.IsTrue(RiotCalculator.ShouldRiot(80f, _economy));
+            Assert.AreEqual(10f, DroneDamageCalculator.EffectiveDamage(20f, 0.5f, false));
+            Assert.AreEqual(20f, DroneDamageCalculator.EffectiveDamage(20f, 0.5f, true));
+        }
+
+        [Test]
+        public void SaveData_JsonRoundtrip()
+        {
+            SaveData data = new SaveData { HQHealth = 123f, Reputation = 77, Dissonance = 42f };
+            data.ActiveReforms.Add("reform_centralization");
+            data.Resources.Add(new ResourceEntry { Id = "metal", Amount = 42f });
+            data.Buildings.Add(new BuildingEntry { DataId = "hq", GridX = 8, GridY = 6, Constructed = true });
+            SaveData restored = SaveService.Deserialize(SaveService.Serialize(data));
+            Assert.AreEqual(123f, restored.HQHealth);
+            Assert.AreEqual(77, restored.Reputation);
+            Assert.AreEqual(42f, restored.Dissonance);
+            Assert.AreEqual("reform_centralization", restored.ActiveReforms[0]);
+            Assert.AreEqual("metal", restored.Resources[0].Id);
+            Assert.AreEqual("hq", restored.Buildings[0].DataId);
+        }
+
+        [Test]
+        public void EventBus_PublishReachesSubscriber()
+        {
+            EventBus bus = new EventBus();
+            int received = -1;
+            bus.Subscribe<AmbivalentSolipsism.Core.Events.ReputationChangedEvent>(e => received = e.Reputation);
+            bus.Publish(new AmbivalentSolipsism.Core.Events.ReputationChangedEvent(66, 5));
+            Assert.AreEqual(66, received);
+        }
+        private AmbivalentSolipsism.Data.ReformDataSO MakeReform(string id, float prodMult)
+        {
+            AmbivalentSolipsism.Data.ReformDataSO reform = ScriptableObject.CreateInstance<AmbivalentSolipsism.Data.ReformDataSO>();
+            reform.Id = id; reform.CostWord = 5f; reform.EnactmentSeconds = 0f;
+            reform.ProductionMultiplier = prodMult; reform.DissonanceOnContradiction = 30f;
+            return reform;
+        }
+
+        [Test]
+        public void Reform_Contradiction_RaisesDissonance_ExplanationLowersIt()
+        {
+            ResourceDataSO wordRes = ScriptableObject.CreateInstance<ResourceDataSO>();
+            wordRes.Id = "word"; wordRes.StartingAmount = 100f;
+            ResourceWallet wallet = new ResourceWallet(new EventBus(), new[] { wordRes });
+            AmbivalentSolipsism.Data.ReformSettingsSO settings = ScriptableObject.CreateInstance<AmbivalentSolipsism.Data.ReformSettingsSO>();
+            AmbivalentSolipsism.Data.GameDataCatalogSO catalog = ScriptableObject.CreateInstance<AmbivalentSolipsism.Data.GameDataCatalogSO>();
+            AmbivalentSolipsism.Data.ReformDataSO a = MakeReform("reform_a", 1f);
+            AmbivalentSolipsism.Data.ReformDataSO b = MakeReform("reform_b", 1f);
+            b.ExplanationVector = AmbivalentSolipsism.Data.SpeechVector.Order;
+            a.Contradicts.Add(b); b.Contradicts.Add(a);
+            catalog.Reforms = new System.Collections.Generic.List<AmbivalentSolipsism.Data.ReformDataSO> { a, b };
+            EventBus bus = new EventBus();
+            CognitiveDissonanceService dissonance = new CognitiveDissonanceService(bus);
+            ReformService reforms = new ReformService(wallet, catalog, bus, dissonance, settings);
+            Assert.IsTrue(reforms.EnactReform("reform_a"));
+            Assert.AreEqual(0f, dissonance.Dissonance);
+            Assert.IsTrue(reforms.EnactReform("reform_b"));
+            Assert.AreEqual(30f, dissonance.Dissonance, 0.001f);
+            Assert.AreEqual(1, reforms.UnexplainedContradictions);
+            Assert.IsFalse(reforms.TryExplainSpeech("Hope"));
+            Assert.IsTrue(reforms.TryExplainSpeech("Order"));
+            Assert.AreEqual(0f, dissonance.Dissonance, 0.001f);
+            Assert.AreEqual(0, reforms.UnexplainedContradictions);
+            Object.DestroyImmediate(a); Object.DestroyImmediate(b);
+            Object.DestroyImmediate(catalog); Object.DestroyImmediate(settings); Object.DestroyImmediate(wordRes);
+        }
+
+        [Test]
+        public void Reform_Prerequisite_Blocks_AndMultiplierCombines()
+        {
+            ResourceDataSO wordRes = ScriptableObject.CreateInstance<ResourceDataSO>();
+            wordRes.Id = "word"; wordRes.StartingAmount = 100f;
+            ResourceWallet wallet = new ResourceWallet(new EventBus(), new[] { wordRes });
+            AmbivalentSolipsism.Data.ReformSettingsSO settings = ScriptableObject.CreateInstance<AmbivalentSolipsism.Data.ReformSettingsSO>();
+            AmbivalentSolipsism.Data.GameDataCatalogSO catalog = ScriptableObject.CreateInstance<AmbivalentSolipsism.Data.GameDataCatalogSO>();
+            AmbivalentSolipsism.Data.ReformDataSO a = MakeReform("reform_a", 1.5f);
+            AmbivalentSolipsism.Data.ReformDataSO b = MakeReform("reform_b", 2f);
+            b.Requires.Add(a);
+            catalog.Reforms = new System.Collections.Generic.List<AmbivalentSolipsism.Data.ReformDataSO> { a, b };
+            EventBus bus = new EventBus();
+            ReformService reforms = new ReformService(wallet, catalog, bus, new CognitiveDissonanceService(bus), settings);
+            Assert.IsFalse(reforms.EnactReform("reform_b"));
+            Assert.IsTrue(reforms.EnactReform("reform_a"));
+            Assert.IsTrue(reforms.EnactReform("reform_b"));
+            Assert.AreEqual(3f, reforms.ProductionMultiplier, 0.001f);
+            Object.DestroyImmediate(a); Object.DestroyImmediate(b);
+            Object.DestroyImmediate(catalog); Object.DestroyImmediate(settings); Object.DestroyImmediate(wordRes);
+        }
+
+
+        [Test]
+        public void Reform_PerReformExplainability_OverridesGlobalRelief()
+        {
+            ResourceDataSO wordRes = ScriptableObject.CreateInstance<ResourceDataSO>();
+            wordRes.Id = "word"; wordRes.StartingAmount = 100f;
+            ResourceWallet wallet = new ResourceWallet(new EventBus(), new[] { wordRes });
+            AmbivalentSolipsism.Data.ReformSettingsSO settings = ScriptableObject.CreateInstance<AmbivalentSolipsism.Data.ReformSettingsSO>();
+            AmbivalentSolipsism.Data.GameDataCatalogSO catalog = ScriptableObject.CreateInstance<AmbivalentSolipsism.Data.GameDataCatalogSO>();
+            AmbivalentSolipsism.Data.ReformDataSO a = MakeReform("reform_a", 1f);
+            AmbivalentSolipsism.Data.ReformDataSO b = MakeReform("reform_b", 1f);
+            b.ExplanationVector = AmbivalentSolipsism.Data.SpeechVector.Order;
+            b.Explainability = 10f;
+            b.Philosophy = AmbivalentSolipsism.Data.PhilosophyLine.Order;
+            a.Contradicts.Add(b); b.Contradicts.Add(a);
+            catalog.Reforms = new System.Collections.Generic.List<AmbivalentSolipsism.Data.ReformDataSO> { a, b };
+            EventBus bus = new EventBus();
+            CognitiveDissonanceService dissonance = new CognitiveDissonanceService(bus);
+            ReformService reforms = new ReformService(wallet, catalog, bus, dissonance, settings);
+            Assert.IsTrue(reforms.EnactReform("reform_a"));
+            Assert.IsTrue(reforms.EnactReform("reform_b"));
+            Assert.AreEqual(30f, dissonance.Dissonance, 0.001f);
+            Assert.IsTrue(reforms.TryExplainSpeech("Order"));
+            Assert.AreEqual(20f, dissonance.Dissonance, 0.001f);
+            Object.DestroyImmediate(a); Object.DestroyImmediate(b);
+            Object.DestroyImmediate(catalog); Object.DestroyImmediate(settings); Object.DestroyImmediate(wordRes);
+        }
+
+
+        [Test]
+        public void Reform_ExplainSpeechFor_ListedReform_BypassesVector()
+        {
+            ResourceDataSO wordRes = ScriptableObject.CreateInstance<ResourceDataSO>();
+            wordRes.Id = "word"; wordRes.StartingAmount = 100f;
+            ResourceWallet wallet = new ResourceWallet(new EventBus(), new[] { wordRes });
+            AmbivalentSolipsism.Data.ReformSettingsSO settings = ScriptableObject.CreateInstance<AmbivalentSolipsism.Data.ReformSettingsSO>();
+            AmbivalentSolipsism.Data.GameDataCatalogSO catalog = ScriptableObject.CreateInstance<AmbivalentSolipsism.Data.GameDataCatalogSO>();
+            AmbivalentSolipsism.Data.ReformDataSO a = MakeReform("reform_a", 1f);
+            AmbivalentSolipsism.Data.ReformDataSO b = MakeReform("reform_b", 1f);
+            b.ExplanationVector = AmbivalentSolipsism.Data.SpeechVector.Order;
+            a.Contradicts.Add(b); b.Contradicts.Add(a);
+            catalog.Reforms = new System.Collections.Generic.List<AmbivalentSolipsism.Data.ReformDataSO> { a, b };
+            EventBus bus = new EventBus();
+            CognitiveDissonanceService dissonance = new CognitiveDissonanceService(bus);
+            ReformService reforms = new ReformService(wallet, catalog, bus, dissonance, settings);
+            Assert.IsTrue(reforms.EnactReform("reform_a"));
+            Assert.IsTrue(reforms.EnactReform("reform_b"));
+            Assert.IsFalse(reforms.TryExplainSpeechFor("Hope", new[] { "reform_unknown" }));
+            Assert.IsTrue(reforms.TryExplainSpeechFor("Hope", new[] { "reform_b" }));
+            Assert.AreEqual(0f, dissonance.Dissonance, 0.001f);
+            Object.DestroyImmediate(a); Object.DestroyImmediate(b);
+            Object.DestroyImmediate(catalog); Object.DestroyImmediate(settings); Object.DestroyImmediate(wordRes);
+        }
+
+        [Test]
+        public void AmbivalentSpeech_ExplainsTwoPairs_AndBurnsOutMore()
+        {
+            ResourceDataSO wordRes = ScriptableObject.CreateInstance<ResourceDataSO>();
+            wordRes.Id = "word"; wordRes.StartingAmount = 200f;
+            EventBus bus = new EventBus();
+            ResourceWallet wallet = new ResourceWallet(bus, new[] { wordRes });
+            AmbivalentSolipsism.Data.ReformSettingsSO settings = ScriptableObject.CreateInstance<AmbivalentSolipsism.Data.ReformSettingsSO>();
+            AmbivalentSolipsism.Data.GameDataCatalogSO catalog = ScriptableObject.CreateInstance<AmbivalentSolipsism.Data.GameDataCatalogSO>();
+            AmbivalentSolipsism.Data.ReformDataSO a = MakeReform("reform_a", 1f);
+            AmbivalentSolipsism.Data.ReformDataSO b = MakeReform("reform_b", 1f);
+            AmbivalentSolipsism.Data.ReformDataSO c = MakeReform("reform_c", 1f);
+            AmbivalentSolipsism.Data.ReformDataSO d = MakeReform("reform_d", 1f);
+            b.ExplanationVector = AmbivalentSolipsism.Data.SpeechVector.Order;
+            d.ExplanationVector = AmbivalentSolipsism.Data.SpeechVector.Hope;
+            a.Contradicts.Add(b); b.Contradicts.Add(a);
+            c.Contradicts.Add(d); d.Contradicts.Add(c);
+            AmbivalentSolipsism.Data.SpeechDataSO amb = ScriptableObject.CreateInstance<AmbivalentSolipsism.Data.SpeechDataSO>();
+            amb.Id = "ambivalent"; amb.IsAmbivalent = true;
+            amb.Vector = AmbivalentSolipsism.Data.SpeechVector.Hope;
+            amb.SecondaryVector = AmbivalentSolipsism.Data.SpeechVector.Order;
+            amb.BurnoutGain = 25f; amb.WordGain = 12f;
+            catalog.Reforms = new System.Collections.Generic.List<AmbivalentSolipsism.Data.ReformDataSO> { a, b, c, d };
+            catalog.Speeches = new System.Collections.Generic.List<AmbivalentSolipsism.Data.SpeechDataSO> { amb };
+            CognitiveDissonanceService dissonance = new CognitiveDissonanceService(bus);
+            ReformService reforms = new ReformService(wallet, catalog, bus, dissonance, settings);
+            reforms.EnactReform("reform_a"); reforms.EnactReform("reform_b");
+            reforms.EnactReform("reform_c"); reforms.EnactReform("reform_d");
+            Assert.AreEqual(60f, dissonance.Dissonance, 0.001f);
+            Assert.AreEqual(2, reforms.UnexplainedContradictions);
+            try
+            {
+                ServiceLocator.Register<AmbivalentSolipsism.Core.Services.IReformService>(reforms);
+                PanicService panic = new PanicService(bus, wallet, _economy);
+                SpeechService speeches = new SpeechService(wallet, catalog, bus, panic, _economy);
+                Assert.IsTrue(speeches.PerformSpeech("ambivalent"));
+                Assert.AreEqual(0, reforms.UnexplainedContradictions);
+                Assert.AreEqual(0f, dissonance.Dissonance, 0.001f);
+                Assert.AreEqual(25f, speeches.Burnout, 0.001f);
+            }
+            finally { ServiceLocator.Clear(); }
+            Object.DestroyImmediate(a); Object.DestroyImmediate(b);
+            Object.DestroyImmediate(c); Object.DestroyImmediate(d); Object.DestroyImmediate(amb);
+            Object.DestroyImmediate(catalog); Object.DestroyImmediate(settings); Object.DestroyImmediate(wordRes);
+        }
+
+        [Test]
+        public void Dissonance_AboveThreshold_FeedsPanic()
+        {
+            Assert.AreEqual(0f, AmbivalentSolipsism.Core.DissonanceMath.PanicPerTick(60f, 60f, 1f));
+            Assert.AreEqual(1f, AmbivalentSolipsism.Core.DissonanceMath.PanicPerTick(61f, 60f, 1f));
+            Assert.AreEqual(100f, AmbivalentSolipsism.Core.DissonanceMath.Clamp(140f));
+        }
+
+    }
+}
