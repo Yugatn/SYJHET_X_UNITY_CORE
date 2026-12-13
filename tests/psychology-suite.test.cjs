@@ -1870,8 +1870,8 @@ test("belief-deconditioning: 32-node branching If->Then tree, 2D trajectory SVG,
   const menu = require(path.join(ROOT, "assets/psy-menu.js"));
   const wnav = require(path.join(ROOT, "wheel/wheel-nav.js"));
   const yugSec = menu.MENU_SECTIONS.find(s => s.id === "yugatneo");
-  assert.equal(yugSec.items.length, 31, "yugatneo menu section has 31 items matching its title");
-  assert.match(yugSec.title, /\(31\)/, "yugatneo section title reflects accurate count (31)");
+  assert.equal(yugSec.items.length, 32, "yugatneo menu section has 32 items matching its title");
+  assert.match(yugSec.title, /\(32\)/, "yugatneo section title reflects accurate count (32)");
   for (const q of ["убеждения", "автопилот", "страх оценки"]) {
     assert.ok(
       menu.filterSections(q, "all").some(s => s.items.some(i => i.path === "psychology/belief-deconditioning/")),
@@ -1967,4 +1967,79 @@ test("reality-coauthor (Step 3): 32-node branching positive tree, Star SVG, Resi
   assert.ok(hubHtml.includes("psy_reality_coauthor_v1"), "profile-hub tracks psy_reality_coauthor_v1");
   assert.ok(hubHtml.includes("trilogyBody"), "profile-hub includes Deconditioning Trilogy widget");
   assert.ok(read("psychology/qa.html").includes("./reality-coauthor/"), "qa.html lists reality-coauthor");
+});
+
+
+test("deconditioning-hub: unified 3-step trilogy state, triptych SVG, workbook TXT, light-theme sync across all 5 new pages", () => {
+  const html = read("psychology/deconditioning-hub/index.html");
+  assert.match(html, /Центр трилогии разобуславливания/, "hub heading present");
+  assert.match(html, /psy-export\.js/, "links psy-export.js");
+  assert.match(html, /psy-menu\.js/, "links psy-menu.js");
+  assert.doesNotMatch(html, /https?:\/\/(?!www\.w3\.org\/2000\/svg|yugatn\.github\.io)/i, "no external network dependencies");
+  assert.doesNotMatch(html, /\bfetch\s*\(|XMLHttpRequest|sendBeacon/, "zero network APIs");
+
+  // Verify light-theme data-psy-theme support across all newest interactive pages
+  for (const rel of [
+    "psychology/vibecoding-vs-classic/index.html",
+    "psychology/subject-deconditioning/index.html",
+    "psychology/belief-deconditioning/index.html",
+    "psychology/reality-coauthor/index.html",
+    "psychology/deconditioning-hub/index.html"
+  ]) {
+    const src = read(rel);
+    assert.match(src, /data-psy-theme="light"/, `${rel} supports psy-shell data-psy-theme="light"`);
+  }
+
+  const scripts = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m => m[1]);
+  const sandbox = { window: {}, globalThis: {} };
+  sandbox.window = sandbox;
+  sandbox.globalThis = sandbox;
+  vm.runInNewContext(scripts[0], sandbox);
+
+  const api = sandbox.__DECOND_HUB__;
+  assert.ok(api, "__DECOND_HUB__ exported");
+  const { STEPS, collectTrilogyState, renderTrilogyRingsSvg, buildWorkbookTxt } = api;
+  assert.equal(STEPS.length, 3, "tracks all 3 trilogy steps");
+
+  // Empty store -> all 3 Residual, avgCoverage null (UNKNOWN != ABSENT)
+  const emptyStore = { getItem: () => null };
+  const s0 = collectTrilogyState(emptyStore);
+  assert.equal(s0.completedCount, 0);
+  assert.equal(s0.residualCount, 3);
+  assert.equal(s0.avgCoverage, null, "no fabricated 0% average when all steps are Residual");
+  assert.equal(s0.recommended.step.id, "step1", "recommends Step 1 when empty");
+
+  // Partial store -> Step 1 + Step 2 done, Step 3 Residual
+  const partialStore = {
+    getItem: (k) => {
+      if (k === "psy_subject_decond_v1") return JSON.stringify([{ date: "2026-12-13T10:00:00Z", stepCount: 6, exploredCount: 4, totalCoreLayers: 6, beforeClarity: 4, afterClarity: 8, clarityDelta: 4, trail: [{ question: "Кто Вы?", choiceLabel: "Наблюдатель" }] }]);
+      if (k === "psy_belief_decond_v1") return JSON.stringify([{ ts: "2026-12-13T11:00:00Z", totalSteps: 5, coveragePct: 80, beforeGrip: 8, afterGrip: 3, gripShift: 5, trail: [{ q: "Мысль?", ifLabel: "Если замечаю" }] }]);
+      return null;
+    }
+  };
+  const s2 = collectTrilogyState(partialStore);
+  assert.equal(s2.completedCount, 2);
+  assert.equal(s2.residualCount, 1);
+  assert.equal(s2.totalQuestionsPassed, 11);
+  assert.equal(s2.recommended.step.id, "step3", "recommends Step 3 after Steps 1 and 2");
+
+  const svg = renderTrilogyRingsSvg(s2);
+  assert.match(svg, /id="trilogyRingsSvg"/, "renders unified triptych SVG");
+  assert.match(svg, /Остаток/, "honestly displays Residual for uncompleted Step 3");
+  const txt = buildWorkbookTxt(s2);
+  assert.match(txt, /ЕДИНАЯ РАБОЧАЯ ТЕТРАДЬ ТРИЛОГИИ/, "workbook TXT export has header");
+
+  const menu = require(path.join(ROOT, "assets/psy-menu.js"));
+  const wnav = require(path.join(ROOT, "wheel/wheel-nav.js"));
+  for (const q of ["трилогия", "единая pdf", "тетрадь"]) {
+    assert.ok(
+      menu.filterSections(q, "all").some(s => s.items.some(i => i.path === "psychology/deconditioning-hub/")),
+      `psy-menu finds psychology/deconditioning-hub/ by "${q}"`
+    );
+  }
+  assert.ok(wnav.SECTIONS.some(s => s.items.some(i => i.path === "psychology/deconditioning-hub/")), "wheel-nav includes deconditioning-hub");
+  assert.ok(read("index.html").includes("./psychology/deconditioning-hub/"), "index.html links deconditioning-hub");
+  assert.ok(read("psychology/index.html").includes("./deconditioning-hub/"), "psychology/index.html links deconditioning-hub");
+  assert.ok(read("psychology/profile-hub.html").includes("./deconditioning-hub/"), "profile-hub links deconditioning-hub");
+  assert.ok(read("psychology/qa.html").includes("./deconditioning-hub/"), "qa.html lists deconditioning-hub");
 });

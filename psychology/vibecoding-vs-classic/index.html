@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="../../assets/yugatneo-theme.css?v=1">
 <style>
 :root{color-scheme:dark;--bg:#07100f;--panel:#101e1d;--panel2:#152825;--line:#28453f;--text:#edf6f3;--muted:#a4bbb5;--accent:#73e5c3;--classic:#60a5fa;--classic-bg:rgba(96,165,250,.14);--vibe:#f59e0b;--vibe-bg:rgba(245,158,11,.14);--danger:#f87171;--ok:#34d399;--purple:#c084fc}
-html[data-theme="light"]{--bg:#f4f8f6;--panel:#ffffff;--panel2:#eef4f1;--line:#cad9d3;--text:#10221f;--muted:#4d6862;--accent:#0f8c6c;--classic:#2563eb;--classic-bg:rgba(37,99,235,.10);--vibe:#d97706;--vibe-bg:rgba(217,119,6,.10);--danger:#dc2626;--ok:#059669;--purple:#7c3aed}
+html[data-theme="light"],html[data-psy-theme="light"]{--bg:#f4f8f6;--panel:#ffffff;--panel2:#eef4f1;--line:#cad9d3;--text:#10221f;--muted:#4d6862;--accent:#0f8c6c;--classic:#2563eb;--classic-bg:rgba(37,99,235,.10);--vibe:#d97706;--vibe-bg:rgba(217,119,6,.10);--danger:#dc2626;--ok:#059669;--purple:#7c3aed}
 *{box-sizing:border-box}
 body{margin:0;background:radial-gradient(ellipse at 18% 0,rgba(59,130,246,.14) 0,transparent 44%),radial-gradient(ellipse at 82% 0,rgba(245,158,11,.14) 0,transparent 44%),var(--bg);color:var(--text);font:15.5px/1.55 system-ui,-apple-system,sans-serif;padding:18px 14px 80px}
 main{max-width:1080px;margin:auto}
@@ -787,7 +787,7 @@ details.markers .m-body{margin-top:6px;padding:8px 10px;border-radius:9px;backgr
   function isLightTheme() {
     return typeof document !== "undefined" &&
       document.documentElement &&
-      document.documentElement.getAttribute("data-theme") === "light";
+      (document.documentElement.getAttribute("data-psy-theme") === "light" || document.documentElement.getAttribute("data-theme") === "light");
   }
 
   // Two-hemisphere 14-ray Butterfly Radar SVG:
@@ -1593,7 +1593,7 @@ details.markers .m-body{margin-top:6px;padding:8px 10px;border-radius:9px;backgr
   // React to theme changes from psy-shell.js
   if (typeof MutationObserver !== "undefined") {
     new MutationObserver(function () { updateVisuals(); })
-      .observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+      .observe(document.documentElement, { attributes: true, attributeFilter: ["data-psy-theme", "data-theme"] });
   }
 
   // Init

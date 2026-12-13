@@ -115,7 +115,7 @@
     },
     {
       id: "yugatneo",
-      title: "IQ, тренажёры и рефлексия (31)",
+      title: "IQ, тренажёры и рефлексия (32)",
       items: [
         { label: "Тест на определение уровня IQ (32 задания + матрицы 3×3)", path: "psychology/iq-test/", tags: "iq интеллект матрицы равен логика числа вербалика секундомер", cat: "mind", keys: ["psy_iq_test_v1"] },
         { label: "Социометрия Морено", path: "psychology/moreno-sociometry/", tags: "морено социометрия группа связи социограмма", cat: "relations" },
@@ -140,6 +140,7 @@
         { label: "Кто Я? · Разобуславливание субъекта восприятия (Если → То)", path: "psychology/subject-deconditioning/", tags: "кто я разобуславливание субъект восприятия роль тело имя коучинг психотерапия ветвление если то бумага осознанность природа", cat: "practice", keys: ["psy_subject_decond_v1"], draftKeys: ["psy_subject_decond_draft_v1"] },
         { label: "Зеркало убеждений и автопилота · Если → То (Шаг 2)", path: "psychology/belief-deconditioning/", tags: "убеждения автопилот сценарии должен страх оценки пауза авторство выбор разобуславливание коучинг психотерапия ветвление если то бумага", cat: "practice", keys: ["psy_belief_decond_v1"], draftKeys: ["psy_belief_decond_draft_v1"] },
         { label: "Соавтор реальности · Если → То (Шаг 3 · созидание)", path: "psychology/reality-coauthor/", tags: "соавтор реальности созидание мечта масштаб звезда вклада позитивный мир отношения творчество энергия коучинг ветвление если то бумага", cat: "practice", keys: ["psy_reality_coauthor_v1"], draftKeys: ["psy_reality_coauthor_draft_v1"] },
+        { label: "Центр трилогии «Если → То» · Единая PDF-тетрадь (98 вопр.)", path: "psychology/deconditioning-hub/", tags: "трилогия центр тетрадь разобуславливание соавтор убеждения кто я pdf бланк бумага сводка", cat: "practice", keys: ["psy_subject_decond_v1", "psy_belief_decond_v1", "psy_reality_coauthor_v1"] },
         { label: "Мировые часы (часовые пояса)", path: "mini-apps/world-clock/", tags: "мировые часы время часовые пояса встречи", cat: "practice" },
         { label: "Песочные часы (таймер)", path: "mini-apps/sand-clock/", tags: "песочные часы интервальный таймер фокус", cat: "practice" },
         { label: "Таймер упражнений", path: "mini-apps/exercise-timer/", tags: "таймер упражнений интервалы спорт цели", cat: "practice" },

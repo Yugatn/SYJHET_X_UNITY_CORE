@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="../../assets/yugatneo-theme.css?v=1">
 <style>
 :root{color-scheme:dark;--bg:#091017;--panel:#111c26;--panel2:#162533;--line:#294154;--text:#f0f6fb;--muted:#a2b7c7;--accent:#f5c26b;--emerald:#38d39f;--sky:#60a5fa;--violet:#c084fc;--rose:#f472b6}
-html[data-theme="light"]{--bg:#f6f7fa;--panel:#ffffff;--panel2:#eef2f7;--line:#cbd6e2;--text:#111e29;--muted:#4d6273;--accent:#b45309;--emerald:#0d8a63;--sky:#2563eb;--violet:#7c3aed;--rose:#db2777}
+html[data-theme="light"],html[data-psy-theme="light"]{--bg:#f6f7fa;--panel:#ffffff;--panel2:#eef2f7;--line:#cbd6e2;--text:#111e29;--muted:#4d6273;--accent:#b45309;--emerald:#0d8a63;--sky:#2563eb;--violet:#7c3aed;--rose:#db2777}
 *{box-sizing:border-box}
 body{margin:0;background:radial-gradient(ellipse at 20% 0,rgba(245,194,107,.12) 0,transparent 46%),radial-gradient(ellipse at 85% 0,rgba(56,211,159,.11) 0,transparent 46%),var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,sans-serif;padding:18px 14px 80px}
 main{max-width:940px;margin:auto}
@@ -99,6 +99,7 @@ h1{font-size:clamp(24px,4.4vw,37px);line-height:1.15;margin:6px 0 10px;letter-sp
     <a href="../">Каталог методик</a>
     <a href="../subject-deconditioning/">Шаг 1 · Кто Я?</a>
     <a href="../belief-deconditioning/">Шаг 2 · Зеркало убеждений</a>
+    <a href="../deconditioning-hub/">Центр трилогии (PDF)</a>
     <a href="../profile-hub.html">Кабинет самонаблюдения</a>
   </nav>
 
@@ -715,7 +716,7 @@ h1{font-size:clamp(24px,4.4vw,37px);line-height:1.15;margin:6px 0 10px;letter-sp
   }
 
   function isLightTheme() {
-    return typeof document !== "undefined" && document.documentElement.getAttribute("data-theme") === "light";
+    return typeof document !== "undefined" && (document.documentElement.getAttribute("data-psy-theme") === "light" || document.documentElement.getAttribute("data-theme") === "light");
   }
 
   function renderStarSvg(summary) {
@@ -1290,7 +1291,7 @@ h1{font-size:clamp(24px,4.4vw,37px);line-height:1.15;margin:6px 0 10px;letter-sp
         $("starSvgHost").innerHTML = renderStarSvg(sum);
         $("pathSvgHost").innerHTML = renderPathSvg(trail);
       }
-    }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+    }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-psy-theme", "data-theme"] });
   }
 
   function renderIntro() {

@@ -145,6 +145,7 @@
         { label: "Кто Я? · Разобуславливание субъекта восприятия (Если → То)", path: "psychology/subject-deconditioning/", cat: "psy", tags: "кто я разобуславливание субъект восприятия роль тело имя коучинг ветвление если то бумага", keys: ["psy_subject_decond_v1"] },
         { label: "Зеркало убеждений и автопилота · Если → То (Шаг 2)", path: "psychology/belief-deconditioning/", cat: "psy", tags: "убеждения автопилот сценарии должен страх оценки пауза авторство выбор разобуславливание коучинг ветвление если то бумага", keys: ["psy_belief_decond_v1"] },
         { label: "Соавтор реальности · Если → То (Шаг 3 · созидание)", path: "psychology/reality-coauthor/", cat: "psy", tags: "соавтор реальности созидание мечта масштаб звезда вклада позитивный мир отношения творчество энергия коучинг ветвление если то бумага", keys: ["psy_reality_coauthor_v1"] },
+        { label: "Центр трилогии «Если → То» · Единая PDF-тетрадь (98 вопр.)", path: "psychology/deconditioning-hub/", cat: "psy", tags: "трилогия центр тетрадь разобуславливание соавтор убеждения кто я pdf бумага", keys: ["psy_subject_decond_v1", "psy_belief_decond_v1", "psy_reality_coauthor_v1"] },
         { label: "QA-проверка публикации", path: "psychology/qa.html", cat: "psy", tags: "qa проверка тесты статус" },
         { label: "Все 100+ методик в каталоге →", path: "psychology/", cat: "psy", tags: "каталог все методики проективные тренажёры" }
       ]
