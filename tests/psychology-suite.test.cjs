@@ -1870,8 +1870,8 @@ test("belief-deconditioning: 32-node branching If->Then tree, 2D trajectory SVG,
   const menu = require(path.join(ROOT, "assets/psy-menu.js"));
   const wnav = require(path.join(ROOT, "wheel/wheel-nav.js"));
   const yugSec = menu.MENU_SECTIONS.find(s => s.id === "yugatneo");
-  assert.equal(yugSec.items.length, 32, "yugatneo menu section has 32 items matching its title");
-  assert.match(yugSec.title, /\(32\)/, "yugatneo section title reflects accurate count (32)");
+  assert.equal(yugSec.items.length, 36, "yugatneo menu section has 36 items matching its title");
+  assert.match(yugSec.title, /\(36\)/, "yugatneo section title reflects accurate count (36)");
   for (const q of ["убеждения", "автопилот", "страх оценки"]) {
     assert.ok(
       menu.filterSections(q, "all").some(s => s.items.some(i => i.path === "psychology/belief-deconditioning/")),
@@ -2042,4 +2042,178 @@ test("deconditioning-hub: unified 3-step trilogy state, triptych SVG, workbook T
   assert.ok(read("psychology/index.html").includes("./deconditioning-hub/"), "psychology/index.html links deconditioning-hub");
   assert.ok(read("psychology/profile-hub.html").includes("./deconditioning-hub/"), "profile-hub links deconditioning-hub");
   assert.ok(read("psychology/qa.html").includes("./deconditioning-hub/"), "qa.html lists deconditioning-hub");
+});
+
+test("ocai-culture: 6 dimensions, 100-pt Now vs Preferred, Residual honesty, dual diamond + delta SVG and wiring", () => {
+  const html = read("psychology/ocai-culture/index.html");
+  assert.match(html, /html\[data-theme="light"\],html\[data-psy-theme="light"\]/, "ocai-culture supports both light theme attributes");
+  const scripts = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m => m[1]);
+  const sandbox = { window: {}, console };
+  vm.runInNewContext(scripts[scripts.length - 1], sandbox);
+  const api = sandbox.window.__OCAI_CULTURE__;
+  assert.ok(api, "__OCAI_CULTURE__ exported");
+  assert.equal(api.DIMENSIONS.length, 6, "6 OCAI dimensions");
+  assert.equal(api.QUADS.length, 4, "4 Competing Values quadrants");
+
+  // Empty/residual state preserves UNKNOWN != ABSENT
+  const emptyState = api.defaultDimState();
+  for (const d of api.DIMENSIONS) { emptyState[d.id].residual = true; }
+  const rEmpty = api.computeOcai(emptyState);
+  assert.equal(rEmpty.ratedCount, 0);
+  assert.equal(rEmpty.residualCount, 6);
+  assert.equal(rEmpty.tensionIndex, null, "tensionIndex is null when all dimensions are Residual");
+
+  // Balanced vs shifting state
+  const st = api.defaultDimState();
+  for (const d of api.DIMENSIONS) {
+    st[d.id].now = { A: 10, B: 10, C: 20, D: 60 };
+    st[d.id].pref = { A: 40, B: 30, C: 20, D: 10 };
+    st[d.id].residual = false;
+  }
+  const res = api.computeOcai(st);
+  assert.equal(res.ratedCount, 6);
+  assert.equal(res.dominantNow.id, "hier", "Hierarchy dominant Now");
+  assert.equal(res.dominantPref.id, "clan", "Clan dominant Preferred");
+  assert.ok(res.tensionIndex > 0, "positive cultural shift tension");
+
+  const svg1 = api.renderOcaiSvg(res);
+  const svg2 = api.renderDeltaSvg(res);
+  assert.match(svg1, /id="ocaiChartSvg"/, "renders dual diamond OCAI SVG");
+  assert.match(svg2, /id="ocaiDeltaSvg"/, "renders delta bars SVG");
+
+  const menu = require(path.join(ROOT, "assets/psy-menu.js"));
+  const wnav = require(path.join(ROOT, "wheel/wheel-nav.js"));
+  for (const q of ["ocai", "корпоративная культура", "камерон"]) {
+    assert.ok(
+      menu.filterSections(q, "all").some(s => s.items.some(i => i.path === "psychology/ocai-culture/")),
+      `psy-menu finds ocai-culture by "${q}"`
+    );
+  }
+  assert.ok(wnav.SECTIONS.some(s => s.items.some(i => i.path === "psychology/ocai-culture/")), "wheel-nav includes ocai-culture");
+  assert.ok(read("index.html").includes("./psychology/ocai-culture/"), "index.html links ocai-culture");
+  assert.ok(read("psychology/index.html").includes("./ocai-culture/"), "psychology/index.html links ocai-culture");
+  assert.ok(read("psychology/profile-hub.html").includes("psy_ocai_culture_v1"), "profile-hub tracks psy_ocai_culture_v1");
+  assert.ok(read("psychology/qa.html").includes("./ocai-culture/"), "qa.html lists ocai-culture");
+});
+
+test("adizes-paei: 24 items, PAEI letter code, 100% pie + bar SVG, Residual and wiring", () => {
+  const html = read("psychology/adizes-paei/index.html");
+  assert.match(html, /html\[data-theme="light"\],html\[data-psy-theme="light"\]/, "adizes-paei supports both light theme attributes");
+  const scripts = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m => m[1]);
+  const sandbox = { window: {}, console };
+  vm.runInNewContext(scripts[scripts.length - 1], sandbox);
+  const api = sandbox.window.__ADIZES_PAEI__;
+  assert.ok(api, "__ADIZES_PAEI__ exported");
+  assert.equal(api.ROLES.length, 4, "4 PAEI roles");
+  assert.equal(api.ITEMS.length, 24, "24 behavioral indicators");
+
+  // Empty answers => ????
+  const rEmpty = api.computePaei({});
+  assert.equal(rEmpty.code, "????", "unanswered PAEI code is ???? (Residual)");
+  assert.equal(rEmpty.residualCount, 24);
+
+  // Strong P & E, weak A, moderate I
+  const ans = {};
+  for (const it of api.ITEMS) {
+    if (it.role === "P" || it.role === "E") ans[it.id] = 4;
+    else if (it.role === "I") ans[it.id] = 2;
+    else ans[it.id] = 0;
+  }
+  const res = api.computePaei(ans);
+  assert.equal(res.code, "P-Ei", "computes exact PAEI code P-Ei");
+  const shareSum = Object.values(res.shares).reduce((a, b) => a + (b || 0), 0);
+  assert.ok(Math.abs(shareSum - 100) <= 1, "PAEI percentage shares sum to 100%");
+  assert.match(api.renderPieSvg(res), /id="paeiChartSvg"/, "renders PAEI pie SVG");
+  assert.match(api.renderBarsSvg(res), /id="paeiBarsSvg"/, "renders PAEI bars SVG");
+
+  const menu = require(path.join(ROOT, "assets/psy-menu.js"));
+  const wnav = require(path.join(ROOT, "wheel/wheel-nav.js"));
+  for (const q of ["paei", "адизес", "управленческий код"]) {
+    assert.ok(
+      menu.filterSections(q, "all").some(s => s.items.some(i => i.path === "psychology/adizes-paei/")),
+      `psy-menu finds adizes-paei by "${q}"`
+    );
+  }
+  assert.ok(wnav.SECTIONS.some(s => s.items.some(i => i.path === "psychology/adizes-paei/")), "wheel-nav includes adizes-paei");
+  assert.ok(read("index.html").includes("./psychology/adizes-paei/"), "index.html links adizes-paei");
+  assert.ok(read("psychology/index.html").includes("./adizes-paei/"), "psychology/index.html links adizes-paei");
+  assert.ok(read("psychology/profile-hub.html").includes("psy_adizes_paei_v1"), "profile-hub tracks psy_adizes_paei_v1");
+  assert.ok(read("psychology/qa.html").includes("./adizes-paei/"), "qa.html lists adizes-paei");
+});
+
+test("lencioni-dysfunctions: 25 direct/reverse items, foundation-first bottleneck, 5-level pyramid SVG and wiring", () => {
+  const html = read("psychology/lencioni-dysfunctions/index.html");
+  assert.match(html, /html\[data-theme="light"\],html\[data-psy-theme="light"\]/, "lencioni-dysfunctions supports both light theme attributes");
+  const scripts = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m => m[1]);
+  const sandbox = { window: {}, console };
+  vm.runInNewContext(scripts[scripts.length - 1], sandbox);
+  const api = sandbox.window.__LENCIONI_TEAM__;
+  assert.ok(api, "__LENCIONI_TEAM__ exported");
+  assert.equal(api.LEVELS.length, 5, "5 pyramid levels");
+  assert.equal(api.ITEMS.length, 25, "25 items");
+  assert.ok(api.ITEMS.some(i => i.rev), "includes reverse-scored items");
+
+  const rEmpty = api.computeLencioni({});
+  assert.equal(rEmpty.overallHealth, null, "empty answers preserve Residual null health");
+
+  // Low trust (level 1), high everything else => root bottleneck must be level 1 (trust)
+  const ans = {};
+  for (const it of api.ITEMS) {
+    if (it.lv === "trust") ans[it.id] = it.rev ? 5 : 1;
+    else ans[it.id] = it.rev ? 1 : 5;
+  }
+  const res = api.computeLencioni(ans);
+  assert.equal(res.rootBottleneck.id, "trust", "foundation-first root bottleneck identifies trust");
+  assert.match(api.renderPyramidSvg(res), /id="lencioniPyramidSvg"/, "renders 5-level pyramid SVG");
+
+  const menu = require(path.join(ROOT, "assets/psy-menu.js"));
+  const wnav = require(path.join(ROOT, "wheel/wheel-nav.js"));
+  for (const q of ["ленсиони", "пороки команды", "психологическая безопасность"]) {
+    assert.ok(
+      menu.filterSections(q, "all").some(s => s.items.some(i => i.path === "psychology/lencioni-dysfunctions/")),
+      `psy-menu finds lencioni-dysfunctions by "${q}"`
+    );
+  }
+  assert.ok(wnav.SECTIONS.some(s => s.items.some(i => i.path === "psychology/lencioni-dysfunctions/")), "wheel-nav includes lencioni-dysfunctions");
+  assert.ok(read("index.html").includes("./psychology/lencioni-dysfunctions/"), "index.html links lencioni-dysfunctions");
+  assert.ok(read("psychology/index.html").includes("./lencioni-dysfunctions/"), "psychology/index.html links lencioni-dysfunctions");
+  assert.ok(read("psychology/profile-hub.html").includes("psy_lencioni_team_v1"), "profile-hub tracks psy_lencioni_team_v1");
+  assert.ok(read("psychology/qa.html").includes("./lencioni-dysfunctions/"), "qa.html lists lencioni-dysfunctions");
+});
+
+test("gallup-q12-engagement: 16 items across 4 tiers + eNPS 0-10 + Residual + SVG and wiring", () => {
+  const html = read("psychology/gallup-q12-engagement/index.html");
+  assert.match(html, /html\[data-theme="light"\],html\[data-psy-theme="light"\]/, "gallup-q12-engagement supports both light theme attributes");
+  const scripts = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m => m[1]);
+  const sandbox = { window: {}, console };
+  vm.runInNewContext(scripts[scripts.length - 1], sandbox);
+  const api = sandbox.window.__GALLUP_Q12__;
+  assert.ok(api, "__GALLUP_Q12__ exported");
+  assert.equal(api.TIERS.length, 4, "4 engagement tiers");
+  assert.equal(api.ITEMS.length, 16, "16 Q12+ indicators");
+
+  const rEmpty = api.computeQ12({}, null);
+  assert.equal(rEmpty.overallPct, null, "empty Q12 preserves Residual null");
+  assert.equal(rEmpty.enpsVal, null, "empty eNPS preserves Residual null");
+
+  const ans = {};
+  for (const it of api.ITEMS) ans[it.id] = 5;
+  const res = api.computeQ12(ans, 9);
+  assert.equal(res.overallPct, 100);
+  assert.equal(res.enpsVal, 9);
+  assert.match(api.renderQ12Svg(res), /id="q12ChartSvg"/, "renders Q12+ & eNPS SVG");
+
+  const menu = require(path.join(ROOT, "assets/psy-menu.js"));
+  const wnav = require(path.join(ROOT, "wheel/wheel-nav.js"));
+  for (const q of ["q12", "enps", "вовлечённость", "оргклимат"]) {
+    assert.ok(
+      menu.filterSections(q, "all").some(s => s.items.some(i => i.path === "psychology/gallup-q12-engagement/")),
+      `psy-menu finds gallup-q12-engagement by "${q}"`
+    );
+  }
+  assert.ok(wnav.SECTIONS.some(s => s.items.some(i => i.path === "psychology/gallup-q12-engagement/")), "wheel-nav includes gallup-q12-engagement");
+  assert.ok(read("index.html").includes("./psychology/gallup-q12-engagement/"), "index.html links gallup-q12-engagement");
+  assert.ok(read("psychology/index.html").includes("./gallup-q12-engagement/"), "psychology/index.html links gallup-q12-engagement");
+  assert.ok(read("psychology/profile-hub.html").includes("psy_gallup_q12_v1"), "profile-hub tracks psy_gallup_q12_v1");
+  assert.ok(read("psychology/qa.html").includes("./gallup-q12-engagement/"), "qa.html lists gallup-q12-engagement");
 });

@@ -1066,6 +1066,62 @@ const REGISTRY = [
     }
   },
   {
+    id: "ocai-culture",
+    group: "Организационная психодиагностика",
+    title: "OCAI · Организационная культура (Камерон и Куинн)",
+    href: "./ocai-culture/",
+    historyKeys: ["psy_ocai_culture_v1"],
+    draftKeys: ["psy_ocai_culture_draft_v1"],
+    summarize: (hist) => {
+      const latest = hist[0];
+      if (!latest) return "";
+      const tension = latest.tensionIndex == null ? "Остаток" : `${latest.tensionIndex} п.`;
+      return `Сейчас: ${latest.dominantNow || "—"} → Желаемое: ${latest.dominantPref || "—"} · Сдвиг: ${tension} · Измерений: ${latest.ratedCount || 0}/6`;
+    }
+  },
+  {
+    id: "adizes-paei",
+    group: "Организационная психодиагностика",
+    title: "PAEI · Управленческий код (И. Адизес)",
+    href: "./adizes-paei/",
+    historyKeys: ["psy_adizes_paei_v1"],
+    draftKeys: ["psy_adizes_paei_draft_v1"],
+    summarize: (hist) => {
+      const latest = hist[0];
+      if (!latest) return "";
+      return `Код: ${latest.code || "—"} · ${latest.archetype || ""}`;
+    }
+  },
+  {
+    id: "lencioni-dysfunctions",
+    group: "Организационная психодиагностика",
+    title: "5 пороков команды (П. Ленсиони)",
+    href: "./lencioni-dysfunctions/",
+    historyKeys: ["psy_lencioni_team_v1"],
+    draftKeys: ["psy_lencioni_team_draft_v1"],
+    summarize: (hist) => {
+      const latest = hist[0];
+      if (!latest) return "";
+      const h = latest.overallHealth == null ? "Остаток" : `${latest.overallHealth}%`;
+      return `Здоровье команды: ${h} · Корневой фокус: ${latest.rootFocus || "—"}`;
+    }
+  },
+  {
+    id: "gallup-q12-engagement",
+    group: "Организационная психодиагностика",
+    title: "Q12+ и eNPS · Вовлечённость и оргклимат",
+    href: "./gallup-q12-engagement/",
+    historyKeys: ["psy_gallup_q12_v1"],
+    draftKeys: ["psy_gallup_q12_draft_v1"],
+    summarize: (hist) => {
+      const latest = hist[0];
+      if (!latest) return "";
+      const q = latest.overallPct == null ? "Остаток" : `${latest.overallPct}%`;
+      const e = latest.enpsVal == null ? "Остаток" : `${latest.enpsVal}/10`;
+      return `Вовлечённость: ${q} · eNPS: ${e} · ${latest.band || ""}`;
+    }
+  },
+  {
     id: "vibecoding-vs-classic",
     group: "Профессиональные и навыки",
     title: "Структура ↔ Вайб (SV-14): программирование и вайбкодинг",
