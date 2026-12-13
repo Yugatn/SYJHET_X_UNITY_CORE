@@ -1,0 +1,18 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a51682a10cc6f54506ad03a79fc68394, type: 3}
+  m_Name: Codex_thesis_street_mirror
+  m_EditorClassIdentifier: 
+  Id: thesis_street_mirror
+  Title: Зеркало улицы
+  Text: Сверху город — клетки и стрелки. Снизу — дворы, где мои указы превращаются в слухи. Обе карты настоящие.
+  Unlock: 5

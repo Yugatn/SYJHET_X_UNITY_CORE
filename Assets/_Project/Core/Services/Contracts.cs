@@ -114,3 +114,15 @@ namespace AmbivalentSolipsism.Core.Services
         void AttemptFlee();
     }
 }
+
+namespace AmbivalentSolipsism.Core.Services
+{
+    // Кодекс Амбивалентности: UI читает только открытые тезисы,
+    // META-сервис открывает их по событиям шины.
+    public interface ICodexService
+    {
+        bool IsUnlocked(string entryId);
+        System.Collections.Generic.IReadOnlyList<string> UnlockedIds { get; }
+        void Restore(System.Collections.Generic.IEnumerable<string> unlockedIds);
+    }
+}

@@ -211,3 +211,12 @@ namespace AmbivalentSolipsism.Core.Events
         { FactionId = factionId; Influence = influence; Delta = delta; }
     }
 }
+
+namespace AmbivalentSolipsism.Core.Events
+{
+    public readonly struct CodexUnlockedEvent
+    {
+        public readonly string EntryId;
+        public CodexUnlockedEvent(string entryId) { EntryId = entryId; }
+    }
+}

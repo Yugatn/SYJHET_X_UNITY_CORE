@@ -1,0 +1,18 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a51682a10cc6f54506ad03a79fc68394, type: 3}
+  m_Name: Codex_thesis_price_of_silence
+  m_EditorClassIdentifier: 
+  Id: thesis_price_of_silence
+  Title: Цена молчания
+  Text: Противоречие не разрушает государство. Его разрушает молчание о противоречии. Диссонанс — это счёт за невысказанное.
+  Unlock: 2

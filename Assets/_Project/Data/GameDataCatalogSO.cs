@@ -22,6 +22,7 @@ namespace AmbivalentSolipsism.Data
         public List<FactionDataSO> Factions = new List<FactionDataSO>();
         public List<StealthMissionDataSO> StealthMissions = new List<StealthMissionDataSO>();
         public List<ReformDataSO> Reforms = new List<ReformDataSO>();
+        public List<CodexEntryDataSO> Codex = new List<CodexEntryDataSO>();
 
         public BuildingDataSO FindBuilding(string id) { return Buildings.Find(b => b != null && b.Id == id); }
         public DecreeDataSO FindDecree(string id) { return Decrees.Find(d => d != null && d.Id == id); }

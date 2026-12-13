@@ -299,6 +299,30 @@ namespace AmbivalentSolipsism.EditorTools
             ulyanovsk.BonusDescription = "Воспоминание добыто в библиотеке. Слово усилено: город услышал себя.";
             EditorUtility.SetDirty(ulyanovsk);
             catalog.StealthMissions = new List<StealthMissionDataSO> { ulyanovsk };
+
+            // --- Кодекс Амбивалентности (IMP-006) ---
+            EnsureFolder(Root + "/Codex");
+            catalog.Codex = new List<CodexEntryDataSO>
+            {
+                CreateCodex("thesis_two_truths", "Две правды", CodexUnlock.OnStart,
+                    "Реальность дана мне только через моё восприятие. Но восприятие миллионов — тоже реальность. Я не выбираю между двумя истинами: я удерживаю обе."),
+                CreateCodex("thesis_first_reform", "Слово становится делом", CodexUnlock.FirstReform,
+                    "Реформа — это не описание мира. Это приказание миру стать другим. И мир слушается — пока страна верит голосу."),
+                CreateCodex("thesis_price_of_silence", "Цена молчания", CodexUnlock.FirstContradiction,
+                    "Противоречие не разрушает государство. Его разрушает молчание о противоречии. Диссонанс — это счёт за невысказанное."),
+                CreateCodex("thesis_explanation", "Объяснение как власть", CodexUnlock.FirstExplanation,
+                    "Объяснить — значит удержать две правды в одной рамке. Кто умеет объяснять, тому не нужно выбирать."),
+                CreateCodex("thesis_two_voices", "Два голоса", CodexUnlock.AmbivalentSpeech,
+                    "Сегодня я говорил двумя голосами сразу — и страна не распалась. Она выдохнула. Сложность утомляет, но лёгкая ложь убивает быстрее."),
+                CreateCodex("thesis_street_mirror", "Зеркало улицы", CodexUnlock.StealthComplete,
+                    "Сверху город — клетки и стрелки. Снизу — дворы, где мои указы превращаются в слухи. Обе карты настоящие."),
+                CreateCodex("thesis_crack", "Трещина", CodexUnlock.HighDissonance,
+                    "Когда объяснений не хватает, реальность начинает двоиться. Аномалия — это не поломка мира. Это мир, в который перестали верить одинаково."),
+            };
+            central.PhilosophyNote = "Я не выбираю между двумя истинами. Я выбираю обе — и объясняю, почему это не безумие, а воля.";
+            liberal.PhilosophyNote = "Одна рука держит, вторая отпускает. Страна — не кулак и не ладонь, а обе руки сразу.";
+            wordInstitute.PhilosophyNote = "Институт учит страну говорить «и» вместо «или».";
+            EditorUtility.SetDirty(central); EditorUtility.SetDirty(liberal); EditorUtility.SetDirty(wordInstitute);
             catalog.Reforms = new List<ReformDataSO> { central, liberal, wordInstitute };
             EditorUtility.SetDirty(catalog);
 
@@ -391,6 +415,12 @@ namespace AmbivalentSolipsism.EditorTools
             GameObject modeModuleGo = new GameObject("ModeModule");
             modeModuleGo.AddComponent<ModeModuleInstaller>();
 
+            GameObject codexModuleGo = new GameObject("CodexModule");
+            codexModuleGo.AddComponent<CodexModuleInstaller>();
+
+            GameObject codexPanelGo = new GameObject("CodexPanel");
+            codexPanelGo.AddComponent<CodexPanel>();
+
             EnsureFolder("Assets/_Project/Scenes");
             EditorSceneManager.SaveScene(scene, "Assets/_Project/Scenes/L01_Strategy_Revolution.unity");
             Debug.Log("Амбивалентный Солипсизм: сцена Assets/_Project/Scenes/L01_Strategy_Revolution.unity создана. Откройте её и нажмите Play.");
@@ -430,6 +460,14 @@ namespace AmbivalentSolipsism.EditorTools
             EnsureFolder("Assets/_Project/Scenes");
             EditorSceneManager.SaveScene(scene, "Assets/_Project/Scenes/L02_Stealth_Ulyanovsk.unity");
             Debug.Log("Амбивалентный Солипсизм: сцена стелса L02_Stealth_Ulyanovsk создана. Уровень соберёт StealthBootstrap при запуске.");
+        }
+
+        private static CodexEntryDataSO CreateCodex(string id, string title, CodexUnlock unlock, string text)
+        {
+            CodexEntryDataSO asset = CreateAsset<CodexEntryDataSO>(Root + "/Codex/Codex_" + id + ".asset");
+            asset.Id = id; asset.Title = title; asset.Unlock = unlock; asset.Text = text;
+            EditorUtility.SetDirty(asset);
+            return asset;
         }
 
         private static ResourceAmount Amt(ResourceDataSO resource, float amount)

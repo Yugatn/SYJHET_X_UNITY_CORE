@@ -279,6 +279,7 @@ namespace AmbivalentSolipsism.Strategy
                 ActiveReforms = _reforms != null ? new System.Collections.Generic.List<string>(_reforms.ActiveReformIds) : new System.Collections.Generic.List<string>(),
                 Factions = ServiceLocator.TryGet<IFactionService>(out IFactionService factionService) && factionService != null ? factionService.CaptureEntries() : new System.Collections.Generic.List<FactionEntry>(),
                 Dissonance = _dissonance != null ? _dissonance.Dissonance : 0f,
+                CodexUnlocked = ServiceLocator.TryGet<ICodexService>(out ICodexService codexService) && codexService != null ? new System.Collections.Generic.List<string>(codexService.UnlockedIds) : new System.Collections.Generic.List<string>(),
                 Resources = Wallet.ToSaveEntries()
             };
             IReadOnlyList<BuildingInstance> buildings = Construction.Buildings;
@@ -317,6 +318,7 @@ namespace AmbivalentSolipsism.Strategy
             if (_reforms != null) _reforms.RestoreActive(data.ActiveReforms);
             if (_dissonance != null) _dissonance.Restore(data.Dissonance);
             if (ServiceLocator.TryGet<IFactionService>(out IFactionService factions) && factions != null) factions.Restore(data.Factions);
+            if (ServiceLocator.TryGet<ICodexService>(out ICodexService codex) && codex != null) codex.Restore(data.CodexUnlocked);
             Won = false; Lost = false;
             RefreshBuildingViews();
             if (_catalog.Waves.Count > 0) Waves.StartWave(_catalog.Waves[0]);

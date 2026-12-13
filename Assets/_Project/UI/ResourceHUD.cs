@@ -129,7 +129,25 @@ namespace AmbivalentSolipsism.UI
                 hint = " — объясните противоречия через Слово";
             _dissonanceText.text = "Диссонанс: " + Mathf.RoundToInt(e.Dissonance) + "%" + (e.Dissonance >= 70f ? "  (!)" : "") + hint;
         }
-        private void OnReformEnacted(ReformEnactedEvent e) { SetStatus("Реформа принята: " + e.ReformId); }
+        private void OnReformEnacted(ReformEnactedEvent e)
+        {
+            SetStatus("Реформа принята: " + e.ReformId);
+            // Противоречивая реформа получает философскую вставку из данных:
+            // Югатн объясняет стране (и игроку), почему две правды — не ошибка.
+            if (!ServiceLocator.TryGet<AmbivalentSolipsism.Data.GameDataCatalogSO>(out AmbivalentSolipsism.Data.GameDataCatalogSO catalog) || catalog == null) return;
+            AmbivalentSolipsism.Data.ReformDataSO reform = catalog.FindReform(e.ReformId);
+            if (reform == null || reform.Contradicts == null || string.IsNullOrEmpty(reform.PhilosophyNote)) return;
+            if (!ServiceLocator.TryGet<IReformService>(out IReformService reforms) || reforms == null) return;
+            for (int i = 0; i < reform.Contradicts.Count; i++)
+            {
+                AmbivalentSolipsism.Data.ReformDataSO other = reform.Contradicts[i];
+                if (other != null && reforms.IsActive(other.Id))
+                {
+                    SetStatus("Югатн: " + reform.PhilosophyNote);
+                    return;
+                }
+            }
+        }
         private void OnFactionChanged(FactionInfluenceChangedEvent e) { RefreshFactions(); }
 
         public void RefreshFactions()

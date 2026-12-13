@@ -17,6 +17,7 @@ MonoBehaviour:
   Branch: 2
   Philosophy: 4
   Description: Слово становится учреждением и учит общество держать противоречия.
+  PhilosophyNote: Институт учит страну говорить «и» вместо «или».
   CostWord: 15
   CostMetal: 0
   EnactmentSeconds: 30

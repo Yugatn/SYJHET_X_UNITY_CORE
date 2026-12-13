@@ -26,6 +26,8 @@ namespace AmbivalentSolipsism.Data
         public ReformBranch Branch = ReformBranch.Political;
         public PhilosophyLine Philosophy = PhilosophyLine.Ambivalence;
         [TextArea] public string Description;
+        // Философская вставка: цитата Югатна при противоречии и строка в Кодексе.
+        [TextArea] public string PhilosophyNote;
         public float CostWord = 10f;
         public float CostMetal;
         public float EnactmentSeconds = 20f;

@@ -72,3 +72,12 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 325798620bb64678aa5c6c5027b0b866, type: 2}
   - {fileID: 11400000, guid: 546eb1a29f09a42fc74d8bb18d6a047b, type: 2}
   - {fileID: 11400000, guid: 5c046635a1bc579bce51702f85fe6d09, type: 2}
+
+  Codex:
+  - {fileID: 11400000, guid: ca7c131c529b0b92274322807b51a967, type: 2}
+  - {fileID: 11400000, guid: c96a84048d00874c5d7b21ba50ad6201, type: 2}
+  - {fileID: 11400000, guid: b54b069b5db26bf18065e52e77107acd, type: 2}
+  - {fileID: 11400000, guid: 5e9735a456c8b6b8821f7d529be56f14, type: 2}
+  - {fileID: 11400000, guid: 2a442487421d739624c06445978b4814, type: 2}
+  - {fileID: 11400000, guid: 021b3fea2929b7b1997e1c94fc1d022b, type: 2}
+  - {fileID: 11400000, guid: 704efacf49fdcae3d4fee5772f20a926, type: 2}

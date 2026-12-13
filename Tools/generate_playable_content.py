@@ -44,6 +44,7 @@ CS = {
     "EconomySettingsSO": "Assets/_Project/Data/EconomySettingsSO.cs",
     "StealthSettingsSO": "Assets/_Project/Data/StealthSettingsSO.cs",
     "StealthMissionDataSO": "Assets/_Project/Data/StealthMissionDataSO.cs",
+    "CodexEntryDataSO": "Assets/_Project/Data/CodexEntryDataSO.cs",
     "RecipeDataSO": "Assets/_Project/Data/RecipeDataSO.cs",
     "GameDataCatalogSO": "Assets/_Project/Data/GameDataCatalogSO.cs",
     "ReformDataSO": "Assets/_Project/Data/ReformDataSO.cs",
@@ -291,6 +292,7 @@ def reform(rel, name, fields):
 reform(ref_central, "Reform_Centralization",
     "  Id: reform_centralization\n  DisplayName: Жесткая централизация\n  Branch: 1\n  Philosophy: 0\n"
     "  Description: Власть собирается в одних руках ради скорости решений.\n"
+    "  PhilosophyNote: Я не выбираю между двумя истинами. Я выбираю обе — и объясняю, почему это не безумие, а воля.\n"
     "  CostWord: 10\n  CostMetal: 0\n  EnactmentSeconds: 20\n  ProductionMultiplier: 1.15\n"
     "  PanicDelta: 5\n  DissonanceOnContradiction: 30\n  Explainability: 30\n  DissonanceDecayBonusPerMinute: 0\n"
     "  Requires: []\n  Contradicts:" + ref_list([ref_liberal]) +
@@ -302,6 +304,7 @@ reform(ref_central, "Reform_Centralization",
 reform(ref_liberal, "Reform_Liberalization",
     "  Id: reform_liberalization\n  DisplayName: Либерализация\n  Branch: 1\n  Philosophy: 2\n"
     "  Description: Инициатива спускается вниз, к улицам и мастерским.\n"
+    "  PhilosophyNote: Одна рука держит, вторая отпускает. Страна — не кулак и не ладонь, а обе руки сразу.\n"
     "  CostWord: 10\n  CostMetal: 0\n  EnactmentSeconds: 20\n  ProductionMultiplier: 1.05\n"
     "  PanicDelta: -5\n  DissonanceOnContradiction: 30\n  Explainability: 30\n  DissonanceDecayBonusPerMinute: 0\n"
     "  Requires: []\n  Contradicts:" + ref_list([ref_central]) +
@@ -313,6 +316,7 @@ reform(ref_liberal, "Reform_Liberalization",
 reform(ref_word, "Reform_WordInstitute",
     "  Id: reform_word_institute\n  DisplayName: Институт Слова\n  Branch: 2\n  Philosophy: 4\n"
     "  Description: Слово становится учреждением и учит общество держать противоречия.\n"
+    "  PhilosophyNote: Институт учит страну говорить «и» вместо «или».\n"
     "  CostWord: 15\n  CostMetal: 0\n  EnactmentSeconds: 30\n  ProductionMultiplier: 1\n"
     "  PanicDelta: -3\n  DissonanceOnContradiction: 0\n  Explainability: 45\n  DissonanceDecayBonusPerMinute: 2\n"
     "  Requires: []\n  Contradicts: []\n"
@@ -367,6 +371,29 @@ faction(fac_old, "Faction_OldRegime", "oldregime", "Старорежимники
 faction(fac_street, "Faction_Street", "street", "Улица", 40,
     "Реальность — это то, что можно взять. Остальное — разговоры.", 3)
 
+COD = "Assets/_Project/Data/Codex/"
+codex_entries = [
+    (COD + "Codex_TwoTruths.asset", "thesis_two_truths", "Две правды", 0,
+     "Реальность дана мне только через моё восприятие. Но восприятие миллионов — тоже реальность. Я не выбираю между двумя истинами: я удерживаю обе."),
+    (COD + "Codex_FirstReform.asset", "thesis_first_reform", "Слово становится делом", 1,
+     "Реформа — это не описание мира. Это приказание миру стать другим. И мир слушается — пока страна верит голосу."),
+    (COD + "Codex_PriceOfSilence.asset", "thesis_price_of_silence", "Цена молчания", 2,
+     "Противоречие не разрушает государство. Его разрушает молчание о противоречии. Диссонанс — это счёт за невысказанное."),
+    (COD + "Codex_Explanation.asset", "thesis_explanation", "Объяснение как власть", 3,
+     "Объяснить — значит удержать две правды в одной рамке. Кто умеет объяснять, тому не нужно выбирать."),
+    (COD + "Codex_TwoVoices.asset", "thesis_two_voices", "Два голоса", 4,
+     "Сегодня я говорил двумя голосами сразу — и страна не распалась. Она выдохнула. Сложность утомляет, но лёгкая ложь убивает быстрее."),
+    (COD + "Codex_StreetMirror.asset", "thesis_street_mirror", "Зеркало улицы", 5,
+     "Сверху город — клетки и стрелки. Снизу — дворы, где мои указы превращаются в слухи. Обе карты настоящие."),
+    (COD + "Codex_Crack.asset", "thesis_crack", "Трещина", 6,
+     "Когда объяснений не хватает, реальность начинает двоиться. Аномалия — это не поломка мира. Это мир, в который перестали верить одинаково."),
+]
+codex_rels = []
+for rel, cid, title, unlock, text in codex_entries:
+    so_asset(rel, "CodexEntryDataSO", "Codex_" + cid,
+             "  Id: %s\n  Title: %s\n  Text: %s\n  Unlock: %s\n" % (cid, title, text, unlock))
+    codex_rels.append(rel)
+
 mission = "Assets/_Project/Data/Missions/Mission_UlyanovskMemory.asset"
 so_asset(mission, "StealthMissionDataSO", "Mission_UlyanovskMemory",
     "  Id: ulyanovsk_memory\n  DisplayName: Ульяновск: Тени Прошлого\n  Target: 2\n"
@@ -383,7 +410,8 @@ so_asset(catalog, "GameDataCatalogSO", "GameDataCatalog",
     "  Decrees:" + ref_list([market_dec, waste_dec, subsidies_dec]) +
     "  Speeches:" + ref_list([speech, order_speech, ambivalent_speech]) +
     "  Recipes:" + ref_list([recipe_flour, recipe_bread, recipe_parts, recipe_plastic]) +
-    "  Ministers: []\n  Factions:" + ref_list([fac_loyal, fac_radical, fac_techno, fac_old, fac_street]) + "\n  StealthMissions:" + ref_list([mission]) + "  Reforms:" + ref_list([ref_central, ref_liberal, ref_word]))
+    "  Ministers: []\n  Factions:" + ref_list([fac_loyal, fac_radical, fac_techno, fac_old, fac_street]) + "\n  StealthMissions:" + ref_list([mission]) + "  Reforms:" + ref_list([ref_central, ref_liberal, ref_word]) +
+    "\n  Codex:" + ref_list(codex_rels))
 
 # .meta for all C# scripts and folders under Assets
 for dirpath, dirnames, filenames in os.walk(os.path.join(ROOT, "Assets")):
@@ -932,9 +960,67 @@ MonoBehaviour:
   _stealthScene: L02_Stealth_Ulyanovsk
 """
 mode_block = mode_block.replace("MODE_GUID", mode_guid)
+codex_installer_guid = guid_for("Assets/_Project/Meta/CodexModuleInstaller.cs")
+codex_panel_guid = guid_for("Assets/_Project/UI/CodexPanel.cs")
+
+def module_block(anchor, name, script_guid, extra_fields):
+    go_id = anchor + "1"
+    tr_id = anchor + "2"
+    mb_id = anchor + "3"
+    block = """--- !u!1 &GO_ID
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: TR_ID}
+  - component: {fileID: MB_ID}
+  m_Layer: 0
+  m_Name: BLOCK_NAME
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &TR_ID
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: GO_ID}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &MB_ID
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: GO_ID}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: SCRIPT_GUID, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+EXTRA_FIELDS"""
+    return (block.replace("GO_ID", go_id).replace("TR_ID", tr_id)
+            .replace("MB_ID", mb_id).replace("BLOCK_NAME", name)
+            .replace("SCRIPT_GUID", script_guid).replace("EXTRA_FIELDS", extra_fields))
+
+codex_block = module_block("800", "CodexModule", codex_installer_guid, "")
+panel_block = module_block("900", "CodexPanel", codex_panel_guid, "")
 roots_marker = "--- !u!1660057539 &9223372036854775807"
-scene = scene.replace("  - {fileID: 6002}\n", "  - {fileID: 6002}\n  - {fileID: 7002}\n")
-scene = scene.replace(roots_marker, mode_block + roots_marker)
+scene = scene.replace("  - {fileID: 6002}\n", "  - {fileID: 6002}\n  - {fileID: 7002}\n  - {fileID: 8002}\n  - {fileID: 9002}\n")
+scene = scene.replace(roots_marker, mode_block + codex_block + panel_block + roots_marker)
 write(scene_rel, scene)
 write(scene_rel + ".meta", meta_default(scene_rel))
 

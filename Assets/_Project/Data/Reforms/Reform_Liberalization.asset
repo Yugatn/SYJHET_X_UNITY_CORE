@@ -17,6 +17,7 @@ MonoBehaviour:
   Branch: 1
   Philosophy: 2
   Description: Инициатива спускается вниз, к улицам и мастерским.
+  PhilosophyNote: Одна рука держит, вторая отпускает. Страна — не кулак и не ладонь, а обе руки сразу.
   CostWord: 10
   CostMetal: 0
   EnactmentSeconds: 20

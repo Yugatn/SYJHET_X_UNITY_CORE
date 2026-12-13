@@ -420,6 +420,86 @@ namespace AmbivalentSolipsism.Tests
             Assert.AreEqual(100f, AmbivalentSolipsism.Core.DissonanceMath.Clamp(140f));
         }
 
+        private static AmbivalentSolipsism.Data.CodexEntryDataSO MakeCodex(string id, AmbivalentSolipsism.Data.CodexUnlock unlock)
+        {
+            AmbivalentSolipsism.Data.CodexEntryDataSO entry = ScriptableObject.CreateInstance<AmbivalentSolipsism.Data.CodexEntryDataSO>();
+            entry.Id = id;
+            entry.Title = id;
+            entry.Text = "text";
+            entry.Unlock = unlock;
+            return entry;
+        }
+
+        [Test]
+        public void Codex_Unlocks_ByEvents_AndRestores()
+        {
+            EventBus bus = new EventBus();
+            AmbivalentSolipsism.Data.GameDataCatalogSO catalog = ScriptableObject.CreateInstance<AmbivalentSolipsism.Data.GameDataCatalogSO>();
+            AmbivalentSolipsism.Data.CodexEntryDataSO eStart = MakeCodex("thesis_start", AmbivalentSolipsism.Data.CodexUnlock.OnStart);
+            AmbivalentSolipsism.Data.CodexEntryDataSO eReform = MakeCodex("thesis_reform", AmbivalentSolipsism.Data.CodexUnlock.FirstReform);
+            AmbivalentSolipsism.Data.CodexEntryDataSO eContr = MakeCodex("thesis_contradiction", AmbivalentSolipsism.Data.CodexUnlock.FirstContradiction);
+            AmbivalentSolipsism.Data.CodexEntryDataSO eExpl = MakeCodex("thesis_explanation", AmbivalentSolipsism.Data.CodexUnlock.FirstExplanation);
+            AmbivalentSolipsism.Data.CodexEntryDataSO eAmb = MakeCodex("thesis_ambivalent", AmbivalentSolipsism.Data.CodexUnlock.AmbivalentSpeech);
+            AmbivalentSolipsism.Data.CodexEntryDataSO eStealth = MakeCodex("thesis_stealth", AmbivalentSolipsism.Data.CodexUnlock.StealthComplete);
+            AmbivalentSolipsism.Data.CodexEntryDataSO eHigh = MakeCodex("thesis_crack", AmbivalentSolipsism.Data.CodexUnlock.HighDissonance);
+            catalog.Codex = new System.Collections.Generic.List<AmbivalentSolipsism.Data.CodexEntryDataSO> { eStart, eReform, eContr, eExpl, eAmb, eStealth, eHigh };
+            AmbivalentSolipsism.Data.SpeechDataSO ambSpeech = ScriptableObject.CreateInstance<AmbivalentSolipsism.Data.SpeechDataSO>();
+            ambSpeech.Id = "ambivalent"; ambSpeech.IsAmbivalent = true;
+            catalog.Speeches = new System.Collections.Generic.List<AmbivalentSolipsism.Data.SpeechDataSO> { ambSpeech };
+
+            CodexService codex = new CodexService(bus, catalog);
+            Assert.IsTrue(codex.IsUnlocked("thesis_start"));
+            Assert.IsFalse(codex.IsUnlocked("thesis_reform"));
+
+            bus.Publish(new AmbivalentSolipsism.Core.Events.ReformEnactedEvent("reform_any"));
+            Assert.IsTrue(codex.IsUnlocked("thesis_reform"));
+
+            bus.Publish(new AmbivalentSolipsism.Core.Events.CognitiveDissonanceChangedEvent(65f, 30f));
+            Assert.IsTrue(codex.IsUnlocked("thesis_contradiction"));
+            Assert.IsFalse(codex.IsUnlocked("thesis_crack"));
+
+            bus.Publish(new AmbivalentSolipsism.Core.Events.CognitiveDissonanceChangedEvent(75f, 10f));
+            Assert.IsTrue(codex.IsUnlocked("thesis_crack"));
+
+            bus.Publish(new AmbivalentSolipsism.Core.Events.ReformExplainedEvent("reform_any", "Hope"));
+            Assert.IsTrue(codex.IsUnlocked("thesis_explanation"));
+
+            bus.Publish(new AmbivalentSolipsism.Core.Events.SpeechPerformedEvent("ambivalent", 12f));
+            Assert.IsTrue(codex.IsUnlocked("thesis_ambivalent"));
+
+            bus.Publish(new AmbivalentSolipsism.Core.Events.StealthCompletedEvent("ulyanovsk_memory", true, 60));
+            Assert.IsTrue(codex.IsUnlocked("thesis_stealth"));
+
+            CodexService restored = new CodexService(bus, catalog);
+            restored.Restore(codex.UnlockedIds);
+            Assert.IsTrue(restored.IsUnlocked("thesis_stealth"));
+            Assert.AreEqual(codex.UnlockedIds.Count, restored.UnlockedIds.Count);
+
+            Object.DestroyImmediate(eStart); Object.DestroyImmediate(eReform);
+            Object.DestroyImmediate(eContr); Object.DestroyImmediate(eExpl);
+            Object.DestroyImmediate(eAmb); Object.DestroyImmediate(eStealth);
+            Object.DestroyImmediate(eHigh); Object.DestroyImmediate(ambSpeech);
+            Object.DestroyImmediate(catalog);
+        }
+
+        [Test]
+        public void Codex_UnlockedEvent_Published_OncePerEntry()
+        {
+            EventBus bus = new EventBus();
+            AmbivalentSolipsism.Data.GameDataCatalogSO catalog = ScriptableObject.CreateInstance<AmbivalentSolipsism.Data.GameDataCatalogSO>();
+            AmbivalentSolipsism.Data.CodexEntryDataSO eReform = MakeCodex("thesis_reform", AmbivalentSolipsism.Data.CodexUnlock.FirstReform);
+            catalog.Codex = new System.Collections.Generic.List<AmbivalentSolipsism.Data.CodexEntryDataSO> { eReform };
+            CodexService codex = new CodexService(bus, catalog);
+            int published = 0;
+            bus.Subscribe<AmbivalentSolipsism.Core.Events.CodexUnlockedEvent>(e => published++);
+            bus.Publish(new AmbivalentSolipsism.Core.Events.ReformEnactedEvent("reform_a"));
+            bus.Publish(new AmbivalentSolipsism.Core.Events.ReformEnactedEvent("reform_b"));
+            Assert.AreEqual(1, published);
+            Assert.IsTrue(codex.IsUnlocked("thesis_reform"));
+            Object.DestroyImmediate(eReform);
+            Object.DestroyImmediate(catalog);
+        }
+
         [Test]
         public void AmbivalentZone_InvertsCoverVisibility()
         {

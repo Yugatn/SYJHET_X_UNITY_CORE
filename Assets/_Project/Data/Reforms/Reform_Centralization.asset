@@ -17,6 +17,7 @@ MonoBehaviour:
   Branch: 1
   Philosophy: 0
   Description: Власть собирается в одних руках ради скорости решений.
+  PhilosophyNote: Я не выбираю между двумя истинами. Я выбираю обе — и объясняю, почему это не безумие, а воля.
   CostWord: 10
   CostMetal: 0
   EnactmentSeconds: 20
