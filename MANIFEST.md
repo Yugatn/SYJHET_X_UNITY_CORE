@@ -1,6 +1,6 @@
-# MANIFEST — AS_ITER_IMP006 (codex)
+# MANIFEST — AS_ITER_IMP007 (finale)
 
-Всего файлов: 338
+Всего файлов: 348
 
 | Путь | Назначение |
 |---|---|
@@ -122,6 +122,8 @@
 | `Assets/_Project/Data/Factions/Faction_Street.asset.meta` | Метаданные Unity (GUID) |
 | `Assets/_Project/Data/Factions/Faction_Technocrats.asset` | ScriptableObject / настройки проекта |
 | `Assets/_Project/Data/Factions/Faction_Technocrats.asset.meta` | Метаданные Unity (GUID) |
+| `Assets/_Project/Data/FinaleSettingsSO.cs` | Код C# |
+| `Assets/_Project/Data/FinaleSettingsSO.cs.meta` | Метаданные Unity (GUID) |
 | `Assets/_Project/Data/GameDataCatalog.asset` | ScriptableObject / настройки проекта |
 | `Assets/_Project/Data/GameDataCatalog.asset.meta` | Метаданные Unity (GUID) |
 | `Assets/_Project/Data/GameDataCatalogSO.cs` | Код C# |
@@ -184,6 +186,8 @@
 | `Assets/_Project/Data/Settings/EconomySettings.asset.meta` | Метаданные Unity (GUID) |
 | `Assets/_Project/Data/Settings/FactionSettings.asset` | ScriptableObject / настройки проекта |
 | `Assets/_Project/Data/Settings/FactionSettings.asset.meta` | Метаданные Unity (GUID) |
+| `Assets/_Project/Data/Settings/FinaleSettings.asset` | ScriptableObject / настройки проекта |
+| `Assets/_Project/Data/Settings/FinaleSettings.asset.meta` | Метаданные Unity (GUID) |
 | `Assets/_Project/Data/Settings/ReformSettings.asset` | ScriptableObject / настройки проекта |
 | `Assets/_Project/Data/Settings/ReformSettings.asset.meta` | Метаданные Unity (GUID) |
 | `Assets/_Project/Data/Settings/StealthSettings.asset` | ScriptableObject / настройки проекта |
@@ -224,6 +228,10 @@
 | `Assets/_Project/Meta/FactionModuleInstaller.cs.meta` | Метаданные Unity (GUID) |
 | `Assets/_Project/Meta/FactionService.cs` | Код C# |
 | `Assets/_Project/Meta/FactionService.cs.meta` | Метаданные Unity (GUID) |
+| `Assets/_Project/Meta/FinaleModuleInstaller.cs` | Код C# |
+| `Assets/_Project/Meta/FinaleModuleInstaller.cs.meta` | Метаданные Unity (GUID) |
+| `Assets/_Project/Meta/FinaleService.cs` | Код C# |
+| `Assets/_Project/Meta/FinaleService.cs.meta` | Метаданные Unity (GUID) |
 | `Assets/_Project/Meta/GameModeController.cs` | Код C# |
 | `Assets/_Project/Meta/GameModeController.cs.meta` | Метаданные Unity (GUID) |
 | `Assets/_Project/Meta/ModeModuleInstaller.cs` | Код C# |
@@ -315,6 +323,8 @@
 | `Assets/_Project/UI/AmbivalentSolipsism.UI.asmdef` | Сборка слоя (asmdef) |
 | `Assets/_Project/UI/CodexPanel.cs` | Код C# |
 | `Assets/_Project/UI/CodexPanel.cs.meta` | Метаданные Unity (GUID) |
+| `Assets/_Project/UI/FinalePanel.cs` | Код C# |
+| `Assets/_Project/UI/FinalePanel.cs.meta` | Метаданные Unity (GUID) |
 | `Assets/_Project/UI/Prefabs.meta` | Метаданные Unity (GUID) |
 | `Assets/_Project/UI/Prefabs/README.md` | Документация |
 | `Assets/_Project/UI/ResourceHUD.cs` | Код C# |

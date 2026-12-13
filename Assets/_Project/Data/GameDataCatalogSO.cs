@@ -10,6 +10,7 @@ namespace AmbivalentSolipsism.Data
         public ReformSettingsSO ReformSettings;
         public DistortionSettingsSO DistortionSettings;
         public FactionSettingsSO FactionSettings;
+        public FinaleSettingsSO FinaleSettings;
         public StealthSettingsSO StealthSettings;
         public List<ResourceDataSO> Resources = new List<ResourceDataSO>();
         public List<BuildingDataSO> Buildings = new List<BuildingDataSO>();

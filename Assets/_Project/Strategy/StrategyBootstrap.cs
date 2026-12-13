@@ -280,6 +280,7 @@ namespace AmbivalentSolipsism.Strategy
                 Factions = ServiceLocator.TryGet<IFactionService>(out IFactionService factionService) && factionService != null ? factionService.CaptureEntries() : new System.Collections.Generic.List<FactionEntry>(),
                 Dissonance = _dissonance != null ? _dissonance.Dissonance : 0f,
                 CodexUnlocked = ServiceLocator.TryGet<ICodexService>(out ICodexService codexService) && codexService != null ? new System.Collections.Generic.List<string>(codexService.UnlockedIds) : new System.Collections.Generic.List<string>(),
+                FinalChoiceId = ServiceLocator.TryGet<IFinaleService>(out IFinaleService finaleService) && finaleService != null ? finaleService.ChosenId : null,
                 Resources = Wallet.ToSaveEntries()
             };
             IReadOnlyList<BuildingInstance> buildings = Construction.Buildings;
@@ -319,6 +320,7 @@ namespace AmbivalentSolipsism.Strategy
             if (_dissonance != null) _dissonance.Restore(data.Dissonance);
             if (ServiceLocator.TryGet<IFactionService>(out IFactionService factions) && factions != null) factions.Restore(data.Factions);
             if (ServiceLocator.TryGet<ICodexService>(out ICodexService codex) && codex != null) codex.Restore(data.CodexUnlocked);
+            if (ServiceLocator.TryGet<IFinaleService>(out IFinaleService finale) && finale != null) finale.Restore(data.FinalChoiceId);
             Won = false; Lost = false;
             RefreshBuildingViews();
             if (_catalog.Waves.Count > 0) Waves.StartWave(_catalog.Waves[0]);

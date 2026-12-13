@@ -16,6 +16,8 @@ MonoBehaviour:
   StealthSettings: {fileID: 11400000, guid: 3e9db6d50c05227375c6ed28fcd4c083, type: 2}
   ReformSettings: {fileID: 11400000, guid: bdad62fe105e65dbe7f392c3348769e8, type: 2}
   DistortionSettings: {fileID: 11400000, guid: 27f5533725e054517f6c288639925899, type: 2}
+  FactionSettings: {fileID: 11400000, guid: b1fa6c7ad9972792b6093e178302d5be, type: 2}
+  FinaleSettings: {fileID: 11400000, guid: d8cb72b535175e89af3d084ac6267aa4, type: 2}
   Resources:
   - {fileID: 11400000, guid: d4d480238daaa24c911d16bcc61ef8db, type: 2}
   - {fileID: 11400000, guid: c5894e1c86a545c8eb5e7204f669b55a, type: 2}

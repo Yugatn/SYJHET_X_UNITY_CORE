@@ -220,3 +220,12 @@ namespace AmbivalentSolipsism.Core.Events
         public CodexUnlockedEvent(string entryId) { EntryId = entryId; }
     }
 }
+
+namespace AmbivalentSolipsism.Core.Events
+{
+    public readonly struct FinaleChosenEvent
+    {
+        public readonly string ChoiceId;
+        public FinaleChosenEvent(string choiceId) { ChoiceId = choiceId; }
+    }
+}

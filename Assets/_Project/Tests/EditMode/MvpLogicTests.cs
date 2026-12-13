@@ -500,6 +500,105 @@ namespace AmbivalentSolipsism.Tests
             Object.DestroyImmediate(catalog);
         }
 
+        private static AmbivalentSolipsism.Data.FinaleSettingsSO MakeFinaleSettings()
+        {
+            AmbivalentSolipsism.Data.FinaleSettingsSO settings = ScriptableObject.CreateInstance<AmbivalentSolipsism.Data.FinaleSettingsSO>();
+            settings.DissonanceThreshold = 30f;
+            settings.CreditsText = "credits";
+            settings.Choices = new System.Collections.Generic.List<AmbivalentSolipsism.Data.FinalChoiceData>
+            {
+                new AmbivalentSolipsism.Data.FinalChoiceData { Id = "symbiosis", Title = "Симбиоз", MinCodexTheses = 3, DissonanceDelta = -20f, WordDelta = 10f, EchoDelta = 5f },
+                new AmbivalentSolipsism.Data.FinalChoiceData { Id = "expansion", Title = "Экспансия", MinWord = 30f, DissonanceDelta = -40f, WordDelta = -20f },
+                new AmbivalentSolipsism.Data.FinalChoiceData { Id = "isolation", Title = "Изоляция", DissonanceDelta = -25f }
+            };
+            return settings;
+        }
+
+        [Test]
+        public void Finale_AvailableAfterDissonance_ChooseAppliesEffects_Once()
+        {
+            ServiceLocator.Clear();
+            EventBus bus = new EventBus();
+            ResourceDataSO word = ScriptableObject.CreateInstance<ResourceDataSO>();
+            word.Id = "word"; word.StartingAmount = 40f; word.StorageCap = 0f;
+            ResourceDataSO echo = ScriptableObject.CreateInstance<ResourceDataSO>();
+            echo.Id = "echo"; echo.StartingAmount = 0f; echo.StorageCap = 0f;
+            ResourceWallet wallet = new ResourceWallet(bus, new[] { word, echo });
+            ServiceLocator.Register<IEconomyService>(wallet);
+
+            CognitiveDissonanceService dissonance = new CognitiveDissonanceService(bus);
+            ServiceLocator.Register<ICognitiveDissonanceService>(dissonance);
+
+            AmbivalentSolipsism.Data.GameDataCatalogSO catalog = ScriptableObject.CreateInstance<AmbivalentSolipsism.Data.GameDataCatalogSO>();
+            AmbivalentSolipsism.Data.CodexEntryDataSO c1 = MakeCodex("thesis_a", AmbivalentSolipsism.Data.CodexUnlock.OnStart);
+            AmbivalentSolipsism.Data.CodexEntryDataSO c2 = MakeCodex("thesis_b", AmbivalentSolipsism.Data.CodexUnlock.OnStart);
+            AmbivalentSolipsism.Data.CodexEntryDataSO c3 = MakeCodex("thesis_c", AmbivalentSolipsism.Data.CodexUnlock.OnStart);
+            catalog.Codex = new System.Collections.Generic.List<AmbivalentSolipsism.Data.CodexEntryDataSO> { c1, c2, c3 };
+            CodexService codex = new CodexService(bus, catalog);
+            ServiceLocator.Register<ICodexService>(codex);
+
+            AmbivalentSolipsism.Data.FinaleSettingsSO finaleSettings = MakeFinaleSettings();
+            catalog.FinaleSettings = finaleSettings;
+            FinaleService finale = new FinaleService(bus, catalog);
+
+            Assert.IsFalse(finale.Available);
+            Assert.IsFalse(finale.CanChoose("symbiosis"));
+
+            dissonance.Add(35f);
+            Assert.IsTrue(finale.Available);
+            Assert.IsTrue(finale.CanChoose("symbiosis"));
+
+            Assert.IsTrue(finale.Choose("symbiosis"));
+            Assert.AreEqual("symbiosis", finale.ChosenId);
+            Assert.AreEqual(50f, wallet.Get("word"), 0.001f);
+            Assert.AreEqual(5f, wallet.Get("echo"), 0.001f);
+            Assert.AreEqual(15f, dissonance.Dissonance, 0.001f);
+            Assert.IsFalse(finale.Choose("expansion"), "Финал выбирается один раз");
+
+            FinaleService restored = new FinaleService(bus, catalog);
+            restored.Restore(finale.ChosenId);
+            Assert.AreEqual("symbiosis", restored.ChosenId);
+            Assert.IsTrue(restored.Available);
+
+            Object.DestroyImmediate(word); Object.DestroyImmediate(echo);
+            Object.DestroyImmediate(c1); Object.DestroyImmediate(c2); Object.DestroyImmediate(c3);
+            Object.DestroyImmediate(finaleSettings); Object.DestroyImmediate(catalog);
+            ServiceLocator.Clear();
+        }
+
+        [Test]
+        public void Finale_ChoiceBlocked_WhenRequirementsUnmet()
+        {
+            ServiceLocator.Clear();
+            EventBus bus = new EventBus();
+            ResourceDataSO word = ScriptableObject.CreateInstance<ResourceDataSO>();
+            word.Id = "word"; word.StartingAmount = 10f; word.StorageCap = 0f;
+            ResourceDataSO echo = ScriptableObject.CreateInstance<ResourceDataSO>();
+            echo.Id = "echo"; echo.StartingAmount = 0f; echo.StorageCap = 0f;
+            ResourceWallet wallet = new ResourceWallet(bus, new[] { word, echo });
+            ServiceLocator.Register<IEconomyService>(wallet);
+            CognitiveDissonanceService dissonance = new CognitiveDissonanceService(bus);
+            ServiceLocator.Register<ICognitiveDissonanceService>(dissonance);
+
+            AmbivalentSolipsism.Data.GameDataCatalogSO catalog = ScriptableObject.CreateInstance<AmbivalentSolipsism.Data.GameDataCatalogSO>();
+            catalog.Codex = new System.Collections.Generic.List<AmbivalentSolipsism.Data.CodexEntryDataSO>();
+            AmbivalentSolipsism.Data.FinaleSettingsSO finaleSettings = MakeFinaleSettings();
+            catalog.FinaleSettings = finaleSettings;
+            FinaleService finale = new FinaleService(bus, catalog);
+
+            dissonance.Add(35f);
+            Assert.IsTrue(finale.Available);
+            Assert.IsFalse(finale.CanChoose("expansion"), "Нужно 30 Слова, есть 10");
+            Assert.IsFalse(finale.CanChoose("symbiosis"), "Нужно 3 тезиса кодекса, есть 0");
+            Assert.IsFalse(finale.Choose("expansion"));
+            Assert.IsTrue(string.IsNullOrEmpty(finale.ChosenId));
+            Assert.IsTrue(finale.CanChoose("isolation"));
+
+            Object.DestroyImmediate(word); Object.DestroyImmediate(echo);
+            Object.DestroyImmediate(finaleSettings); Object.DestroyImmediate(catalog);
+            ServiceLocator.Clear();
+        }
+
         [Test]
         public void AmbivalentZone_InvertsCoverVisibility()
         {

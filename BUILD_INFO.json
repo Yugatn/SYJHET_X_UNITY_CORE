@@ -1,9 +1,9 @@
 {
   "project": "Ambivalent Solipsism",
-  "iteration": "IMP-006",
+  "iteration": "IMP-007",
   "iteration_type": "improvement",
-  "base_version": "AS_ITER_IMP005",
-  "name": "Codex",
+  "base_version": "AS_ITER_IMP006",
+  "name": "Finale",
   "date": "2026-12-13",
   "unity_version": "6000.0.58f2",
   "unity_min": "6000.0.58f2",

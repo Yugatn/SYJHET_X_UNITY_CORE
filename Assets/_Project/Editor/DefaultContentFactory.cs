@@ -300,6 +300,28 @@ namespace AmbivalentSolipsism.EditorTools
             EditorUtility.SetDirty(ulyanovsk);
             catalog.StealthMissions = new List<StealthMissionDataSO> { ulyanovsk };
 
+            // --- Финал Акта III (IMP-007) ---
+            FinaleSettingsSO finaleSettings = CreateAsset<FinaleSettingsSO>(Root + "/Settings/FinaleSettings.asset");
+            finaleSettings.DissonanceThreshold = 30f;
+            finaleSettings.CreditsText = "Амбивалентный Солипсизм не отвечает, какая из правд настоящая. Он спрашивает, умеешь ли ты жить, когда настоящих — две.";
+            finaleSettings.Choices = new List<FinalChoiceData>
+            {
+                new FinalChoiceData { Id = "symbiosis", Title = "Симбиоз", Philosophy = PhilosophyLine.Ambivalence,
+                    Description = "Признать, что Аномалия — не ошибка мира, а другой взгляд на него. Две реальности учатся жить в одной стране.",
+                    Epilogue = "Ты не стал спорить с Аномалией о том, чья реальность настоящая. Вы просто начали сверять карты. Диссонанс не исчез — он стал языком, на котором страна разговаривает с собой.",
+                    MinCodexTheses = 3, DissonanceDelta = -20f, WordDelta = 10f, EchoDelta = 5f },
+                new FinalChoiceData { Id = "expansion", Title = "Экспансия", Philosophy = PhilosophyLine.Order,
+                    Description = "Одна воля, одна правда, одна карта для всех. Противоречия не объясняют — их отменяют приказом и несут дальше.",
+                    Epilogue = "Ты выбрал не удерживать две правды, а оставить одну. Стало тише. Стало ровнее. И где-то на краю карты реальность начала гудеть, как перегруженный генератор.",
+                    MinWord = 30f, DissonanceDelta = -40f, WordDelta = -20f, EchoDelta = 10f },
+                new FinalChoiceData { Id = "isolation", Title = "Изоляция", Philosophy = PhilosophyLine.Survival,
+                    Description = "Закрыть границы и перестать сверяться с чужими реальностями. Снаружи останется только то, о чём мы сами решили помнить.",
+                    Epilogue = "Ты закрыл страну, как закрывают глаза. Мир снаружи не исчез — ты просто перестал проверять. Внутри одной правды тепло. Внутри одной правды тихо. Внутри одной правды — только ты.",
+                    DissonanceDelta = -25f, WordDelta = -10f },
+            };
+            EditorUtility.SetDirty(finaleSettings);
+            catalog.FinaleSettings = finaleSettings;
+
             // --- Кодекс Амбивалентности (IMP-006) ---
             EnsureFolder(Root + "/Codex");
             catalog.Codex = new List<CodexEntryDataSO>
@@ -420,6 +442,12 @@ namespace AmbivalentSolipsism.EditorTools
 
             GameObject codexPanelGo = new GameObject("CodexPanel");
             codexPanelGo.AddComponent<CodexPanel>();
+
+            GameObject finaleModuleGo = new GameObject("FinaleModule");
+            finaleModuleGo.AddComponent<FinaleModuleInstaller>();
+
+            GameObject finalePanelGo = new GameObject("FinalePanel");
+            finalePanelGo.AddComponent<FinalePanel>();
 
             EnsureFolder("Assets/_Project/Scenes");
             EditorSceneManager.SaveScene(scene, "Assets/_Project/Scenes/L01_Strategy_Revolution.unity");

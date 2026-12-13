@@ -45,6 +45,7 @@ CS = {
     "StealthSettingsSO": "Assets/_Project/Data/StealthSettingsSO.cs",
     "StealthMissionDataSO": "Assets/_Project/Data/StealthMissionDataSO.cs",
     "CodexEntryDataSO": "Assets/_Project/Data/CodexEntryDataSO.cs",
+    "FinaleSettingsSO": "Assets/_Project/Data/FinaleSettingsSO.cs",
     "RecipeDataSO": "Assets/_Project/Data/RecipeDataSO.cs",
     "GameDataCatalogSO": "Assets/_Project/Data/GameDataCatalogSO.cs",
     "ReformDataSO": "Assets/_Project/Data/ReformDataSO.cs",
@@ -394,6 +395,24 @@ for rel, cid, title, unlock, text in codex_entries:
              "  Id: %s\n  Title: %s\n  Text: %s\n  Unlock: %s\n" % (cid, title, text, unlock))
     codex_rels.append(rel)
 
+finale_settings = "Assets/_Project/Data/Settings/FinaleSettings.asset"
+so_asset(finale_settings, "FinaleSettingsSO", "FinaleSettings",
+    "  DissonanceThreshold: 30\n"
+    "  CreditsText: Амбивалентный Солипсизм не отвечает, какая из правд настоящая. Он спрашивает, умеешь ли ты жить, когда настоящих — две.\n"
+    "  Choices:\n"
+    "  - Id: symbiosis\n    Title: Симбиоз\n    Philosophy: 4\n"
+    "    Description: Признать, что Аномалия — не ошибка мира, а другой взгляд на него. Две реальности учатся жить в одной стране.\n"
+    "    Epilogue: Ты не стал спорить с Аномалией о том, чья реальность настоящая. Вы просто начали сверять карты. Диссонанс не исчез — он стал языком, на котором страна разговаривает с собой.\n"
+    "    MinWord: 0\n    MinEcho: 0\n    MinCodexTheses: 3\n    DissonanceDelta: -20\n    WordDelta: 10\n    EchoDelta: 5\n"
+    "  - Id: expansion\n    Title: Экспансия\n    Philosophy: 0\n"
+    "    Description: Одна воля, одна правда, одна карта для всех. Противоречия не объясняют — их отменяют приказом и несут дальше.\n"
+    "    Epilogue: Ты выбрал не удерживать две правды, а оставить одну. Стало тише. Стало ровнее. И где-то на краю карты реальность начала гудеть, как перегруженный генератор.\n"
+    "    MinWord: 30\n    MinEcho: 0\n    MinCodexTheses: 0\n    DissonanceDelta: -40\n    WordDelta: -20\n    EchoDelta: 10\n"
+    "  - Id: isolation\n    Title: Изоляция\n    Philosophy: 3\n"
+    "    Description: Закрыть границы и перестать сверяться с чужими реальностями. Снаружи останется только то, о чём мы сами решили помнить.\n"
+    "    Epilogue: Ты закрыл страну, как закрывают глаза. Мир снаружи не исчез — ты просто перестал проверять. Внутри одной правды тепло. Внутри одной правды тихо. Внутри одной правды — только ты.\n"
+    "    MinWord: 0\n    MinEcho: 0\n    MinCodexTheses: 0\n    DissonanceDelta: -25\n    WordDelta: -10\n    EchoDelta: 0\n")
+
 mission = "Assets/_Project/Data/Missions/Mission_UlyanovskMemory.asset"
 so_asset(mission, "StealthMissionDataSO", "Mission_UlyanovskMemory",
     "  Id: ulyanovsk_memory\n  DisplayName: Ульяновск: Тени Прошлого\n  Target: 2\n"
@@ -402,7 +421,7 @@ so_asset(mission, "StealthMissionDataSO", "Mission_UlyanovskMemory",
 
 catalog = "Assets/_Project/Data/GameDataCatalog.asset"
 so_asset(catalog, "GameDataCatalogSO", "GameDataCatalog",
-    "  EconomySettings: %s\n  StealthSettings: %s\n  ReformSettings: %s\n  DistortionSettings: %s\n  Resources:" % (asset_ref(eco), asset_ref(ste), asset_ref(reform_settings), asset_ref(distortion_settings)) +
+    "  EconomySettings: %s\n  StealthSettings: %s\n  ReformSettings: %s\n  DistortionSettings: %s\n  FactionSettings: %s\n  FinaleSettings: %s\n  Resources:" % (asset_ref(eco), asset_ref(ste), asset_ref(reform_settings), asset_ref(distortion_settings), asset_ref(faction_settings), asset_ref(finale_settings)) +
     ref_list([metal, food, energy, word, echo, oil, grain, flour, parts, plastic]) +
     "  Buildings:" + ref_list([hq, gather, bakery, workshop, pvo, farm, mill, generator_b, oilwell, plastic_plant]) +
     "  Drones:" + ref_list([scout, kamikaze, flame, skrebni]) +
@@ -1018,9 +1037,13 @@ EXTRA_FIELDS"""
 
 codex_block = module_block("800", "CodexModule", codex_installer_guid, "")
 panel_block = module_block("900", "CodexPanel", codex_panel_guid, "")
+finale_installer_guid = guid_for("Assets/_Project/Meta/FinaleModuleInstaller.cs")
+finale_panel_guid = guid_for("Assets/_Project/UI/FinalePanel.cs")
+finale_block = module_block("1000", "FinaleModule", finale_installer_guid, "")
+finale_panel_block = module_block("1100", "FinalePanel", finale_panel_guid, "")
 roots_marker = "--- !u!1660057539 &9223372036854775807"
-scene = scene.replace("  - {fileID: 6002}\n", "  - {fileID: 6002}\n  - {fileID: 7002}\n  - {fileID: 8002}\n  - {fileID: 9002}\n")
-scene = scene.replace(roots_marker, mode_block + codex_block + panel_block + roots_marker)
+scene = scene.replace("  - {fileID: 6002}\n", "  - {fileID: 6002}\n  - {fileID: 7002}\n  - {fileID: 8002}\n  - {fileID: 9002}\n  - {fileID: 10002}\n  - {fileID: 11002}\n")
+scene = scene.replace(roots_marker, mode_block + codex_block + panel_block + finale_block + finale_panel_block + roots_marker)
 write(scene_rel, scene)
 write(scene_rel + ".meta", meta_default(scene_rel))
 

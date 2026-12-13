@@ -45,5 +45,6 @@ namespace AmbivalentSolipsism.Core.Save
         public List<FactionEntry> Factions = new List<FactionEntry>();
         public float Dissonance;
         public List<string> CodexUnlocked = new List<string>();
+        public string FinalChoiceId;
     }
 }

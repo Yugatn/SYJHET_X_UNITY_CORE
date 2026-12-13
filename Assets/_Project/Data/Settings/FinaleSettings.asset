@@ -1,0 +1,50 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 73911f50682c9e6c1724f86ceb923dd2, type: 3}
+  m_Name: FinaleSettings
+  m_EditorClassIdentifier: 
+  DissonanceThreshold: 30
+  CreditsText: Амбивалентный Солипсизм не отвечает, какая из правд настоящая. Он спрашивает, умеешь ли ты жить, когда настоящих — две.
+  Choices:
+  - Id: symbiosis
+    Title: Симбиоз
+    Philosophy: 4
+    Description: Признать, что Аномалия — не ошибка мира, а другой взгляд на него. Две реальности учатся жить в одной стране.
+    Epilogue: Ты не стал спорить с Аномалией о том, чья реальность настоящая. Вы просто начали сверять карты. Диссонанс не исчез — он стал языком, на котором страна разговаривает с собой.
+    MinWord: 0
+    MinEcho: 0
+    MinCodexTheses: 3
+    DissonanceDelta: -20
+    WordDelta: 10
+    EchoDelta: 5
+  - Id: expansion
+    Title: Экспансия
+    Philosophy: 0
+    Description: Одна воля, одна правда, одна карта для всех. Противоречия не объясняют — их отменяют приказом и несут дальше.
+    Epilogue: Ты выбрал не удерживать две правды, а оставить одну. Стало тише. Стало ровнее. И где-то на краю карты реальность начала гудеть, как перегруженный генератор.
+    MinWord: 30
+    MinEcho: 0
+    MinCodexTheses: 0
+    DissonanceDelta: -40
+    WordDelta: -20
+    EchoDelta: 10
+  - Id: isolation
+    Title: Изоляция
+    Philosophy: 3
+    Description: Закрыть границы и перестать сверяться с чужими реальностями. Снаружи останется только то, о чём мы сами решили помнить.
+    Epilogue: Ты закрыл страну, как закрывают глаза. Мир снаружи не исчез — ты просто перестал проверять. Внутри одной правды тепло. Внутри одной правды тихо. Внутри одной правды — только ты.
+    MinWord: 0
+    MinEcho: 0
+    MinCodexTheses: 0
+    DissonanceDelta: -25
+    WordDelta: -10
+    EchoDelta: 0

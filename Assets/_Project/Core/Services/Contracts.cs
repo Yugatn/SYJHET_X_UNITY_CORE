@@ -126,3 +126,17 @@ namespace AmbivalentSolipsism.Core.Services
         void Restore(System.Collections.Generic.IEnumerable<string> unlockedIds);
     }
 }
+
+namespace AmbivalentSolipsism.Core.Services
+{
+    // Финальный выбор Акта III: UI спрашивает доступность и делает выбор,
+    // последствия применяет META через экономику и диссонанс.
+    public interface IFinaleService
+    {
+        bool Available { get; }
+        string ChosenId { get; }
+        bool CanChoose(string choiceId);
+        bool Choose(string choiceId);
+        void Restore(string chosenId);
+    }
+}
